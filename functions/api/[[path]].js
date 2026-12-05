@@ -1,0 +1,169 @@
+const E = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json' } });
+const err = (m, s = 400) => J({ error: m }, s);
+const TYPES = ['lecture', 'question', 'answer'];
+// Turns any Google Drive share link into a file ID
+function driveId(url) {
+  const u = String(url || '').trim();
+  if (!/^https:\/\/(drive|docs)\.google\.com\//.test(u)) return null;
+  const m = u.match(/\/d\/([A-Za-z0-9_-]{10,})/) || u.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
+  return m ? m[1] : null;
+}
+
+async function hmac(k, d) {
+  const key = await crypto.subtle.importKey('raw', E.encode(k), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, E.encode(d)));
+}
+async function pbk(p, s) {
+  const key = await crypto.subtle.importKey('raw', E.encode(p), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: E.encode(s), iterations: 100000, hash: 'SHA-256' }, key, 256));
+}
+const hashPw = async p => { const s = hex(crypto.getRandomValues(new Uint8Array(8))); return s + ':' + await pbk(p, s); };
+const checkPw = async (p, st) => { const [s, h] = st.split(':'); return (await pbk(p, s)) === h; };
+const sign = async (env, p) => { const b = btoa(JSON.stringify(p)); return b + '.' + await hmac(env.SESSION_SECRET, b); };
+async function verify(env, req) {
+  const t = (req.headers.get('authorization') || '').replace('Bearer ', '');
+  const [b, s] = t.split('.');
+  if (!b || !s || s !== await hmac(env.SESSION_SECRET, b)) return null;
+  try { const p = JSON.parse(atob(b)); return p.exp > Date.now() ? p : null; } catch { return null; }
+}
+const clean = v => String(v ?? '').trim();
+
+export async function onRequest({ request, env, params }) {
+  const path = [].concat(params.path || []).join('/');
+  const m = request.method;
+  const db = env.DB;
+  try {
+    // ---------- public ----------
+    if (path === 'notices' && m === 'GET')
+      return J((await db.prepare('SELECT * FROM notices ORDER BY id DESC LIMIT 50').all()).results);
+
+    if (path === 'login' && m === 'POST') {
+      if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
+      const { role, id, password } = await request.json();
+      const exp = Date.now() + 24 * 3600 * 1000;
+      if (role === 'admin') {
+        if (clean(id) === env.ADMIN_USER && password === env.ADMIN_PASS)
+          return J({ token: await sign(env, { role: 'admin', id: clean(id), exp }) });
+        return err('Wrong admin ID or password', 401);
+      }
+      const s = await db.prepare('SELECT * FROM students WHERE id=?').bind(clean(id).toUpperCase()).first();
+      if (s && await checkPw(password || '', s.password_hash))
+        return J({ token: await sign(env, { role: 'student', id: s.id, exp }) });
+      return err('Wrong Student ID or password', 401);
+    }
+
+    const u = await verify(env, request);
+    if (!u) return err('Please log in', 401);
+    const seg = path.split('/');
+
+    // ---------- student ----------
+    if (path === 'me' && m === 'GET') {
+      if (u.role !== 'student') return err('Students only', 403);
+      const profile = await db.prepare('SELECT id,name,class,batch,guardian_phone FROM students WHERE id=?').bind(u.id).first();
+      if (!profile) return err('Account removed', 401);
+      const results = (await db.prepare('SELECT exam_name,marks,total,merit_position FROM results WHERE student_id=? ORDER BY id DESC').bind(u.id).all()).results;
+      const fees = (await db.prepare('SELECT year,month,status FROM fees WHERE student_id=?').bind(u.id).all()).results;
+      const files = (await db.prepare("SELECT id,title,class,type,file_id,file_date FROM files WHERE class=? OR class='All' ORDER BY file_date DESC, id DESC").bind(profile.class).all()).results;
+      return J({ profile, results, fees, files });
+    }
+
+    // ---------- admin ----------
+    if (seg[0] !== 'admin') return err('Not found', 404);
+    if (u.role !== 'admin') return err('Admin only', 403);
+    const [, res, rid] = seg;
+
+    if (res === 'students') {
+      if (m === 'GET') return J((await db.prepare('SELECT id,name,class,batch,guardian_phone FROM students ORDER BY class,id').all()).results);
+      if (m === 'POST') {
+        const b = await request.json();
+        const id = clean(b.id).toUpperCase();
+        if (!/^[A-Z0-9-]{2,20}$/.test(id)) return err('Student ID may use letters, numbers and dashes only (e.g. SL-101)');
+        if (!clean(b.name) || !clean(b.class) || !clean(b.batch) || !clean(b.guardian_phone)) return err('Fill in all student details');
+        if (clean(b.password).length < 4) return err('Password must be at least 4 characters');
+        if (await db.prepare('SELECT 1 FROM students WHERE id=?').bind(id).first()) return err('This Student ID already exists');
+        await db.prepare('INSERT INTO students (id,name,class,batch,guardian_phone,password_hash) VALUES (?,?,?,?,?,?)')
+          .bind(id, clean(b.name), clean(b.class), clean(b.batch), clean(b.guardian_phone), await hashPw(clean(b.password))).run();
+        return J({ ok: true });
+      }
+      if (m === 'PUT') {
+        const b = await request.json();
+        if (!clean(b.name) || !clean(b.class) || !clean(b.batch) || !clean(b.guardian_phone)) return err('Fill in all student details');
+        await db.prepare('UPDATE students SET name=?,class=?,batch=?,guardian_phone=? WHERE id=?')
+          .bind(clean(b.name), clean(b.class), clean(b.batch), clean(b.guardian_phone), rid).run();
+        if (clean(b.password)) {
+          if (clean(b.password).length < 4) return err('Password must be at least 4 characters');
+          await db.prepare('UPDATE students SET password_hash=? WHERE id=?').bind(await hashPw(clean(b.password)), rid).run();
+        }
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') {
+        await db.batch([
+          db.prepare('DELETE FROM results WHERE student_id=?').bind(rid),
+          db.prepare('DELETE FROM fees WHERE student_id=?').bind(rid),
+          db.prepare('DELETE FROM students WHERE id=?').bind(rid)
+        ]);
+        return J({ ok: true });
+      }
+    }
+
+    if (res === 'files') {
+      if (m === 'GET') return J((await db.prepare('SELECT id,title,class,type,file_id,file_date FROM files ORDER BY file_date DESC, id DESC').all()).results);
+      if (m === 'POST') {
+        const b = await request.json();
+        const title = clean(b.title), cls = clean(b.class), type = clean(b.type);
+        if (!title || !cls || !TYPES.includes(type)) return err('Fill in title, class and category');
+        const fid = driveId(b.url);
+        if (!fid) return err('This is not a valid Google Drive file link. Use the Share link of a file, like https://drive.google.com/file/d/.../view');
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(clean(b.date)) ? clean(b.date) : new Date().toISOString().slice(0, 10);
+        await db.prepare('INSERT INTO files (title,class,type,file_id,file_date) VALUES (?,?,?,?,?)').bind(title, cls, type, fid, date).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM files WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'results') {
+      if (m === 'GET') return J((await db.prepare('SELECT * FROM results WHERE student_id=? ORDER BY id DESC').bind(clean(new URL(request.url).searchParams.get('student_id')).toUpperCase()).all()).results);
+      if (m === 'POST') {
+        const b = await request.json();
+        const sid = clean(b.student_id).toUpperCase();
+        if (!await db.prepare('SELECT 1 FROM students WHERE id=?').bind(sid).first()) return err('No student with this ID');
+        const marks = parseFloat(b.marks), total = parseFloat(b.total);
+        if (!clean(b.exam_name) || isNaN(marks) || isNaN(total)) return err('Enter exam name, marks and total marks');
+        await db.prepare('INSERT INTO results (student_id,exam_name,marks,total,merit_position) VALUES (?,?,?,?,?)').bind(sid, clean(b.exam_name), marks, total, clean(b.merit_position)).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM results WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'fees') {
+      if (m === 'GET') {
+        const y = parseInt(new URL(request.url).searchParams.get('year'));
+        return J((await db.prepare('SELECT month,status FROM fees WHERE student_id=? AND year=?').bind(rid.toUpperCase(), y).all()).results);
+      }
+      if (m === 'PUT') {
+        const b = await request.json();
+        const sid = clean(b.student_id).toUpperCase();
+        if (!['Paid', 'Due'].includes(b.status) || !(b.month >= 1 && b.month <= 12)) return err('Invalid fee data');
+        if (!await db.prepare('SELECT 1 FROM students WHERE id=?').bind(sid).first()) return err('No student with this ID');
+        await db.prepare('INSERT INTO fees (student_id,year,month,status) VALUES (?,?,?,?) ON CONFLICT(student_id,year,month) DO UPDATE SET status=excluded.status')
+          .bind(sid, parseInt(b.year), parseInt(b.month), b.status).run();
+        return J({ ok: true });
+      }
+    }
+
+    if (res === 'notices') {
+      if (m === 'POST') {
+        const b = await request.json();
+        if (!clean(b.title) || !clean(b.body)) return err('Enter a title and message');
+        await db.prepare('INSERT INTO notices (title,body) VALUES (?,?)').bind(clean(b.title), clean(b.body)).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM notices WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+    return err('Not found', 404);
+  } catch (e) {
+    return err('Server error: ' + e.message, 500);
+  }
+}

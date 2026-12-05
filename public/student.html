@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal – SMART LEARNING</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}</style>
+</head>
+<body class="bg-stone-50 text-slate-800 min-h-screen">
+<header class="bg-emerald-900 text-white">
+  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="brand text-lg font-bold">SMART LEARNING</a>
+    <button id="logout" class="hidden text-sm border border-white/40 px-3 py-1.5 rounded-lg">Log out</button>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-8">
+  <form id="loginBox" class="hidden max-w-sm mx-auto bg-white rounded-xl shadow p-6 space-y-4">
+    <h1 class="text-2xl font-bold">Student Login</h1>
+    <div><label class="text-sm font-medium">Student ID</label>
+      <input id="sid" required placeholder="SL-101" class="mt-1 w-full border rounded-lg px-3 py-2 uppercase" autocomplete="username"></div>
+    <div><label class="text-sm font-medium">Password</label>
+      <input id="spw" type="password" required class="mt-1 w-full border rounded-lg px-3 py-2" autocomplete="current-password"></div>
+    <p id="lerr" class="text-red-600 text-sm"></p>
+    <button class="w-full bg-emerald-800 text-white font-semibold py-2.5 rounded-lg hover:bg-emerald-700">Log in</button>
+  </form>
+
+  <div id="portal" class="hidden space-y-8">
+    <section class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold mb-3">My Profile</h2>
+      <dl id="profile" class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm"></dl>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold mb-3">Lecture Sheets and Exam Papers</h2>
+      <div id="files" class="space-y-5"></div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold mb-3">My Exam Results</h2>
+      <div class="bg-white rounded-xl shadow overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-emerald-50 text-emerald-900"><tr><th class="p-3">Exam</th><th class="p-3">Marks</th><th class="p-3">Merit position</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold mb-3">Tuition Fee – <span id="feeYear"></span></h2>
+      <div id="fees" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const K = 'sl_student';
+
+function showLogin() {
+  $('portal').classList.add('hidden'); $('logout').classList.add('hidden'); $('loginBox').classList.remove('hidden');
+}
+async function load() {
+  if (!localStorage.getItem(K)) return showLogin();
+  try {
+    const d = await api('me', { key: K });
+    render(d);
+  } catch (e) { showLogin(); if (e.status !== 401) $('lerr').textContent = e.message; }
+}
+function render({ profile: p, results, fees, files }) {
+  $('loginBox').classList.add('hidden'); $('portal').classList.remove('hidden'); $('logout').classList.remove('hidden');
+  const f = (l, v) => `<div><dt class="text-slate-500">${l}</dt><dd class="font-semibold text-base">${esc(v)}</dd></div>`;
+  $('profile').innerHTML = f('Name', p.name) + f('Student ID', p.id) + f('Class', p.class) + f('Batch', p.batch) + f('Guardian phone', p.guardian_phone);
+
+  $('files').innerHTML = Object.keys(TYPE_LABEL).map(t => {
+    const list = files.filter(x => x.type === t);
+    return `<div><h3 class="font-bold mb-2">${TYPE_LABEL[t]}</h3>` + (list.length ? `<div class="space-y-2">${list.map(x => `
+      <div class="bg-white rounded-lg shadow-sm p-3 flex items-center justify-between gap-3">
+        <div class="min-w-0"><p class="font-medium truncate">${esc(x.title)}</p><p class="text-xs text-slate-500">${fmtDay(x.file_date)}</p></div>
+        <a href="${driveView(x.file_id)}" target="_blank" rel="noopener" class="shrink-0 bg-emerald-800 text-white text-sm px-3 py-1.5 rounded-lg">View / Download PDF</a>
+      </div>`).join('')}</div>` : '<p class="text-sm text-slate-500">Nothing uploaded yet.</p>') + '</div>';
+  }).join('');
+
+  $('results').innerHTML = results.length ? results.map(r => `<tr class="border-t"><td class="p-3">${esc(r.exam_name)}</td><td class="p-3">${r.marks} / ${r.total}</td><td class="p-3">${esc(r.merit_position || '–')}</td></tr>`).join('')
+    : '<tr><td colspan="3" class="p-4 text-slate-500">No results yet.</td></tr>';
+
+  const yr = new Date().getFullYear(); $('feeYear').textContent = yr;
+  const st = {}; fees.filter(x => x.year === yr).forEach(x => st[x.month] = x.status);
+  $('fees').innerHTML = MONTHS.map((m, i) => {
+    const paid = st[i + 1] === 'Paid';
+    return `<div class="rounded-lg p-3 text-center font-semibold ${paid ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'}">${m}<div class="text-xs font-medium">${paid ? 'Paid' : 'Due'}</div></div>`;
+  }).join('');
+}
+
+$('loginBox').addEventListener('submit', async e => {
+  e.preventDefault(); $('lerr').textContent = '';
+  try {
+    const d = await api('login', { method: 'POST', body: { role: 'student', id: $('sid').value, password: $('spw').value } });
+    localStorage.setItem(K, d.token); $('spw').value = ''; load();
+  } catch (er) { $('lerr').textContent = er.message; }
+});
+$('logout').onclick = () => { localStorage.removeItem(K); showLogin(); };
+load();
+</script>
+</body>
+</html>

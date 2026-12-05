@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART LEARNING – Coaching Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}</style>
+</head>
+<body class="bg-stone-50 text-slate-800">
+<header class="bg-emerald-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="/" class="brand text-xl font-bold tracking-wide">SMART LEARNING</a>
+    <div class="flex gap-2 text-sm">
+      <a href="student.html" class="bg-amber-400 text-emerald-950 font-semibold px-3 py-2 rounded-lg hover:bg-amber-300">Student Login</a>
+      <a href="admin.html" class="border border-white/40 px-3 py-2 rounded-lg hover:bg-white/10">Admin Login</a>
+    </div>
+  </div>
+  <div class="max-w-5xl mx-auto px-4 pt-10 pb-14">
+    <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-2xl">Small batches. Weekly tests. Every student known by name.</h1>
+    <p class="mt-4 text-emerald-100 max-w-xl">SMART LEARNING coaching center helps students of Class 6 to 12 build strong basics in Math, Science and English with regular exams and personal guidance.</p>
+    <div class="mt-6 flex flex-wrap gap-2 text-sm">
+      <a href="#notices" class="bg-white text-emerald-900 font-semibold px-4 py-2 rounded-lg">Read notices</a>
+      <a href="#contact" class="border border-white/40 px-4 py-2 rounded-lg">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-10 space-y-12">
+  <section id="notices">
+    <h2 class="text-2xl font-bold mb-4">Notice Board</h2>
+    <div id="noticeList" class="space-y-3"><p class="text-slate-500">Loading notices…</p></div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold mb-4">Courses</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm"><h3 class="font-bold text-lg">Class 6 – 8 Foundation</h3><p class="text-slate-600 text-sm mt-1">Math, English, General Science. Sat, Mon, Wed – 4:00 PM.</p></div>
+      <div class="bg-white border-l-4 border-amber-500 rounded-lg p-4 shadow-sm"><h3 class="font-bold text-lg">Class 9 – 10 (SSC)</h3><p class="text-slate-600 text-sm mt-1">Physics, Chemistry, Higher Math, Biology, English. Sun, Tue, Thu – 5:00 PM.</p></div>
+      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm"><h3 class="font-bold text-lg">Class 11 – 12 (HSC)</h3><p class="text-slate-600 text-sm mt-1">Science group. Fri and Sat – 8:00 AM, with monthly model tests.</p></div>
+      <div class="bg-white border-l-4 border-amber-500 rounded-lg p-4 shadow-sm"><h3 class="font-bold text-lg">Admission Test Care</h3><p class="text-slate-600 text-sm mt-1">Crash course for university and college admission, 3 months.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold mb-4">Branches</h2>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="bg-white rounded-lg p-4 shadow-sm"><h3 class="font-bold text-base">Main Branch</h3><p class="text-slate-600 mt-1">House 12, Road 5, Dhanmondi, Dhaka</p></div>
+      <div class="bg-white rounded-lg p-4 shadow-sm"><h3 class="font-bold text-base">Mirpur Branch</h3><p class="text-slate-600 mt-1">Section 10, Block C, Mirpur, Dhaka</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-emerald-900 text-white rounded-xl p-6">
+    <h2 class="text-2xl font-bold mb-3">Contact</h2>
+    <p>Phone: +880 1700-000000</p>
+    <p>Email: info@smartlearning.example</p>
+    <p>Office hours: Saturday – Thursday, 10:00 AM – 8:00 PM</p>
+  </section>
+</main>
+<footer class="text-center text-sm text-slate-500 pb-8">© <span id="yr"></span> SMART LEARNING Coaching Center</footer>
+
+<script src="app.js"></script>
+<script>
+$('yr').textContent = new Date().getFullYear();
+api('notices').then(n => {
+  $('noticeList').innerHTML = n.length ? n.map(x => `
+    <article class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-amber-400">
+      <div class="flex justify-between gap-2"><h3 class="font-bold">${esc(x.title)}</h3><span class="text-xs text-slate-500 whitespace-nowrap">${fmtDate(x.created_at)}</span></div>
+      <p class="text-slate-700 mt-1 whitespace-pre-line">${esc(x.body)}</p>
+    </article>`).join('') : '<p class="text-slate-500">No notices right now.</p>';
+}).catch(() => { $('noticeList').innerHTML = '<p class="text-red-600">Could not load notices.</p>'; });
+</script>
+</body>
+</html>

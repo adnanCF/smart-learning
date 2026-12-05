@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel – SMART LEARNING</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}
+.inp{border:1px solid #cbd5e1;border-radius:.5rem;padding:.5rem .75rem;width:100%;background:#fff}
+.btn{background:#065f46;color:#fff;font-weight:600;padding:.5rem 1rem;border-radius:.5rem}
+.btn:hover{background:#047857}.tabbtn.on{background:#fbbf24;color:#064e3b}</style>
+</head>
+<body class="bg-stone-50 text-slate-800 min-h-screen">
+<header class="bg-emerald-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="brand text-lg font-bold">SMART LEARNING · Admin</a>
+    <button id="logout" class="hidden text-sm border border-white/40 px-3 py-1.5 rounded-lg">Log out</button>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-6">
+  <form id="login" class="hidden max-w-sm mx-auto bg-white rounded-xl shadow p-6 space-y-4">
+    <h1 class="text-2xl font-bold">Admin Login</h1>
+    <input id="aid" required placeholder="Admin ID" class="inp" autocomplete="username">
+    <input id="apw" type="password" required placeholder="Password" class="inp" autocomplete="current-password">
+    <p id="lerr" class="text-red-600 text-sm"></p>
+    <button class="btn w-full">Log in</button>
+  </form>
+
+  <div id="app" class="hidden">
+    <nav class="flex gap-2 overflow-x-auto pb-3 text-sm">
+      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
+      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
+      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
+      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="fees">Fees</button>
+      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="notices">Notices</button>
+    </nav>
+
+    <!-- STUDENTS -->
+    <section id="t-students" class="tab space-y-4">
+      <form id="stForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
+        <h2 class="sm:col-span-3 font-bold text-lg" id="stTitle">Add student</h2>
+        <input id="st_id" class="inp" placeholder="Student ID (SL-101)" required>
+        <input id="st_name" class="inp" placeholder="Full name" required>
+        <select id="st_class" class="inp"></select>
+        <input id="st_batch" class="inp" placeholder="Batch (e.g. Morning A)" required>
+        <input id="st_phone" class="inp" placeholder="Guardian phone" required>
+        <input id="st_pw" class="inp" placeholder="Password">
+        <div class="sm:col-span-3 flex gap-2"><button class="btn" id="stSave">Add student</button><button type="button" id="stCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+        <p id="stNote" class="sm:col-span-3 text-xs text-slate-500">Password is required for new students. When editing, leave it empty to keep the old password.</p>
+      </form>
+      <div class="bg-white rounded-xl shadow overflow-x-auto">
+        <table class="w-full text-sm text-left"><thead class="bg-emerald-50"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Class</th><th class="p-3">Batch</th><th class="p-3">Phone</th><th class="p-3"></th></tr></thead>
+        <tbody id="stList"></tbody></table>
+      </div>
+    </section>
+
+    <!-- FILES -->
+    <section id="t-files" class="tab hidden space-y-4">
+      <form id="flForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-2 gap-3">
+        <h2 class="sm:col-span-2 font-bold text-lg">Add PDF from Google Drive</h2>
+        <input id="fl_title" class="inp" placeholder="Title (e.g. Math Week 3)" required>
+        <select id="fl_type" class="inp">
+          <option value="lecture">Lecture Sheet</option><option value="question">Exam Question</option><option value="answer">Exam Answer</option>
+        </select>
+        <select id="fl_class" class="inp"></select>
+        <input id="fl_date" type="date" class="inp" required>
+        <input id="fl_url" class="inp sm:col-span-2" placeholder="Paste Google Drive share link (https://drive.google.com/file/d/.../view?usp=sharing)" required>
+        <p class="sm:col-span-2 text-xs text-slate-500">In Google Drive: right-click the PDF → Share → General access → <b>Anyone with the link</b> → Copy link. Students will not see the link until they log in.</p>
+        <div class="sm:col-span-2"><button class="btn">Add PDF</button></div>
+      </form>
+      <div id="flList" class="space-y-2"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="t-results" class="tab hidden space-y-4">
+      <form id="rsForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
+        <h2 class="sm:col-span-3 font-bold text-lg">Add exam result</h2>
+        <input id="rs_sid" class="inp" placeholder="Student ID" required>
+        <input id="rs_exam" class="inp sm:col-span-2" placeholder="Exam name (e.g. Monthly Test – March)" required>
+        <input id="rs_marks" type="number" step="any" class="inp" placeholder="Marks obtained" required>
+        <input id="rs_total" type="number" step="any" class="inp" placeholder="Total marks" required>
+        <input id="rs_merit" class="inp" placeholder="Merit position (e.g. 3rd)">
+        <div class="sm:col-span-3"><button class="btn">Save result</button></div>
+      </form>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="flex gap-2"><input id="rs_view" class="inp" placeholder="Student ID to view results"><button id="rsLoad" class="btn">Show</button></div>
+        <div id="rsList" class="mt-3 space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section id="t-fees" class="tab hidden">
+      <div class="bg-white rounded-xl shadow p-4 space-y-4">
+        <h2 class="font-bold text-lg">Monthly tuition fee</h2>
+        <div class="flex flex-wrap gap-2">
+          <input id="fe_sid" class="inp max-w-[180px]" placeholder="Student ID">
+          <input id="fe_year" type="number" class="inp max-w-[110px]">
+          <button id="feLoad" class="btn">Load</button>
+        </div>
+        <p class="text-xs text-slate-500">Tap a month to switch between Paid (green) and Due (red).</p>
+        <div id="feGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- NOTICES -->
+    <section id="t-notices" class="tab hidden space-y-4">
+      <form id="ntForm" class="bg-white rounded-xl shadow p-4 space-y-3">
+        <h2 class="font-bold text-lg">Post notice</h2>
+        <input id="nt_title" class="inp" placeholder="Title" required>
+        <textarea id="nt_body" class="inp" rows="3" placeholder="Message" required></textarea>
+        <button class="btn">Post notice</button>
+      </form>
+      <div id="ntList" class="space-y-2"></div>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const K = 'sl_admin';
+const CLASSES = ['6', '7', '8', '9', '10', '11', '12'];
+const TL = { lecture: 'Lecture Sheet', question: 'Exam Question', answer: 'Exam Answer' };
+let STUDENTS = [], editing = null, FILES = [], feeState = {};
+const A = (p, o = {}) => api(p, { ...o, key: K });
+const run = async fn => { try { await fn(); } catch (e) { alert(e.message); if (e.status === 401) init(); } };
+
+$('st_class').innerHTML = CLASSES.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+$('fl_class').innerHTML = '<option value="All">All classes</option>' + CLASSES.map(c => `<option value="${c}">Class ${c}</option>`).join('');
+$('fe_year').value = new Date().getFullYear();
+
+function init() {
+  const on = !!localStorage.getItem(K);
+  $('login').classList.toggle('hidden', on); $('app').classList.toggle('hidden', !on); $('logout').classList.toggle('hidden', !on);
+  if (on) tab('students');
+}
+function tab(t) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
+  $('t-' + t).classList.remove('hidden');
+  document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'notices') loadNotices();
+}
+document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('lerr').textContent = '';
+  try {
+    const d = await api('login', { method: 'POST', body: { role: 'admin', id: $('aid').value, password: $('apw').value } });
+    localStorage.setItem(K, d.token); $('apw').value = ''; init();
+  } catch (er) { $('lerr').textContent = er.message; }
+});
+$('logout').onclick = () => { localStorage.removeItem(K); init(); };
+
+/* ---------- students ---------- */
+function loadStudents() {
+  run(async () => {
+    STUDENTS = await A('admin/students');
+    $('stList').innerHTML = STUDENTS.length ? STUDENTS.map(s => `<tr class="border-t"><td class="p-3 font-semibold">${esc(s.id)}</td><td class="p-3">${esc(s.name)}</td><td class="p-3">${esc(s.class)}</td><td class="p-3">${esc(s.batch)}</td><td class="p-3">${esc(s.guardian_phone)}</td>
+      <td class="p-3 whitespace-nowrap"><button class="text-emerald-800 font-semibold mr-3" onclick="editSt('${esc(s.id)}')">Edit</button><button class="text-red-600 font-semibold" onclick="delSt('${esc(s.id)}')">Delete</button></td></tr>`).join('')
+      : '<tr><td colspan="6" class="p-4 text-slate-500">No students yet. Add the first one above.</td></tr>';
+  });
+}
+function resetSt() {
+  editing = null; $('stForm').reset(); $('st_id').readOnly = false; $('stTitle').textContent = 'Add student';
+  $('stSave').textContent = 'Add student'; $('stCancel').classList.add('hidden');
+}
+function editSt(id) {
+  const s = STUDENTS.find(x => x.id === id); editing = id;
+  $('st_id').value = s.id; $('st_id').readOnly = true; $('st_name').value = s.name; $('st_class').value = s.class;
+  $('st_batch').value = s.batch; $('st_phone').value = s.guardian_phone; $('st_pw').value = '';
+  $('stTitle').textContent = 'Edit ' + id; $('stSave').textContent = 'Save changes'; $('stCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delSt(id) {
+  if (!confirm('Delete ' + id + ' with all results and fee records?')) return;
+  run(async () => { await A('admin/students/' + encodeURIComponent(id), { method: 'DELETE' }); loadStudents(); });
+}
+$('stCancel').onclick = resetSt;
+$('stForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const body = { id: $('st_id').value, name: $('st_name').value, class: $('st_class').value, batch: $('st_batch').value, guardian_phone: $('st_phone').value, password: $('st_pw').value };
+    if (editing) await A('admin/students/' + encodeURIComponent(editing), { method: 'PUT', body });
+    else await A('admin/students', { method: 'POST', body });
+    resetSt(); loadStudents();
+  });
+});
+
+/* ---------- files ---------- */
+$('fl_date').value = new Date().toISOString().slice(0, 10);
+function loadFiles() {
+  run(async () => {
+    FILES = await A('admin/files');
+    $('flList').innerHTML = FILES.length ? FILES.map(f => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center justify-between gap-3">
+      <div class="min-w-0"><p class="font-medium truncate">${esc(f.title)}</p><p class="text-xs text-slate-500">${f.class === 'All' ? 'All classes' : 'Class ' + esc(f.class)} · ${TL[f.type]} · ${fmtDay(f.file_date)}</p></div>
+      <div class="shrink-0 flex gap-3 text-sm"><a class="text-emerald-800 font-semibold" target="_blank" rel="noopener" href="${driveView(f.file_id)}">Open</a><button class="text-red-600 font-semibold" onclick="delFile(${f.id})">Delete</button></div></div>`).join('')
+      : '<p class="text-slate-500">No PDFs added yet.</p>';
+  });
+}
+function delFile(id) { if (confirm('Remove this PDF from the website? (The file stays in your Google Drive.)')) run(async () => { await A('admin/files/' + id, { method: 'DELETE' }); loadFiles(); }); }
+$('flForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    await A('admin/files', { method: 'POST', body: { title: $('fl_title').value, class: $('fl_class').value, type: $('fl_type').value, date: $('fl_date').value, url: $('fl_url').value } });
+    $('fl_title').value = ''; $('fl_url').value = ''; loadFiles();
+  });
+});
+
+/* ---------- results ---------- */
+$('rsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const sid = $('rs_sid').value;
+    await A('admin/results', { method: 'POST', body: { student_id: sid, exam_name: $('rs_exam').value, marks: $('rs_marks').value, total: $('rs_total').value, merit_position: $('rs_merit').value } });
+    $('rs_exam').value = ''; $('rs_marks').value = ''; $('rs_total').value = ''; $('rs_merit').value = '';
+    $('rs_view').value = sid; showResults(); alert('Result saved');
+  });
+});
+function showResults() {
+  run(async () => {
+    const r = await A('admin/results?student_id=' + encodeURIComponent($('rs_view').value));
+    $('rsList').innerHTML = r.length ? r.map(x => `<div class="flex justify-between items-center border-b py-2"><span>${esc(x.exam_name)} — <b>${x.marks}/${x.total}</b> — ${esc(x.merit_position || '–')}</span><button class="text-red-600 font-semibold" onclick="delRes(${x.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No results for this student.</p>';
+  });
+}
+function delRes(id) { if (confirm('Delete this result?')) run(async () => { await A('admin/results/' + id, { method: 'DELETE' }); showResults(); }); }
+$('rsLoad').onclick = showResults;
+
+/* ---------- fees ---------- */
+function drawFees() {
+  $('feGrid').innerHTML = MONTHS.map((m, i) => {
+    const paid = feeState[i + 1] === 'Paid';
+    return `<button onclick="toggleFee(${i + 1})" class="rounded-lg p-3 font-semibold ${paid ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'}">${m}<div class="text-xs font-medium">${paid ? 'Paid' : 'Due'}</div></button>`;
+  }).join('');
+}
+function loadFees() {
+  run(async () => {
+    const sid = $('fe_sid').value.trim().toUpperCase();
+    if (!sid) throw new Error('Enter a Student ID');
+    if (!STUDENTS.length) STUDENTS = await A('admin/students');
+    if (!STUDENTS.find(s => s.id === sid)) throw new Error('No student with this ID');
+    const rows = await A('admin/fees/' + encodeURIComponent(sid) + '?year=' + $('fe_year').value);
+    feeState = {}; rows.forEach(r => feeState[r.month] = r.status); drawFees();
+  });
+}
+function toggleFee(m) {
+  run(async () => {
+    const status = feeState[m] === 'Paid' ? 'Due' : 'Paid';
+    await A('admin/fees', { method: 'PUT', body: { student_id: $('fe_sid').value, year: $('fe_year').value, month: m, status } });
+    feeState[m] = status; drawFees();
+  });
+}
+$('feLoad').onclick = loadFees;
+
+/* ---------- notices ---------- */
+function loadNotices() {
+  run(async () => {
+    const n = await api('notices');
+    $('ntList').innerHTML = n.length ? n.map(x => `<div class="bg-white rounded-lg shadow-sm p-3 flex justify-between gap-3"><div><p class="font-semibold">${esc(x.title)}</p><p class="text-sm text-slate-600 whitespace-pre-line">${esc(x.body)}</p></div><button class="text-red-600 font-semibold text-sm shrink-0" onclick="delNt(${x.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No notices posted.</p>';
+  });
+}
+function delNt(id) { if (confirm('Delete this notice?')) run(async () => { await A('admin/notices/' + id, { method: 'DELETE' }); loadNotices(); }); }
+$('ntForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => { await A('admin/notices', { method: 'POST', body: { title: $('nt_title').value, body: $('nt_body').value } }); $('ntForm').reset(); loadNotices(); });
+});
+
+init();
+</script>
+</body>
+</html>
