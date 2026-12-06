@@ -1,5 +1,5 @@
--- RUN THIS ONCE on your existing database (D1 -> Console). It keeps all your data.
 ALTER TABLE students ADD COLUMN photo TEXT;
+
 CREATE TABLE IF NOT EXISTS teachers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
