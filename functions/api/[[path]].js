@@ -46,6 +46,9 @@ export async function onRequest({ request, env, params }) {
     if (path === 'batches' && m === 'GET')
       return J((await db.prepare('SELECT id,title,subjects,days,time,shift,description,sort_order FROM batches ORDER BY sort_order,id').all()).results);
 
+    if (path === 'feeplans' && m === 'GET')
+      return J((await db.prepare('SELECT id,title,group_key,note,regular,offer,sort_order FROM fee_plans ORDER BY sort_order,id').all()).results);
+
     if (path === 'login' && m === 'POST') {
       if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
       const { role, id, password } = await request.json();
@@ -118,6 +121,19 @@ export async function onRequest({ request, env, params }) {
         ]);
         return J({ ok: true });
       }
+    }
+
+    if (res === 'feeplans') {
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        const reg = parseInt(b.regular), off = parseInt(b.offer);
+        if (!clean(b.title) || !(reg >= 0) || !(off >= 0)) return err('Enter the title, regular fee and offer fee (numbers)');
+        const vals = [clean(b.title), clean(b.group_key), clean(b.note), reg, off, parseInt(b.sort_order) || 0];
+        if (m === 'POST') await db.prepare('INSERT INTO fee_plans (title,group_key,note,regular,offer,sort_order) VALUES (?,?,?,?,?,?)').bind(...vals).run();
+        else await db.prepare('UPDATE fee_plans SET title=?,group_key=?,note=?,regular=?,offer=?,sort_order=? WHERE id=?').bind(...vals, rid).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM fee_plans WHERE id=?').bind(rid).run(); return J({ ok: true }); }
     }
 
     if (res === 'batches') {
