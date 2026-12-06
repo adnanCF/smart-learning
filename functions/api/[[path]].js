@@ -43,6 +43,9 @@ export async function onRequest({ request, env, params }) {
     if (path === 'teachers' && m === 'GET')
       return J((await db.prepare('SELECT id,name,degree,institute,photo,sort_order FROM teachers ORDER BY sort_order,id').all()).results);
 
+    if (path === 'batches' && m === 'GET')
+      return J((await db.prepare('SELECT id,title,subjects,days,time,shift,description,sort_order FROM batches ORDER BY sort_order,id').all()).results);
+
     if (path === 'login' && m === 'POST') {
       if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
       const { role, id, password } = await request.json();
@@ -115,6 +118,18 @@ export async function onRequest({ request, env, params }) {
         ]);
         return J({ ok: true });
       }
+    }
+
+    if (res === 'batches') {
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        if (!clean(b.title) || !clean(b.time)) return err('Enter the class name and the time');
+        const vals = [clean(b.title), clean(b.subjects), clean(b.days), clean(b.time), clean(b.shift), clean(b.description), parseInt(b.sort_order) || 0];
+        if (m === 'POST') await db.prepare('INSERT INTO batches (title,subjects,days,time,shift,description,sort_order) VALUES (?,?,?,?,?,?,?)').bind(...vals).run();
+        else await db.prepare('UPDATE batches SET title=?,subjects=?,days=?,time=?,shift=?,description=?,sort_order=? WHERE id=?').bind(...vals, rid).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM batches WHERE id=?').bind(rid).run(); return J({ ok: true }); }
     }
 
     if (res === 'teachers') {
