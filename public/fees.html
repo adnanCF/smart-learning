@@ -30,28 +30,29 @@
 <div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-const FEES = [
-  { g: '4-5', title: 'Class 4 – 5', note: 'All subjects', reg: 1000, offer: 800 },
-  { g: '6-7', title: 'Class 6 – 7', note: 'All subjects', reg: 1100, offer: 900 },
-  { g: '8', title: 'Class 8', note: 'All subjects', reg: 1200, offer: 1000 },
-  { g: '9-10', title: 'Class 9 – 10 · Arts & Commerce', note: 'All subjects', reg: 1300, offer: 1100 },
-  { g: '9-10', title: 'Class 9 – 10 · Science', note: 'All subjects', reg: 1500, offer: 1200 }
+const FALLBACK = [
+  { group_key: 'Class 4 – 5', title: 'Class 4 – 5', note: 'All subjects · Saturday – Thursday', regular: 1000, offer: 800 },
+  { group_key: 'Class 6 – 7', title: 'Class 6 – 7', note: 'All subjects · Saturday – Thursday', regular: 1100, offer: 900 },
+  { group_key: 'Class 8', title: 'Class 8', note: 'All subjects · Saturday – Thursday', regular: 1200, offer: 1000 },
+  { group_key: 'Class 9 – 10', title: 'Class 9 – 10 · Arts & Commerce', note: 'All subjects · Saturday – Thursday', regular: 1300, offer: 1100 },
+  { group_key: 'Class 9 – 10', title: 'Class 9 – 10 · Science', note: 'All subjects · Saturday – Thursday', regular: 1500, offer: 1200 }
 ];
-const GROUPS = [['all', 'All classes'], ['4-5', 'Class 4 – 5'], ['6-7', 'Class 6 – 7'], ['8', 'Class 8'], ['9-10', 'Class 9 – 10']];
-const tk = n => '৳ ' + n.toLocaleString('en-US');
-let sel = 'all';
+const tk = n => '৳ ' + Number(n).toLocaleString('en-US');
+let FEES = [], sel = 'all';
 function draw() {
-  $('chips').innerHTML = GROUPS.map(([k, n]) => `<button onclick="sel='${k}';draw()" class="px-4 py-1.5 rounded-full border font-semibold ${sel === k ? 'bg-brand text-white border-brand' : 'bg-white hover:border-brand'}">${n}</button>`).join('');
-  $('list').innerHTML = FEES.filter(f => sel === 'all' || f.g === sel).map(f => `
+  const groups = ['all'].concat([...new Set(FEES.map(f => f.group_key).filter(Boolean))]);
+  $('chips').innerHTML = groups.map(g => `<button data-g="${esc(g)}" class="px-4 py-1.5 rounded-full border font-semibold ${sel === g ? 'bg-brand text-white border-brand' : 'bg-white hover:border-brand'}">${g === 'all' ? 'All classes' : esc(g)}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b => b.onclick = () => { sel = b.dataset.g; draw(); });
+  $('list').innerHTML = FEES.filter(f => sel === 'all' || f.group_key === sel).map(f => `
     <div class="bg-white border rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4">
-      <div><h2 class="text-lg sm:text-xl font-extrabold">${f.title}</h2><p class="text-sm text-neutral-600 mt-1">${f.note} · Saturday – Thursday</p></div>
+      <div><h2 class="text-lg sm:text-xl font-extrabold">${esc(f.title)}</h2><p class="text-sm text-neutral-600 mt-1">${esc(f.note)}</p></div>
       <div class="text-right shrink-0">
-        <p class="text-xs font-semibold text-neutral-500">Regular <span class="line-through">${tk(f.reg)}</span> <span class="ml-1 bg-red-50 text-brand rounded-full px-2 py-0.5">${tk(f.reg - f.offer)} off</span></p>
+        <p class="text-xs font-semibold text-neutral-500">Regular <span class="line-through">${tk(f.regular)}</span> <span class="ml-1 bg-red-50 text-brand rounded-full px-2 py-0.5">${tk(f.regular - f.offer)} off</span></p>
         <p class="text-2xl font-extrabold text-brand">${tk(f.offer)}</p><p class="text-xs text-neutral-500">per month · offer fee</p>
       </div>
     </div>`).join('');
 }
-draw();
+api('feeplans').then(p => p.length ? p : FALLBACK).catch(() => FALLBACK).then(p => { FEES = p; draw(); });
 </script>
 </body>
 </html>

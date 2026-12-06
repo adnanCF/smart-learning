@@ -33,11 +33,12 @@
   <div id="app" class="hidden">
     <nav class="flex gap-2 overflow-x-auto pb-3 text-sm">
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="feeplans">Fee Plans</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
-      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="fees">Fees</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="fees">Paid / Due</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="notices">Notices</button>
     </nav>
 
@@ -107,6 +108,22 @@
         <p class="text-xs text-slate-500">Tap a month to switch between Paid (green) and Due (red).</p>
         <div id="feGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
       </div>
+    </section>
+
+    <!-- FEE PLANS -->
+    <section id="t-feeplans" class="tab hidden space-y-4">
+      <form id="fpForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
+        <h2 class="sm:col-span-3 font-bold text-lg" id="fpTitle">Add fee plan</h2>
+        <input id="fp_title" class="inp" placeholder="Title (e.g. Class 9 – 10 · Science)" required>
+        <input id="fp_group" class="inp" placeholder="Filter label (e.g. Class 9 – 10)">
+        <input id="fp_note" class="inp" placeholder="Note" value="All subjects · Saturday – Thursday">
+        <input id="fp_reg" type="number" min="0" class="inp" placeholder="Regular fee (taka)" required>
+        <input id="fp_off" type="number" min="0" class="inp" placeholder="Offer fee (taka)" required>
+        <input id="fp_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <p class="sm:col-span-3 text-xs text-slate-500">Plans with the same filter label are grouped under one filter button on the Fees page. Set the offer fee equal to the regular fee when there is no offer.</p>
+        <div class="sm:col-span-3 flex gap-2"><button class="btn" id="fpSave">Add fee plan</button><button type="button" id="fpCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div id="fpList" class="space-y-2"></div>
     </section>
 
     <!-- SCHEDULE -->
@@ -180,7 +197,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'batches') loadBatches(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -230,6 +247,34 @@ $('stForm').addEventListener('submit', e => {
 });
 
 $('st_photo').onchange = () => run(async () => { const f = $('st_photo').files[0]; if (f) { $('st_prev').src = await readPhoto(f, 200); $('st_prev').classList.remove('hidden'); } });
+
+/* ---------- fee plans ---------- */
+let PLANS = [], fpEditing = null;
+function loadPlans() {
+  run(async () => {
+    PLANS = await api('feeplans');
+    $('fpList').innerHTML = PLANS.length ? PLANS.map(p => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3">
+      <div class="min-w-0 flex-1"><p class="font-semibold">${esc(p.title)}</p><p class="text-xs text-slate-500">${esc(p.group_key)} · Regular ৳${p.regular} · <b>Offer ৳${p.offer}</b></p></div>
+      <button class="text-brand font-semibold text-sm" onclick="editPlan(${p.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delPlan(${p.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No fee plans yet.</p>';
+  });
+}
+function resetPlan() { fpEditing = null; $('fpForm').reset(); $('fpTitle').textContent = 'Add fee plan'; $('fpSave').textContent = 'Add fee plan'; $('fpCancel').classList.add('hidden'); }
+function editPlan(id) {
+  const p = PLANS.find(x => x.id === id); fpEditing = id;
+  $('fp_title').value = p.title; $('fp_group').value = p.group_key || ''; $('fp_note').value = p.note || ''; $('fp_reg').value = p.regular; $('fp_off').value = p.offer; $('fp_order').value = p.sort_order;
+  $('fpTitle').textContent = 'Edit ' + p.title; $('fpSave').textContent = 'Save changes'; $('fpCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delPlan(id) { if (confirm('Delete this fee plan?')) run(async () => { await A('admin/feeplans/' + id, { method: 'DELETE' }); loadPlans(); }); }
+$('fpCancel').onclick = resetPlan;
+$('fpForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const body = { title: $('fp_title').value, group_key: $('fp_group').value, note: $('fp_note').value, regular: $('fp_reg').value, offer: $('fp_off').value, sort_order: $('fp_order').value };
+    if (fpEditing) await A('admin/feeplans/' + fpEditing, { method: 'PUT', body }); else await A('admin/feeplans', { method: 'POST', body });
+    resetPlan(); loadPlans();
+  });
+});
 
 /* ---------- schedule ---------- */
 let BATCHES = [], baEditing = null;

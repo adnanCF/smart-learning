@@ -34,17 +34,17 @@
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">One place for every class from 4 to 10</h2>
     <div id="classList" class="mt-5 space-y-3"></div>
   </div>
-  <div class="bg-neutral-900 text-white rounded-3xl p-7">
-    <h3 class="text-xl font-extrabold">Why SMART LEARNING?</h3>
-    <ul class="mt-4 space-y-3 text-sm text-neutral-200">
-      <li>✅ All subjects taught by trained engineering graduates</li>
-      <li>✅ Saturday to Thursday, with a fixed time for every class</li>
-      <li>✅ Regular exams with merit position for every student</li>
-      <li>✅ Lecture sheets and exam papers online for your class</li>
-      <li>✅ Parents can check results and monthly fee status anytime</li>
-      <li>✅ Affordable monthly fees with a running offer</li>
-    </ul>
-    <a href="about.html" class="inline-block mt-6 bg-brand px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark">Know more about us</a>
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Why SMART LEARNING?</h2>
+    <div class="mt-5 grid sm:grid-cols-2 gap-3">
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📚</span><h3 class="mt-3 font-bold text-sm">All subjects</h3><p class="mt-1 text-xs text-neutral-600">Taught by trained engineering graduates.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">🕒</span><h3 class="mt-3 font-bold text-sm">Fixed timings</h3><p class="mt-1 text-xs text-neutral-600">Saturday to Thursday, with a set time for every class.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📝</span><h3 class="mt-3 font-bold text-sm">Regular exams</h3><p class="mt-1 text-xs text-neutral-600">Merit position for every student.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💻</span><h3 class="mt-3 font-bold text-sm">Online lecture sheets</h3><p class="mt-1 text-xs text-neutral-600">Lecture sheets and exam papers for your class.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">👨‍👩‍👧</span><h3 class="mt-3 font-bold text-sm">Parent updates</h3><p class="mt-1 text-xs text-neutral-600">Check results and monthly fee status anytime.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💰</span><h3 class="mt-3 font-bold text-sm">Affordable fees</h3><p class="mt-1 text-xs text-neutral-600">Low monthly fees with a running offer.</p></div>
+    </div>
+    <a href="about.html" class="inline-block mt-5 bg-brand text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark">Know more about us</a>
   </div>
 </section>
 
@@ -55,6 +55,11 @@
     <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">4</p><p class="text-sm text-neutral-600">Expert teachers</p></div>
     <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">7</p><p class="text-sm text-neutral-600">Classes (4 – 10)</p></div>
   </div>
+</section>
+
+<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+  <div class="flex items-end justify-between gap-3"><h2 class="text-2xl sm:text-3xl font-extrabold">Meet our teachers</h2><a href="about.html" class="text-sm font-semibold text-brand">About us ›</a></div>
+  <div id="teachers" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><p class="text-neutral-500">Loading…</p></div>
 </section>
 
 <section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
@@ -90,6 +95,15 @@ getBatches().then(list => {
     <span class="w-9 h-9 shrink-0 rounded-full bg-brand text-white grid place-items-center">›</span>
   </a>`).join('');
 });
+api('teachers').then(t => {
+  $('teachers').innerHTML = t.length ? t.map(x => `
+    <div class="bg-white border rounded-3xl p-6 text-center">
+      <div class="flex justify-center">${avatar(x.photo, x.name, 112)}</div>
+      <h3 class="mt-4 font-extrabold">${esc(x.name)}</h3>
+      <p class="mt-1 text-sm font-semibold text-brand">${esc(x.degree)}</p>
+      <p class="text-sm text-neutral-600">${esc(x.institute)}</p>
+    </div>`).join('') : '<p class="text-neutral-500">Teachers will be listed soon.</p>';
+}).catch(() => { $('teachers').innerHTML = '<p class="text-red-600">Could not load teachers.</p>'; });
 api('notices').then(n => {
   $('noticeList').innerHTML = n.length ? n.map(x => `
     <article class="snap-start shrink-0 w-72 bg-white border rounded-2xl p-5">
