@@ -9,9 +9,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}</style>
 <title>SMART LEARNING – Coaching Centre, Gopalganj</title>
+<style>
+.slide{opacity:0;transition:opacity .9s ease}.slide.active{opacity:1}.slide.active img{animation:kenburns 7s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(9deg) scale(1.06)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}100%{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.float{animation:floaty 6s ease-in-out infinite}.float2{animation:floaty 8s ease-in-out infinite reverse}
+.cap{animation:bob 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.star{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both paused}.in .bar{animation-play-state:running}
+.sticker{animation:wiggle 3s ease-in-out infinite}
+.shimmer{background:linear-gradient(90deg,#fff,#fcd34d,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
+.pulse-ring{animation:ring 1.8s ease-out infinite}
+.marquee{display:flex;width:max-content;animation:marquee 28s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar{transform:none}}
+</style>
 </head>
 <body class="bg-neutral-50 text-neutral-900">
 <div id="site-header"></div>
+
+<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
+  <div id="slider" class="relative overflow-hidden rounded-[2rem] bg-neutral-900 aspect-video max-h-[78vh] w-full select-none">
+    <div class="slide active absolute inset-0"><img src="images/slide-1.jpg" alt="SMART LEARNING – Admission open for Class 4 to 10" class="w-full h-full object-cover"></div>
+    <div class="slide absolute inset-0"><img src="images/slide-2.jpg" alt="A SMART LEARNING teacher explaining a lesson in class" class="w-full h-full object-cover" loading="lazy"></div>
+    <div class="slide absolute inset-0"><img src="images/slide-3.jpg" alt="Students taking weekly and monthly exams" class="w-full h-full object-cover" loading="lazy"></div>
+    <div class="slide absolute inset-0"><img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor guiding a student" class="w-full h-full object-cover" loading="lazy"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10"></div>
+    <button id="prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">‹</button>
+    <button id="next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">›</button>
+    <div id="dots" class="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-2"></div>
+  </div>
+</section>
 
 <section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
   <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[#6e0a10] text-white p-8 sm:p-14">
@@ -62,11 +97,57 @@
   <div id="teachers" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><p class="text-neutral-500">Loading…</p></div>
 </section>
 
-<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
-  <div class="rounded-3xl bg-white border p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-    <div><h2 class="text-2xl sm:text-3xl font-extrabold">Admission is open <span class="text-brand">with offer fees</span></h2>
-      <p class="mt-2 text-neutral-600">Talk to us on phone or WhatsApp and reserve a seat in your class.</p></div>
-    <div class="flex gap-2 text-sm font-semibold shrink-0"><a href="tel:01624676835" class="bg-brand text-white px-5 py-3 rounded-full hover:bg-brand-dark">Call now</a><a href="https://wa.me/8801624676835" target="_blank" rel="noopener" class="border border-neutral-300 px-5 py-3 rounded-full">WhatsApp</a></div>
+<section id="admission" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-neutral-900 via-[#4a0b10] to-brand text-white">
+    <div class="float absolute -left-10 -top-10 w-44 h-44 rounded-full bg-white/10"></div>
+    <div class="float2 absolute left-1/3 bottom-8 w-16 h-16 rounded-full bg-amber-300/20"></div>
+    <div class="float absolute right-8 -bottom-16 w-56 h-56 rounded-full bg-white/10"></div>
+    <div class="relative grid md:grid-cols-2 gap-8 items-center p-7 sm:p-12">
+      <div>
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/25 rounded-full px-4 py-1.5 text-xs font-bold tracking-wide">
+          <span class="relative flex w-2.5 h-2.5"><span class="absolute inline-flex w-full h-full rounded-full bg-amber-300 opacity-75 animate-ping"></span><span class="relative inline-flex w-2.5 h-2.5 rounded-full bg-amber-400"></span></span>
+          ভর্তি চলছে · ADMISSION OPEN</span>
+        <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight">Admission is open <span class="shimmer">with offer fees</span></h2>
+        <p class="mt-3 text-red-100 max-w-lg">Class 4 to 10 · All subjects · Saturday – Thursday. Reserve your child’s seat today and learn with caring, expert teachers.</p>
+        <div class="mt-6 flex items-end gap-4">
+          <div><p class="text-xs font-semibold text-red-100">Offer fee from</p>
+            <p class="text-5xl sm:text-6xl font-extrabold leading-none">৳<span id="offerNum" data-to="800">800</span><span class="text-base font-semibold text-red-100"> / month</span></p></div>
+          <p class="pb-1 text-sm text-red-100"><span class="line-through" id="regNum">৳1000</span> regular</p>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+          <a href="tel:01624676835" class="pulse-ring bg-white text-brand px-6 py-3 rounded-full hover:bg-amber-100">📞 Call now</a>
+          <a href="https://wa.me/8801624676835" target="_blank" rel="noopener" class="bg-green-500 hover:bg-green-400 text-white px-6 py-3 rounded-full">WhatsApp</a>
+          <a href="fees.html" class="border border-white/50 px-6 py-3 rounded-full hover:bg-white/10">See all fees ›</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="sticker absolute right-2 top-0 z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-amber-400 text-neutral-900 font-extrabold grid place-items-center text-center leading-tight shadow-xl border-4 border-white/70">
+          <span class="text-[11px] tracking-wide">SAVE UP TO<br><span class="text-xl">৳<span id="saveNum" data-to="300">300</span></span><br>EVERY MONTH</span></div>
+        <svg viewBox="0 0 320 290" class="w-full max-w-sm mx-auto" role="img" aria-label="Graduation cap above rising bars showing growth">
+          <circle cx="160" cy="150" r="132" fill="rgba(255,255,255,.07)"/><circle cx="160" cy="150" r="92" fill="rgba(255,255,255,.07)"/>
+          <rect class="bar" x="62" y="205" width="38" height="48" rx="7" fill="#fde68a" style="animation-delay:.1s"/>
+          <rect class="bar" x="110" y="175" width="38" height="78" rx="7" fill="#fcd34d" style="animation-delay:.3s"/>
+          <rect class="bar" x="158" y="145" width="38" height="108" rx="7" fill="#fbbf24" style="animation-delay:.5s"/>
+          <rect class="bar" x="206" y="112" width="38" height="141" rx="7" fill="#ffffff" style="animation-delay:.7s"/>
+          <rect x="48" y="253" width="210" height="6" rx="3" fill="rgba(255,255,255,.45)"/>
+          <g class="cap">
+            <polygon points="150,22 232,54 150,86 68,54" fill="#fff"/>
+            <path d="M104 72v28q46 24 92 0V72l-46 18z" fill="#fde68a"/>
+            <line x1="222" y1="58" x2="222" y2="102" stroke="#fbbf24" stroke-width="4"/><circle cx="222" cy="107" r="6" fill="#fbbf24"/>
+          </g>
+          <text class="star" x="40" y="70" font-size="22" fill="#fde68a">✦</text>
+          <text class="star" x="270" y="120" font-size="26" fill="#fff" style="animation-delay:.8s">✦</text>
+          <text class="star" x="252" y="40" font-size="16" fill="#fcd34d" style="animation-delay:1.4s">✦</text>
+          <text class="star" x="30" y="170" font-size="16" fill="#fff" style="animation-delay:.4s">✦</text>
+        </svg>
+      </div>
+    </div>
+    <div class="relative border-t border-white/15 bg-black/20 py-3 overflow-hidden text-sm font-semibold text-red-50">
+      <div class="marquee">
+        <div class="flex shrink-0 gap-8 pr-8"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div>
+        <div class="flex shrink-0 gap-8 pr-8" aria-hidden="true"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -112,6 +193,46 @@ api('notices').then(n => {
       <p class="mt-2 text-sm text-neutral-600 whitespace-pre-line">${esc(x.body)}</p>
     </article>`).join('') : '<p class="text-neutral-500">No notices right now.</p>';
 }).catch(() => { $('noticeList').innerHTML = '<p class="text-red-600">Could not load notices.</p>'; });
+
+/* ---------- slider ---------- */
+(function () {
+  const slides = [...document.querySelectorAll('#slider .slide')], dots = $('dots');
+  let i = 0, timer;
+  dots.innerHTML = slides.map((_, k) => `<button data-i="${k}" aria-label="Go to slide ${k + 1}"></button>`).join('');
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    dots.querySelectorAll('button').forEach((d, k) => d.className = 'h-2.5 rounded-full transition-all ' + (k === i ? 'w-8 bg-white' : 'w-2.5 bg-white/55'));
+  }
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 5500); };
+  $('prev').onclick = () => { show(i - 1); play(); };
+  $('next').onclick = () => { show(i + 1); play(); };
+  dots.onclick = e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); play(); } };
+  const sl = $('slider'); let x0 = null;
+  sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+  sl.addEventListener('mouseenter', () => clearInterval(timer)); sl.addEventListener('mouseleave', play);
+  show(0); play();
+})();
+
+/* ---------- admission section: live fee numbers + count-up + reveal ---------- */
+function countUp(el) {
+  const to = +el.dataset.to, t0 = performance.now();
+  (function step(t) { const p = Math.min((t - t0) / 1300, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); else el.dataset.done = 1; })(t0);
+}
+function setNum(el, v) { el.dataset.to = v; if (el.dataset.done) el.textContent = v; }
+api('feeplans').then(p => {
+  if (!p.length) return;
+  const m = p.reduce((a, b) => b.offer < a.offer ? b : a);
+  setNum($('offerNum'), m.offer); $('regNum').textContent = '৳' + m.regular;
+  setNum($('saveNum'), Math.max(...p.map(x => x.regular - x.offer)));
+}).catch(() => {});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-to]').forEach(countUp);
+}), { threshold: 0.25 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
