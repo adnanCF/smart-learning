@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Portal – SMART LEARNING</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}</style>
+<script src="site.js"></script>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Manrope',system-ui,sans-serif}</style>
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen">
-<header class="bg-emerald-900 text-white">
+<body class="bg-neutral-50 text-slate-800 min-h-screen">
+<header class="bg-white border-b">
   <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="/" class="brand text-lg font-bold">SMART LEARNING</a>
-    <button id="logout" class="hidden text-sm border border-white/40 px-3 py-1.5 rounded-lg">Log out</button>
+    <a href="/" class="flex items-center gap-2"><img src="logo.png" class="h-11 w-11" alt=""><span class="font-extrabold">SMART <span class="text-brand">LEARNING</span></span></a>
+    <button id="logout" class="hidden text-sm border border-neutral-300 px-3 py-1.5 rounded-lg">Log out</button>
   </div>
 </header>
 
@@ -24,7 +26,7 @@
     <div><label class="text-sm font-medium">Password</label>
       <input id="spw" type="password" required class="mt-1 w-full border rounded-lg px-3 py-2" autocomplete="current-password"></div>
     <p id="lerr" class="text-red-600 text-sm"></p>
-    <button class="w-full bg-emerald-800 text-white font-semibold py-2.5 rounded-lg hover:bg-emerald-700">Log in</button>
+    <button class="w-full bg-brand text-white font-semibold py-2.5 rounded-lg hover:bg-brand-dark">Log in</button>
   </form>
 
   <div id="portal" class="hidden space-y-8">
@@ -42,7 +44,7 @@
       <h2 class="text-xl font-bold mb-3">My Exam Results</h2>
       <div class="bg-white rounded-xl shadow overflow-x-auto">
         <table class="w-full text-sm text-left">
-          <thead class="bg-emerald-50 text-emerald-900"><tr><th class="p-3">Exam</th><th class="p-3">Marks</th><th class="p-3">Merit position</th></tr></thead>
+          <thead class="bg-red-50 text-neutral-800"><tr><th class="p-3">Exam</th><th class="p-3">Marks</th><th class="p-3">Merit position</th></tr></thead>
           <tbody id="results"></tbody>
         </table>
       </div>
@@ -72,14 +74,14 @@ async function load() {
 function render({ profile: p, results, fees, files }) {
   $('loginBox').classList.add('hidden'); $('portal').classList.remove('hidden'); $('logout').classList.remove('hidden');
   const f = (l, v) => `<div><dt class="text-slate-500">${l}</dt><dd class="font-semibold text-base">${esc(v)}</dd></div>`;
-  $('profile').innerHTML = f('Name', p.name) + f('Student ID', p.id) + f('Class', p.class) + f('Batch', p.batch) + f('Guardian phone', p.guardian_phone);
+  $('profile').innerHTML = `<div class="col-span-2 sm:col-span-3">${avatar(p.photo, p.name, 88)}</div>` + f('Name', p.name) + f('Student ID', p.id) + f('Class', p.class) + f('Batch', p.batch) + f('Guardian phone', p.guardian_phone);
 
   $('files').innerHTML = Object.keys(TYPE_LABEL).map(t => {
     const list = files.filter(x => x.type === t);
     return `<div><h3 class="font-bold mb-2">${TYPE_LABEL[t]}</h3>` + (list.length ? `<div class="space-y-2">${list.map(x => `
       <div class="bg-white rounded-lg shadow-sm p-3 flex items-center justify-between gap-3">
         <div class="min-w-0"><p class="font-medium truncate">${esc(x.title)}</p><p class="text-xs text-slate-500">${fmtDay(x.file_date)}</p></div>
-        <a href="${driveView(x.file_id)}" target="_blank" rel="noopener" class="shrink-0 bg-emerald-800 text-white text-sm px-3 py-1.5 rounded-lg">View / Download PDF</a>
+        <a href="${driveView(x.file_id)}" target="_blank" rel="noopener" class="shrink-0 bg-brand text-white text-sm px-3 py-1.5 rounded-lg">View / Download PDF</a>
       </div>`).join('')}</div>` : '<p class="text-sm text-slate-500">Nothing uploaded yet.</p>') + '</div>';
   }).join('');
 

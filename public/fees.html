@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="site.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}</style>
+<title>Fees – SMART LEARNING</title>
+</head>
+<body class="bg-neutral-50 text-neutral-900">
+<div id="site-header"></div>
+
+<section class="max-w-6xl mx-auto px-4 pt-6">
+  <div class="rounded-[2rem] bg-gradient-to-br from-neutral-900 to-brand p-8 sm:p-14 text-white"><h1 class="text-3xl sm:text-5xl font-extrabold">Monthly Fees</h1><p class="mt-3 text-red-100">Offer fees are running now. Call to confirm and admit.</p></div>
+</section>
+
+<section class="max-w-4xl mx-auto px-4 mt-10">
+  <p class="text-sm font-bold mb-2">Quick filter:</p>
+  <div id="chips" class="flex flex-wrap gap-2 text-sm"></div>
+  <div id="list" class="mt-6 space-y-4"></div>
+  <div class="mt-8 bg-white border rounded-3xl p-5 text-sm text-neutral-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <p>Fees are per month. For admission or any question, call us.</p>
+    <a href="tel:01624676835" class="shrink-0 bg-brand text-white font-semibold px-5 py-2.5 rounded-full text-center hover:bg-brand-dark">📞 01624-676835</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="app.js"></script>
+<script>
+const FEES = [
+  { g: '4-5', title: 'Class 4 – 5', note: 'All subjects', reg: 1000, offer: 800 },
+  { g: '6-7', title: 'Class 6 – 7', note: 'All subjects', reg: 1100, offer: 900 },
+  { g: '8', title: 'Class 8', note: 'All subjects', reg: 1200, offer: 1000 },
+  { g: '9-10', title: 'Class 9 – 10 · Arts & Commerce', note: 'All subjects', reg: 1300, offer: 1100 },
+  { g: '9-10', title: 'Class 9 – 10 · Science', note: 'All subjects', reg: 1500, offer: 1200 }
+];
+const GROUPS = [['all', 'All classes'], ['4-5', 'Class 4 – 5'], ['6-7', 'Class 6 – 7'], ['8', 'Class 8'], ['9-10', 'Class 9 – 10']];
+const tk = n => '৳ ' + n.toLocaleString('en-US');
+let sel = 'all';
+function draw() {
+  $('chips').innerHTML = GROUPS.map(([k, n]) => `<button onclick="sel='${k}';draw()" class="px-4 py-1.5 rounded-full border font-semibold ${sel === k ? 'bg-brand text-white border-brand' : 'bg-white hover:border-brand'}">${n}</button>`).join('');
+  $('list').innerHTML = FEES.filter(f => sel === 'all' || f.g === sel).map(f => `
+    <div class="bg-white border rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4">
+      <div><h2 class="text-lg sm:text-xl font-extrabold">${f.title}</h2><p class="text-sm text-neutral-600 mt-1">${f.note} · Saturday – Thursday</p></div>
+      <div class="text-right shrink-0">
+        <p class="text-xs font-semibold text-neutral-500">Regular <span class="line-through">${tk(f.reg)}</span> <span class="ml-1 bg-red-50 text-brand rounded-full px-2 py-0.5">${tk(f.reg - f.offer)} off</span></p>
+        <p class="text-2xl font-extrabold text-brand">${tk(f.offer)}</p><p class="text-xs text-neutral-500">per month · offer fee</p>
+      </div>
+    </div>`).join('');
+}
+draw();
+</script>
+</body>
+</html>

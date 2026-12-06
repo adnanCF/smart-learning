@@ -3,110 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMART LEARNING – Coaching Center</title>
+<link rel="icon" href="logo.png">
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}</style>
+<script src="site.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}</style>
+<title>SMART LEARNING – Coaching Centre, Gopalganj</title>
 </head>
-<body class="bg-stone-50 text-slate-800">
-<header class="bg-emerald-900 text-white">
-  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-    <a href="/" class="brand text-xl font-bold tracking-wide">SMART LEARNING</a>
-    <div class="flex gap-2 text-sm">
-      <a href="student.html" class="bg-amber-400 text-emerald-950 font-semibold px-3 py-2 rounded-lg hover:bg-amber-300">Student Login</a>
-      <a href="admin.html" class="border border-white/40 px-3 py-2 rounded-lg hover:bg-white/10">Admin Login</a>
+<body class="bg-neutral-50 text-neutral-900">
+<div id="site-header"></div>
+
+<section class="max-w-6xl mx-auto px-4 pt-6">
+  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[#6e0a10] text-white p-8 sm:p-14">
+    <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/10"></div>
+    <div class="absolute right-24 -bottom-28 w-64 h-64 rounded-full bg-white/10"></div>
+    <img src="logo.png" alt="" class="hidden lg:block absolute right-16 top-1/2 -translate-y-1/2 w-56 h-56 rounded-full shadow-2xl">
+    <p class="relative text-xs font-bold tracking-[.25em] uppercase text-red-100">Be smart · Gopalganj</p>
+    <h1 class="relative mt-3 text-3xl sm:text-5xl font-extrabold leading-tight max-w-xl">Smart people can change the nation.</h1>
+    <p class="relative mt-4 text-red-50 max-w-lg">Caring, disciplined coaching for Class 4 to 10 in all subjects, with regular exams and personal guidance. Saturday – Thursday.</p>
+    <div class="relative mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+      <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full">Call to admit</a>
+      <a href="student.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">Student Login</a>
+      <a href="fees.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">See offer fees</a>
     </div>
   </div>
-  <div class="max-w-5xl mx-auto px-4 pt-10 pb-14">
-    <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-2xl">Small batches. Weekly tests. Every student known by name.</h1>
-    <p class="mt-4 text-emerald-100 max-w-xl">SMART LEARNING coaching center helps students of Class 4 to 10 build strong basics in all subjects with regular exams and personal guidance.</p>
-    <div class="mt-6 flex flex-wrap gap-2 text-sm">
-      <a href="#notices" class="bg-white text-emerald-900 font-semibold px-4 py-2 rounded-lg">Read notices</a>
-      <a href="#contact" class="border border-white/40 px-4 py-2 rounded-lg">Contact us</a>
-    </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 mt-14 grid md:grid-cols-2 gap-8 items-start">
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">One place for every class from 4 to 10</h2>
+    <div id="classList" class="mt-5 space-y-3"></div>
   </div>
-</header>
+  <div class="bg-neutral-900 text-white rounded-3xl p-7">
+    <h3 class="text-xl font-extrabold">Why SMART LEARNING?</h3>
+    <ul class="mt-4 space-y-3 text-sm text-neutral-200">
+      <li>✅ All subjects taught by trained engineering graduates</li>
+      <li>✅ Saturday to Thursday, with a fixed time for every class</li>
+      <li>✅ Regular exams with merit position for every student</li>
+      <li>✅ Lecture sheets and exam papers online for your class</li>
+      <li>✅ Parents can check results and monthly fee status anytime</li>
+      <li>✅ Affordable monthly fees with a running offer</li>
+    </ul>
+    <a href="about.html" class="inline-block mt-6 bg-brand px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark">Know more about us</a>
+  </div>
+</section>
 
-<main class="max-w-5xl mx-auto px-4 py-10 space-y-12">
-  <section id="notices">
-    <h2 class="text-2xl font-bold mb-4">Notice Board</h2>
-    <div id="noticeList" class="space-y-3"><p class="text-slate-500">Loading notices…</p></div>
-  </section>
+<section class="max-w-6xl mx-auto px-4 mt-14">
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">1</p><p class="text-sm text-neutral-600">Year of trust</p></div>
+    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">30+</p><p class="text-sm text-neutral-600">Students taught</p></div>
+    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">4</p><p class="text-sm text-neutral-600">Expert teachers</p></div>
+    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">7</p><p class="text-sm text-neutral-600">Classes (4 – 10)</p></div>
+  </div>
+</section>
 
-  <section>
-    <h2 class="text-2xl font-bold mb-4">Classes</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 4</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 7:00 AM – 8:15 AM</p>
-        <p class="text-slate-500 text-sm mt-2">Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.</p>
-      </div>
-      <div class="bg-white border-l-4 border-amber-500 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 5</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 7:00 AM – 8:15 AM</p>
-        <p class="text-slate-500 text-sm mt-2">Encouraging and engaging. Strengthens basics and builds a steady habit of daily study.</p>
-      </div>
-      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 6</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 8:15 AM – 9:30 AM</p>
-        <p class="text-slate-500 text-sm mt-2">Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.</p>
-      </div>
-      <div class="bg-white border-l-4 border-amber-500 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 7</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 8:15 AM – 9:30 AM</p>
-        <p class="text-slate-500 text-sm mt-2">Focused and practical. Sharpens understanding, problem-solving and independent thinking.</p>
-      </div>
-      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 8</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 4:00 PM – 5:15 PM</p>
-        <p class="text-slate-500 text-sm mt-2">Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.</p>
-      </div>
-      <div class="bg-white border-l-4 border-amber-500 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 9</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 5:15 PM – 6:30 PM</p>
-        <p class="text-slate-500 text-sm mt-2">Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.</p>
-      </div>
-      <div class="bg-white border-l-4 border-emerald-700 rounded-lg p-4 shadow-sm">
-        <h3 class="font-bold text-lg">Class 10</h3>
-        <p class="text-emerald-800 text-sm font-semibold mt-1">All subjects</p>
-        <p class="text-slate-600 text-sm">Saturday – Thursday, 4:00 PM – 5:30 PM</p>
-        <p class="text-slate-500 text-sm mt-2">Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.</p>
-      </div>
-    </div>
-  </section>
+<section class="max-w-6xl mx-auto px-4 mt-14">
+  <div class="rounded-3xl bg-white border p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+    <div><h2 class="text-2xl sm:text-3xl font-extrabold">Admission is open <span class="text-brand">with offer fees</span></h2>
+      <p class="mt-2 text-neutral-600">Talk to us on phone or WhatsApp and reserve a seat in your class.</p></div>
+    <div class="flex gap-2 text-sm font-semibold shrink-0"><a href="tel:01624676835" class="bg-brand text-white px-5 py-3 rounded-full hover:bg-brand-dark">Call now</a><a href="https://wa.me/8801624676835" target="_blank" rel="noopener" class="border border-neutral-300 px-5 py-3 rounded-full">WhatsApp</a></div>
+  </div>
+</section>
 
-  <section>
-    <h2 class="text-2xl font-bold mb-4">Tutoring</h2>
-    <div class="grid sm:grid-cols-2 gap-4 text-sm">
-      <div class="bg-white rounded-lg p-4 shadow-sm"><h3 class="font-bold text-base">Coaching Address</h3><p class="text-slate-600 mt-1">Against Ansar Camp, Gopalganj Sadar, Gopalganj</p></div>
-      <div class="bg-white rounded-lg p-4 shadow-sm"><h3 class="font-bold text-base">Home Tution</h3><p class="text-slate-600 mt-1">Skilled and Trustworthy Home Tutor</p></div>
-    </div>
-  </section>
+<section id="notices" class="max-w-6xl mx-auto px-4 mt-14">
+  <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">Notice Board</h2>
+  <div id="noticeList" class="flex gap-4 overflow-x-auto pb-3 snap-x"><p class="text-neutral-500">Loading notices…</p></div>
+</section>
 
-  <section id="contact" class="bg-emerald-900 text-white rounded-xl p-6">
-    <h2 class="text-2xl font-bold mb-3">Contact</h2>
-    <p>Phone: +880 1624-676835, +880 1964-317562</p>
-    <p>Email: smartlearning9217@gmail.com</p>
-    <p>Office hours: Saturday – Thursday, 7:00 AM – 9:30 AM and 4:00 PM - 6:30 PM</p>
-  </section>
-</main>
-<footer class="text-center text-sm text-slate-500 pb-8">© <span id="yr"></span> SMART LEARNING Coaching Center</footer>
+<section id="contact" class="max-w-6xl mx-auto px-4 mt-14">
+  <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">Contact us</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+    <div class="bg-white border rounded-2xl p-5"><p class="font-bold">📞 Phone</p><p class="mt-2 text-neutral-600">01624-676835<br>01964-317562</p><p class="text-xs text-neutral-500 mt-1">WhatsApp available</p></div>
+    <div class="bg-white border rounded-2xl p-5"><p class="font-bold">✉️ Email</p><a href="mailto:smartlearning9217@gmail.com" class="mt-2 block text-neutral-600 break-all hover:text-brand">smartlearning9217@gmail.com</a></div>
+    <div class="bg-white border rounded-2xl p-5"><p class="font-bold">📘 Facebook</p><a href="https://www.facebook.com/profile.php?id=61573617203826" target="_blank" rel="noopener" class="mt-2 block text-brand font-semibold">Visit our page</a></div>
+    <div class="bg-white border rounded-2xl p-5"><p class="font-bold">📍 Address</p><p class="mt-2 text-neutral-600">Against Ansar Camp, Gopalganj Sadar, Gopalganj</p></div>
+  </div>
+</section>
 
+<div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-$('yr').textContent = new Date().getFullYear();
+$('classList').innerHTML = SCHEDULE.map(s => `
+  <a href="schedule.html#c${s.c}" class="flex items-center justify-between gap-3 bg-white border rounded-2xl p-4 hover:border-brand">
+    <div><h3 class="font-bold">Class ${s.c}</h3><p class="text-xs text-neutral-500">All subjects · ${s.time}</p></div>
+    <span class="w-9 h-9 shrink-0 rounded-full bg-brand text-white grid place-items-center">›</span>
+  </a>`).join('');
 api('notices').then(n => {
   $('noticeList').innerHTML = n.length ? n.map(x => `
-    <article class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-amber-400">
-      <div class="flex justify-between gap-2"><h3 class="font-bold">${esc(x.title)}</h3><span class="text-xs text-slate-500 whitespace-nowrap">${fmtDate(x.created_at)}</span></div>
-      <p class="text-slate-700 mt-1 whitespace-pre-line">${esc(x.body)}</p>
-    </article>`).join('') : '<p class="text-slate-500">No notices right now.</p>';
+    <article class="snap-start shrink-0 w-72 bg-white border rounded-2xl p-5">
+      <p class="text-xs font-semibold text-brand">${fmtDate(x.created_at)}</p>
+      <h3 class="mt-1 font-bold">${esc(x.title)}</h3>
+      <p class="mt-2 text-sm text-neutral-600 whitespace-pre-line">${esc(x.body)}</p>
+    </article>`).join('') : '<p class="text-neutral-500">No notices right now.</p>';
 }).catch(() => { $('noticeList').innerHTML = '<p class="text-red-600">Could not load notices.</p>'; });
 </script>
 </body>

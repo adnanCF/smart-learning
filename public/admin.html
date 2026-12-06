@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Panel – SMART LEARNING</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{font-family:'Hind Siliguri',system-ui,sans-serif}h1,h2,h3,.brand{font-family:'Fraunces',Georgia,serif}
+<script src="site.js"></script>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Manrope',system-ui,sans-serif}
 .inp{border:1px solid #cbd5e1;border-radius:.5rem;padding:.5rem .75rem;width:100%;background:#fff}
-.btn{background:#065f46;color:#fff;font-weight:600;padding:.5rem 1rem;border-radius:.5rem}
-.btn:hover{background:#047857}.tabbtn.on{background:#fbbf24;color:#064e3b}</style>
+.btn{background:#d4141c;color:#fff;font-weight:600;padding:.5rem 1rem;border-radius:.5rem}
+.btn:hover{background:#a80f16}.tabbtn.on{background:#d4141c;color:#fff}</style>
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen">
-<header class="bg-emerald-900 text-white">
+<body class="bg-neutral-50 text-slate-800 min-h-screen">
+<header class="bg-white border-b">
   <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="/" class="brand text-lg font-bold">SMART LEARNING · Admin</a>
-    <button id="logout" class="hidden text-sm border border-white/40 px-3 py-1.5 rounded-lg">Log out</button>
+    <a href="/" class="flex items-center gap-2"><img src="logo.png" class="h-11 w-11" alt=""><span class="font-extrabold">SMART <span class="text-brand">LEARNING</span></span> <span class="text-xs bg-neutral-100 px-2 py-1 rounded">Admin</span></a>
+    <button id="logout" class="hidden text-sm border border-neutral-300 px-3 py-1.5 rounded-lg">Log out</button>
   </div>
 </header>
 
@@ -30,11 +32,12 @@
 
   <div id="app" class="hidden">
     <nav class="flex gap-2 overflow-x-auto pb-3 text-sm">
-      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
-      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
-      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
-      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="fees">Fees</button>
-      <button class="tabbtn bg-emerald-800 text-white px-3 py-2 rounded-lg whitespace-nowrap" data-tab="notices">Notices</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="fees">Fees</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="notices">Notices</button>
     </nav>
 
     <!-- STUDENTS -->
@@ -47,11 +50,12 @@
         <input id="st_batch" class="inp" placeholder="Batch (e.g. Morning A)" required>
         <input id="st_phone" class="inp" placeholder="Guardian phone" required>
         <input id="st_pw" class="inp" placeholder="Password">
+        <div class="sm:col-span-3 flex items-center gap-3"><img id="st_prev" alt="" class="hidden w-12 h-12 rounded-full object-cover"><label class="text-sm text-slate-600">Photo (optional) <input id="st_photo" type="file" accept="image/*" class="block text-xs mt-1"></label></div>
         <div class="sm:col-span-3 flex gap-2"><button class="btn" id="stSave">Add student</button><button type="button" id="stCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
         <p id="stNote" class="sm:col-span-3 text-xs text-slate-500">Password is required for new students. When editing, leave it empty to keep the old password.</p>
       </form>
       <div class="bg-white rounded-xl shadow overflow-x-auto">
-        <table class="w-full text-sm text-left"><thead class="bg-emerald-50"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Class</th><th class="p-3">Batch</th><th class="p-3">Phone</th><th class="p-3"></th></tr></thead>
+        <table class="w-full text-sm text-left"><thead class="bg-red-50"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Class</th><th class="p-3">Batch</th><th class="p-3">Phone</th><th class="p-3"></th></tr></thead>
         <tbody id="stList"></tbody></table>
       </div>
     </section>
@@ -104,6 +108,20 @@
       </div>
     </section>
 
+    <!-- TEACHERS -->
+    <section id="t-teachers" class="tab hidden space-y-4">
+      <form id="teForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
+        <h2 class="sm:col-span-3 font-bold text-lg" id="teTitle">Add teacher</h2>
+        <input id="te_name" class="inp" placeholder="Full name" required>
+        <input id="te_degree" class="inp" placeholder="Degree (e.g. BSc in Textile Engineering)">
+        <input id="te_inst" class="inp" placeholder="Institute">
+        <input id="te_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <div class="sm:col-span-2 flex items-center gap-3"><img id="te_prev" alt="" class="hidden w-12 h-12 rounded-full object-cover"><label class="text-sm text-slate-600">Photo <input id="te_photo" type="file" accept="image/*" class="block text-xs mt-1"></label></div>
+        <div class="sm:col-span-3 flex gap-2"><button class="btn" id="teSave">Add teacher</button><button type="button" id="teCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div id="teList" class="space-y-2"></div>
+    </section>
+
     <!-- NOTICES -->
     <section id="t-notices" class="tab hidden space-y-4">
       <form id="ntForm" class="bg-white rounded-xl shadow p-4 space-y-3">
@@ -139,7 +157,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -156,19 +174,20 @@ $('logout').onclick = () => { localStorage.removeItem(K); init(); };
 function loadStudents() {
   run(async () => {
     STUDENTS = await A('admin/students');
-    $('stList').innerHTML = STUDENTS.length ? STUDENTS.map(s => `<tr class="border-t"><td class="p-3 font-semibold">${esc(s.id)}</td><td class="p-3">${esc(s.name)}</td><td class="p-3">${esc(s.class)}</td><td class="p-3">${esc(s.batch)}</td><td class="p-3">${esc(s.guardian_phone)}</td>
-      <td class="p-3 whitespace-nowrap"><button class="text-emerald-800 font-semibold mr-3" onclick="editSt('${esc(s.id)}')">Edit</button><button class="text-red-600 font-semibold" onclick="delSt('${esc(s.id)}')">Delete</button></td></tr>`).join('')
+    $('stList').innerHTML = STUDENTS.length ? STUDENTS.map(s => `<tr class="border-t"><td class="p-3 font-semibold"><div class="flex items-center gap-2">${avatar(s.photo, s.name, 32)}${esc(s.id)}</div></td><td class="p-3">${esc(s.name)}</td><td class="p-3">${esc(s.class)}</td><td class="p-3">${esc(s.batch)}</td><td class="p-3">${esc(s.guardian_phone)}</td>
+      <td class="p-3 whitespace-nowrap"><button class="text-brand font-semibold mr-3" onclick="editSt('${esc(s.id)}')">Edit</button><button class="text-red-600 font-semibold" onclick="delSt('${esc(s.id)}')">Delete</button></td></tr>`).join('')
       : '<tr><td colspan="6" class="p-4 text-slate-500">No students yet. Add the first one above.</td></tr>';
   });
 }
 function resetSt() {
-  editing = null; $('stForm').reset(); $('st_id').readOnly = false; $('stTitle').textContent = 'Add student';
+  editing = null; $('stForm').reset(); $('st_prev').classList.add('hidden'); $('st_id').readOnly = false; $('stTitle').textContent = 'Add student';
   $('stSave').textContent = 'Add student'; $('stCancel').classList.add('hidden');
 }
 function editSt(id) {
   const s = STUDENTS.find(x => x.id === id); editing = id;
   $('st_id').value = s.id; $('st_id').readOnly = true; $('st_name').value = s.name; $('st_class').value = s.class;
   $('st_batch').value = s.batch; $('st_phone').value = s.guardian_phone; $('st_pw').value = '';
+  if (s.photo) { $('st_prev').src = s.photo; $('st_prev').classList.remove('hidden'); } else $('st_prev').classList.add('hidden');
   $('stTitle').textContent = 'Edit ' + id; $('stSave').textContent = 'Save changes'; $('stCancel').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -180,10 +199,42 @@ $('stCancel').onclick = resetSt;
 $('stForm').addEventListener('submit', e => {
   e.preventDefault();
   run(async () => {
-    const body = { id: $('st_id').value, name: $('st_name').value, class: $('st_class').value, batch: $('st_batch').value, guardian_phone: $('st_phone').value, password: $('st_pw').value };
+    const body = { id: $('st_id').value, name: $('st_name').value, class: $('st_class').value, batch: $('st_batch').value, guardian_phone: $('st_phone').value, password: $('st_pw').value, photo: await photoOf('st_photo', 200) };
     if (editing) await A('admin/students/' + encodeURIComponent(editing), { method: 'PUT', body });
     else await A('admin/students', { method: 'POST', body });
     resetSt(); loadStudents();
+  });
+});
+
+$('st_photo').onchange = () => run(async () => { const f = $('st_photo').files[0]; if (f) { $('st_prev').src = await readPhoto(f, 200); $('st_prev').classList.remove('hidden'); } });
+
+/* ---------- teachers ---------- */
+let TEACHERS = [], teEditing = null;
+function loadTeachers() {
+  run(async () => {
+    TEACHERS = await api('teachers');
+    $('teList').innerHTML = TEACHERS.length ? TEACHERS.map(t => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3">${avatar(t.photo, t.name, 48)}
+      <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(t.name)}</p><p class="text-xs text-slate-500 truncate">${esc(t.degree)} · ${esc(t.institute)}</p></div>
+      <button class="text-brand font-semibold text-sm" onclick="editTe(${t.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delTe(${t.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No teachers yet.</p>';
+  });
+}
+function resetTe() { teEditing = null; $('teForm').reset(); $('te_prev').classList.add('hidden'); $('teTitle').textContent = 'Add teacher'; $('teSave').textContent = 'Add teacher'; $('teCancel').classList.add('hidden'); }
+function editTe(id) {
+  const t = TEACHERS.find(x => x.id === id); teEditing = id;
+  $('te_name').value = t.name; $('te_degree').value = t.degree || ''; $('te_inst').value = t.institute || ''; $('te_order').value = t.sort_order;
+  if (t.photo) { $('te_prev').src = t.photo; $('te_prev').classList.remove('hidden'); } else $('te_prev').classList.add('hidden');
+  $('teTitle').textContent = 'Edit ' + t.name; $('teSave').textContent = 'Save changes'; $('teCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delTe(id) { if (confirm('Delete this teacher?')) run(async () => { await A('admin/teachers/' + id, { method: 'DELETE' }); loadTeachers(); }); }
+$('teCancel').onclick = resetTe;
+$('te_photo').onchange = () => run(async () => { const f = $('te_photo').files[0]; if (f) { $('te_prev').src = await readPhoto(f, 400); $('te_prev').classList.remove('hidden'); } });
+$('teForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const body = { name: $('te_name').value, degree: $('te_degree').value, institute: $('te_inst').value, sort_order: $('te_order').value, photo: await photoOf('te_photo', 400) };
+    if (teEditing) await A('admin/teachers/' + teEditing, { method: 'PUT', body }); else await A('admin/teachers', { method: 'POST', body });
+    resetTe(); loadTeachers();
   });
 });
 
@@ -194,7 +245,7 @@ function loadFiles() {
     FILES = await A('admin/files');
     $('flList').innerHTML = FILES.length ? FILES.map(f => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center justify-between gap-3">
       <div class="min-w-0"><p class="font-medium truncate">${esc(f.title)}</p><p class="text-xs text-slate-500">${f.class === 'All' ? 'All classes' : 'Class ' + esc(f.class)} · ${TL[f.type]} · ${fmtDay(f.file_date)}</p></div>
-      <div class="shrink-0 flex gap-3 text-sm"><a class="text-emerald-800 font-semibold" target="_blank" rel="noopener" href="${driveView(f.file_id)}">Open</a><button class="text-red-600 font-semibold" onclick="delFile(${f.id})">Delete</button></div></div>`).join('')
+      <div class="shrink-0 flex gap-3 text-sm"><a class="text-brand font-semibold" target="_blank" rel="noopener" href="${driveView(f.file_id)}">Open</a><button class="text-red-600 font-semibold" onclick="delFile(${f.id})">Delete</button></div></div>`).join('')
       : '<p class="text-slate-500">No PDFs added yet.</p>';
   });
 }
