@@ -15,13 +15,13 @@
 </head>
 <body class="bg-neutral-50 text-slate-800 min-h-screen">
 <header class="bg-white border-b">
-  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
     <a href="/" class="flex items-center gap-2"><img src="logo.png" class="h-11 w-11" alt=""><span class="font-extrabold">SMART <span class="text-brand">LEARNING</span></span> <span class="text-xs bg-neutral-100 px-2 py-1 rounded">Admin</span></a>
     <button id="logout" class="hidden text-sm border border-neutral-300 px-3 py-1.5 rounded-lg">Log out</button>
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-4 py-6">
+<main class="max-w-7xl mx-auto px-4 sm:px-8 py-6">
   <form id="login" class="hidden max-w-sm mx-auto bg-white rounded-xl shadow p-6 space-y-4">
     <h1 class="text-2xl font-bold">Admin Login</h1>
     <input id="aid" required placeholder="Admin ID" class="inp" autocomplete="username">
@@ -142,7 +142,13 @@ const CLASSES = ['4', '5', '6', '7', '8', '9', '10'];
 const TL = { lecture: 'Lecture Sheet', question: 'Exam Question', answer: 'Exam Answer' };
 let STUDENTS = [], editing = null, FILES = [], feeState = {};
 const A = (p, o = {}) => api(p, { ...o, key: K });
-const run = async fn => { try { await fn(); } catch (e) { alert(e.message); if (e.status === 401) init(); } };
+const run = async fn => {
+  try { await fn(); }
+  catch (e) {
+    if (e.status === 401) { localStorage.removeItem(K); init(); $('lerr').textContent = 'Your session ended. Please log in again.'; return; }
+    alert(e.message);
+  }
+};
 
 $('st_class').innerHTML = CLASSES.map(c => `<option value="${c}">Class ${c}</option>`).join('');
 $('fl_class').innerHTML = '<option value="All">All classes</option>' + CLASSES.map(c => `<option value="${c}">Class ${c}</option>`).join('');
