@@ -33,6 +33,7 @@
   <div id="app" class="hidden">
     <nav class="flex gap-2 overflow-x-auto pb-3 text-sm">
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
@@ -108,6 +109,22 @@
       </div>
     </section>
 
+    <!-- SCHEDULE -->
+    <section id="t-batches" class="tab hidden space-y-4">
+      <form id="baForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
+        <h2 class="sm:col-span-3 font-bold text-lg" id="baTitle">Add batch</h2>
+        <input id="ba_title" class="inp" placeholder="Class name (e.g. Class 4)" required>
+        <input id="ba_subjects" class="inp" placeholder="Subjects" value="All subjects">
+        <input id="ba_days" class="inp" placeholder="Days" value="Saturday – Thursday">
+        <input id="ba_time" class="inp" placeholder="Time (e.g. 7:00 AM – 8:15 AM)" required>
+        <select id="ba_shift" class="inp"><option>Morning</option><option>Afternoon</option><option>Evening</option><option value="">No label</option></select>
+        <input id="ba_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <textarea id="ba_desc" class="inp sm:col-span-3" rows="2" placeholder="Short description (optional)"></textarea>
+        <div class="sm:col-span-3 flex gap-2"><button class="btn" id="baSave">Add batch</button><button type="button" id="baCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div id="baList" class="space-y-2"></div>
+    </section>
+
     <!-- TEACHERS -->
     <section id="t-teachers" class="tab hidden space-y-4">
       <form id="teForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
@@ -163,7 +180,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'batches') loadBatches(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -213,6 +230,35 @@ $('stForm').addEventListener('submit', e => {
 });
 
 $('st_photo').onchange = () => run(async () => { const f = $('st_photo').files[0]; if (f) { $('st_prev').src = await readPhoto(f, 200); $('st_prev').classList.remove('hidden'); } });
+
+/* ---------- schedule ---------- */
+let BATCHES = [], baEditing = null;
+function loadBatches() {
+  run(async () => {
+    BATCHES = await api('batches');
+    $('baList').innerHTML = BATCHES.length ? BATCHES.map(b => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3">
+      <div class="min-w-0 flex-1"><p class="font-semibold">${esc(b.title)} <span class="text-xs text-slate-500 font-normal">· ${esc(b.shift)}</span></p><p class="text-xs text-slate-500">${esc(b.subjects)} · ${esc(b.days)} · <b>${esc(b.time)}</b></p></div>
+      <button class="text-brand font-semibold text-sm" onclick="editBa(${b.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delBa(${b.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No batches yet.</p>';
+  });
+}
+function resetBa() { baEditing = null; $('baForm').reset(); $('baTitle').textContent = 'Add batch'; $('baSave').textContent = 'Add batch'; $('baCancel').classList.add('hidden'); }
+function editBa(id) {
+  const b = BATCHES.find(x => x.id === id); baEditing = id;
+  $('ba_title').value = b.title; $('ba_subjects').value = b.subjects || ''; $('ba_days').value = b.days || ''; $('ba_time').value = b.time || '';
+  $('ba_shift').value = b.shift || ''; $('ba_order').value = b.sort_order; $('ba_desc').value = b.description || '';
+  $('baTitle').textContent = 'Edit ' + b.title; $('baSave').textContent = 'Save changes'; $('baCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delBa(id) { if (confirm('Delete this batch from the schedule?')) run(async () => { await A('admin/batches/' + id, { method: 'DELETE' }); loadBatches(); }); }
+$('baCancel').onclick = resetBa;
+$('baForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const body = { title: $('ba_title').value, subjects: $('ba_subjects').value, days: $('ba_days').value, time: $('ba_time').value, shift: $('ba_shift').value, sort_order: $('ba_order').value, description: $('ba_desc').value };
+    if (baEditing) await A('admin/batches/' + baEditing, { method: 'PUT', body }); else await A('admin/batches', { method: 'POST', body });
+    resetBa(); loadBatches();
+  });
+});
 
 /* ---------- teachers ---------- */
 let TEACHERS = [], teEditing = null;

@@ -83,11 +83,13 @@
 <div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-$('classList').innerHTML = SCHEDULE.map(s => `
-  <a href="schedule.html#c${s.c}" class="flex items-center justify-between gap-3 bg-white border rounded-2xl p-4 hover:border-brand">
-    <div><h3 class="font-bold">Class ${s.c}</h3><p class="text-xs text-neutral-500">All subjects · ${s.time}</p></div>
+getBatches().then(list => {
+  $('classList').innerHTML = list.map(s => `
+  <a href="schedule.html#b${s.id}" class="flex items-center justify-between gap-3 bg-white border rounded-2xl p-4 hover:border-brand">
+    <div><h3 class="font-bold">${esc(s.title)}</h3><p class="text-xs text-neutral-500">${esc(s.subjects)} · ${esc(s.time)}</p></div>
     <span class="w-9 h-9 shrink-0 rounded-full bg-brand text-white grid place-items-center">›</span>
   </a>`).join('');
+});
 api('notices').then(n => {
   $('noticeList').innerHTML = n.length ? n.map(x => `
     <article class="snap-start shrink-0 w-72 bg-white border rounded-2xl p-5">

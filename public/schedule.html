@@ -26,18 +26,18 @@
 <div id="site-footer"></div>
 <script src="app.js"></script>
 <script>
-let sel = (location.hash.match(/^#c(\d+)$/) || [])[1] || 'all';
+let sel = (location.hash.match(/^#b(\d+)$/) || [])[1] || 'all', BATCHES = [];
 function draw() {
-  $('chips').innerHTML = [['all', 'All classes']].concat(SCHEDULE.map(s => [s.c, 'Class ' + s.c])).map(([k, n]) =>
-    `<button onclick="sel='${k}';draw()" class="px-4 py-1.5 rounded-full border font-semibold ${sel === k ? 'bg-brand text-white border-brand' : 'bg-white hover:border-brand'}">${n}</button>`).join('');
-  $('list').innerHTML = SCHEDULE.filter(s => sel === 'all' || s.c === sel).map(s => `
+  $('chips').innerHTML = [{ id: 'all', title: 'All classes' }].concat(BATCHES).map(s =>
+    `<button onclick="sel='${s.id}';draw()" class="px-4 py-1.5 rounded-full border font-semibold ${sel === String(s.id) ? 'bg-brand text-white border-brand' : 'bg-white hover:border-brand'}">${esc(s.title)}</button>`).join('');
+  $('list').innerHTML = BATCHES.filter(s => sel === 'all' || String(s.id) === sel).map(s => `
     <div class="bg-white border rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div><h2 class="text-xl font-extrabold">Class ${s.c}</h2><p class="text-sm text-neutral-600 mt-1">${s.tag}</p>
-        <p class="text-xs font-semibold text-neutral-500 mt-2">All subjects · Saturday – Thursday</p></div>
-      <div class="sm:text-right shrink-0"><p class="text-lg font-extrabold text-brand">${s.time}</p><span class="inline-block mt-1 text-xs font-bold bg-red-50 text-brand rounded-full px-3 py-1">${s.shift} batch</span></div>
+      <div><h2 class="text-xl font-extrabold">${esc(s.title)}</h2><p class="text-sm text-neutral-600 mt-1">${esc(s.description)}</p>
+        <p class="text-xs font-semibold text-neutral-500 mt-2">${esc(s.subjects)} · ${esc(s.days)}</p></div>
+      <div class="sm:text-right shrink-0"><p class="text-lg font-extrabold text-brand">${esc(s.time)}</p>${s.shift ? `<span class="inline-block mt-1 text-xs font-bold bg-red-50 text-brand rounded-full px-3 py-1">${esc(s.shift)} batch</span>` : ''}</div>
     </div>`).join('');
 }
-draw();
+getBatches().then(b => { BATCHES = b; draw(); });
 </script>
 </body>
 </html>

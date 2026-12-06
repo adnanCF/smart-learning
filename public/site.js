@@ -47,3 +47,8 @@ function siteInit() {
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING. All rights reserved.</p><a href="admin.html" class="font-semibold hover:text-brand">Admin Login</a></div></div></footer>`;
 }
 document.addEventListener('DOMContentLoaded', siteInit);
+
+async function getBatches() {
+  try { const b = await api('batches'); if (b.length) return b; } catch (e) {}
+  return SCHEDULE.map((s, i) => ({ id: i + 1, title: 'Class ' + s.c, subjects: 'All subjects', days: 'Saturday – Thursday', time: s.time, shift: s.shift, description: s.tag }));
+}
