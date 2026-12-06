@@ -28,6 +28,7 @@ async function verify(env, req) {
   if (!b || !s || s !== await hmac(env.SESSION_SECRET, b)) return null;
   try { const p = JSON.parse(atob(b)); return p.exp > Date.now() ? p : null; } catch { return null; }
 }
+const okPhoto = p => !p || (/^data:image\/(jpeg|png|webp);base64,/.test(p) && p.length < 400000);
 const clean = v => String(v ?? '').trim();
 
 export async function onRequest({ request, env, params }) {
@@ -38,6 +39,9 @@ export async function onRequest({ request, env, params }) {
     // ---------- public ----------
     if (path === 'notices' && m === 'GET')
       return J((await db.prepare('SELECT * FROM notices ORDER BY id DESC LIMIT 50').all()).results);
+
+    if (path === 'teachers' && m === 'GET')
+      return J((await db.prepare('SELECT id,name,degree,institute,photo,sort_order FROM teachers ORDER BY sort_order,id').all()).results);
 
     if (path === 'login' && m === 'POST') {
       if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
@@ -61,7 +65,7 @@ export async function onRequest({ request, env, params }) {
     // ---------- student ----------
     if (path === 'me' && m === 'GET') {
       if (u.role !== 'student') return err('Students only', 403);
-      const profile = await db.prepare('SELECT id,name,class,batch,guardian_phone FROM students WHERE id=?').bind(u.id).first();
+      const profile = await db.prepare('SELECT id,name,class,batch,guardian_phone,photo FROM students WHERE id=?').bind(u.id).first();
       if (!profile) return err('Account removed', 401);
       const results = (await db.prepare('SELECT exam_name,marks,total,merit_position FROM results WHERE student_id=? ORDER BY id DESC').bind(u.id).all()).results;
       const fees = (await db.prepare('SELECT year,month,status FROM fees WHERE student_id=?').bind(u.id).all()).results;
@@ -75,7 +79,7 @@ export async function onRequest({ request, env, params }) {
     const [, res, rid] = seg;
 
     if (res === 'students') {
-      if (m === 'GET') return J((await db.prepare('SELECT id,name,class,batch,guardian_phone FROM students ORDER BY class,id').all()).results);
+      if (m === 'GET') return J((await db.prepare('SELECT id,name,class,batch,guardian_phone,photo FROM students ORDER BY class,id').all()).results);
       if (m === 'POST') {
         const b = await request.json();
         const id = clean(b.id).toUpperCase();
@@ -83,8 +87,9 @@ export async function onRequest({ request, env, params }) {
         if (!clean(b.name) || !clean(b.class) || !clean(b.batch) || !clean(b.guardian_phone)) return err('Fill in all student details');
         if (clean(b.password).length < 4) return err('Password must be at least 4 characters');
         if (await db.prepare('SELECT 1 FROM students WHERE id=?').bind(id).first()) return err('This Student ID already exists');
-        await db.prepare('INSERT INTO students (id,name,class,batch,guardian_phone,password_hash) VALUES (?,?,?,?,?,?)')
-          .bind(id, clean(b.name), clean(b.class), clean(b.batch), clean(b.guardian_phone), await hashPw(clean(b.password))).run();
+        if (!okPhoto(b.photo)) return err('Photo is not a valid image');
+        await db.prepare('INSERT INTO students (id,name,class,batch,guardian_phone,password_hash,photo) VALUES (?,?,?,?,?,?,?)')
+          .bind(id, clean(b.name), clean(b.class), clean(b.batch), clean(b.guardian_phone), await hashPw(clean(b.password)), b.photo || null).run();
         return J({ ok: true });
       }
       if (m === 'PUT') {
@@ -96,6 +101,10 @@ export async function onRequest({ request, env, params }) {
           if (clean(b.password).length < 4) return err('Password must be at least 4 characters');
           await db.prepare('UPDATE students SET password_hash=? WHERE id=?').bind(await hashPw(clean(b.password)), rid).run();
         }
+        if (b.photo) {
+          if (!okPhoto(b.photo)) return err('Photo is not a valid image');
+          await db.prepare('UPDATE students SET photo=? WHERE id=?').bind(b.photo, rid).run();
+        }
         return J({ ok: true });
       }
       if (m === 'DELETE') {
@@ -106,6 +115,25 @@ export async function onRequest({ request, env, params }) {
         ]);
         return J({ ok: true });
       }
+    }
+
+    if (res === 'teachers') {
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        if (!clean(b.name)) return err('Enter the teacher name');
+        if (!okPhoto(b.photo)) return err('Photo is not a valid image');
+        const ord = parseInt(b.sort_order) || 0;
+        if (m === 'POST') {
+          await db.prepare('INSERT INTO teachers (name,degree,institute,photo,sort_order) VALUES (?,?,?,?,?)')
+            .bind(clean(b.name), clean(b.degree), clean(b.institute), b.photo || null, ord).run();
+        } else {
+          await db.prepare('UPDATE teachers SET name=?,degree=?,institute=?,sort_order=? WHERE id=?')
+            .bind(clean(b.name), clean(b.degree), clean(b.institute), ord, rid).run();
+          if (b.photo) await db.prepare('UPDATE teachers SET photo=? WHERE id=?').bind(b.photo, rid).run();
+        }
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM teachers WHERE id=?').bind(rid).run(); return J({ ok: true }); }
     }
 
     if (res === 'files') {
