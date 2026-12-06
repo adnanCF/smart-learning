@@ -7,7 +7,19 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}</style>
+<style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}.stat{opacity:0;transform:translateY(24px) scale(.9)}
+.in .stat{animation:popin .7s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s)}
+@keyframes popin{to{opacity:1;transform:none}}
+.stat .icon{animation:floaty 4s ease-in-out infinite}
+.stat-bar{width:0;transition:width 1s ease .6s}.in .stat-bar{width:3rem}
+@keyframes swapin{from{opacity:0;transform:translateX(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fillbar{from{width:0}to{width:100%}}
+.swap{animation:swapin .55s cubic-bezier(.2,.9,.3,1.1)}
+#feeBar.fill{animation:fillbar 3.4s linear forwards}#feeStage:hover #feeBar.fill{animation-play-state:paused}
+#feePills button{border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.3rem .8rem;transition:all .25s}
+#feePills button.on{background:#fff;color:#d4141c;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.stat{opacity:1;transform:none}.stat-bar{width:3rem}}
+</style>
 <title>SMART LEARNING – Coaching Centre, Gopalganj</title>
 <style>
 .slide{opacity:0;transition:opacity .9s ease}.slide.active{opacity:1}.slide.active img{animation:kenburns 7s ease-out forwards}
@@ -36,65 +48,60 @@
 <div id="site-header"></div>
 
 <section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
-  <div id="slider" class="relative overflow-hidden rounded-[2rem] bg-neutral-900 aspect-video max-h-[78vh] w-full select-none">
-    <div class="slide active absolute inset-0"><img src="images/slide-1.jpg" alt="SMART LEARNING – Admission open for Class 4 to 10" class="w-full h-full object-cover"></div>
-    <div class="slide absolute inset-0"><img src="images/slide-2.jpg" alt="A SMART LEARNING teacher explaining a lesson in class" class="w-full h-full object-cover" loading="lazy"></div>
-    <div class="slide absolute inset-0"><img src="images/slide-3.jpg" alt="Students taking weekly and monthly exams" class="w-full h-full object-cover" loading="lazy"></div>
-    <div class="slide absolute inset-0"><img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor guiding a student" class="w-full h-full object-cover" loading="lazy"></div>
-    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10"></div>
-    <button id="prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">‹</button>
-    <button id="next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">›</button>
-    <div id="dots" class="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-2"></div>
-  </div>
-</section>
-
-<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
-  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[#6e0a10] text-white p-8 sm:p-14">
-    <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/10"></div>
-    <div class="absolute right-24 -bottom-28 w-64 h-64 rounded-full bg-white/10"></div>
-    <img src="logo.png" alt="" class="hidden lg:block absolute right-16 top-1/2 -translate-y-1/2 w-56 h-56 rounded-full shadow-2xl">
-    <p class="relative text-xs font-bold tracking-[.25em] uppercase text-red-100">Be smart · Gopalganj</p>
-    <h1 class="relative mt-3 text-3xl sm:text-5xl font-extrabold leading-tight max-w-xl">Smart people can change the nation.</h1>
-    <p class="relative mt-4 text-red-50 max-w-lg">Caring, disciplined coaching for Class 4 to 10 in all subjects, with regular exams and personal guidance. Saturday – Thursday.</p>
-    <div class="relative mt-7 flex flex-wrap gap-3 text-sm font-semibold">
-      <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full">Call to admit</a>
-      <a href="student.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">Student Login</a>
-      <a href="fees.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">See offer fees</a>
+  <div class="overflow-hidden rounded-[2rem] shadow-sm bg-gradient-to-br from-brand to-[#6e0a10]">
+    <div id="slider" class="relative bg-neutral-900 aspect-video max-h-[72vh] w-full select-none overflow-hidden">
+      <div class="slide active absolute inset-0"><img src="images/slide-1.jpg" alt="SMART LEARNING – Admission open for Class 4 to 10" class="w-full h-full object-cover"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-2.jpg" alt="A SMART LEARNING teacher explaining a lesson in class" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-3.jpg" alt="Students taking weekly and monthly exams" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor guiding a student" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10"></div>
+      <button id="prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">‹</button>
+      <button id="next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">›</button>
+      <div id="dots" class="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-2"></div>
+    </div>
+    <div class="relative overflow-hidden text-white p-6 sm:p-10 lg:flex items-center justify-between gap-8">
+      <div class="absolute -right-16 -top-20 w-64 h-64 rounded-full bg-white/10"></div>
+      <div class="relative max-w-2xl">
+        <p class="text-xs font-bold tracking-[.25em] uppercase text-red-100">Be smart · Gopalganj</p>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold leading-tight">Smart people can change the nation.</h1>
+        <p class="mt-3 text-red-50">Caring, disciplined coaching for Class 4 to 10 in all subjects, with regular exams and personal guidance. Saturday – Thursday.</p>
+      </div>
+      <div class="relative mt-5 lg:mt-0 flex flex-wrap gap-3 text-sm font-semibold shrink-0">
+        <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full hover:bg-amber-100">📞 Call to admit</a>
+        <a href="student.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">Student Login</a>
+        <a href="fees.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">See offer fees</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14 grid md:grid-cols-2 gap-8 items-start">
-  <div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">One place for every class from 4 to 10</h2>
-    <div id="classList" class="mt-5 space-y-3"></div>
-  </div>
-  <div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Why SMART LEARNING?</h2>
-    <div class="mt-5 grid sm:grid-cols-2 gap-3">
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📚</span><h3 class="mt-3 font-bold text-sm">All subjects</h3><p class="mt-1 text-xs text-neutral-600">Taught by trained engineering graduates.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">🕒</span><h3 class="mt-3 font-bold text-sm">Fixed timings</h3><p class="mt-1 text-xs text-neutral-600">Saturday to Thursday, with a set time for every class.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📝</span><h3 class="mt-3 font-bold text-sm">Regular exams</h3><p class="mt-1 text-xs text-neutral-600">Merit position for every student.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💻</span><h3 class="mt-3 font-bold text-sm">Online lecture sheets</h3><p class="mt-1 text-xs text-neutral-600">Lecture sheets and exam papers for your class.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">👨‍👩‍👧</span><h3 class="mt-3 font-bold text-sm">Parent updates</h3><p class="mt-1 text-xs text-neutral-600">Check results and monthly fee status anytime.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💰</span><h3 class="mt-3 font-bold text-sm">Affordable fees</h3><p class="mt-1 text-xs text-neutral-600">Low monthly fees with a running offer.</p></div>
+<section id="stats" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-10">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:0s">
+      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">🏅</div>
+      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="1">0</span>+</p>
+      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
+      <p class="mt-3 text-sm font-semibold text-neutral-600">Year of trust</p>
     </div>
-    <a href="about.html" class="inline-block mt-5 bg-brand text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark">Know more about us</a>
+    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.12s">
+      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">🎓</div>
+      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="30">0</span>+</p>
+      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
+      <p class="mt-3 text-sm font-semibold text-neutral-600">Students taught</p>
+    </div>
+    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.24s">
+      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">👩‍🏫</div>
+      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="4">0</span></p>
+      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
+      <p class="mt-3 text-sm font-semibold text-neutral-600">Expert teachers</p>
+    </div>
+    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.36s">
+      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">📚</div>
+      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="7">0</span></p>
+      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
+      <p class="mt-3 text-sm font-semibold text-neutral-600">Classes (4 – 10)</p>
+    </div>
   </div>
-</section>
-
-<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">1</p><p class="text-sm text-neutral-600">Year of trust</p></div>
-    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">30+</p><p class="text-sm text-neutral-600">Students taught</p></div>
-    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">4</p><p class="text-sm text-neutral-600">Expert teachers</p></div>
-    <div class="bg-white rounded-2xl border p-5"><p class="text-3xl font-extrabold text-brand">7</p><p class="text-sm text-neutral-600">Classes (4 – 10)</p></div>
-  </div>
-</section>
-
-<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
-  <div class="flex items-end justify-between gap-3"><h2 class="text-2xl sm:text-3xl font-extrabold">Meet our teachers</h2><a href="about.html" class="text-sm font-semibold text-brand">About us ›</a></div>
-  <div id="teachers" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><p class="text-neutral-500">Loading…</p></div>
 </section>
 
 <section id="admission" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
@@ -108,13 +115,18 @@
           <span class="relative flex w-2.5 h-2.5"><span class="absolute inline-flex w-full h-full rounded-full bg-amber-300 opacity-75 animate-ping"></span><span class="relative inline-flex w-2.5 h-2.5 rounded-full bg-amber-400"></span></span>
           ভর্তি চলছে · ADMISSION OPEN</span>
         <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight">Admission is open <span class="shimmer">with offer fees</span></h2>
-        <p class="mt-3 text-red-100 max-w-lg">Class 4 to 10 · All subjects · Saturday – Thursday. Reserve your child’s seat today and learn with caring, expert teachers.</p>
-        <div class="mt-6 flex items-end gap-4">
-          <div><p class="text-xs font-semibold text-red-100">Offer fee from</p>
-            <p class="text-5xl sm:text-6xl font-extrabold leading-none">৳<span id="offerNum" data-to="800">800</span><span class="text-base font-semibold text-red-100"> / month</span></p></div>
-          <p class="pb-1 text-sm text-red-100"><span class="line-through" id="regNum">৳1000</span> regular</p>
+        <p class="mt-3 text-red-100 max-w-lg">Class 4 to 10 · All subjects · Saturday – Thursday. Reserve your child’s seat today.</p>
+        <div id="feeStage" class="mt-6 max-w-md rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
+          <div id="feeBody">
+            <p class="text-xs font-bold tracking-wide text-amber-300 uppercase">Monthly offer fee</p>
+            <p id="feeTitle" class="mt-1 text-lg font-bold">Class 4 – 5</p>
+            <p class="mt-1 text-5xl sm:text-6xl font-extrabold leading-none">৳<span id="offerNum">800</span><span class="text-base font-semibold text-red-100"> / month</span></p>
+            <p class="mt-2 text-sm text-red-100"><span class="line-through" id="regNum">৳1000</span> regular · <span class="font-bold text-amber-300">save ৳<span id="saveSmall">200</span></span></p>
+          </div>
+          <div class="mt-4 h-1 rounded bg-white/20 overflow-hidden"><div id="feeBar" class="h-1 rounded bg-amber-300"></div></div>
+          <div id="feePills" class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"></div>
         </div>
-        <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+        <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
           <a href="tel:01624676835" class="pulse-ring bg-white text-brand px-6 py-3 rounded-full hover:bg-amber-100">📞 Call now</a>
           <a href="https://wa.me/8801624676835" target="_blank" rel="noopener" class="bg-green-500 hover:bg-green-400 text-white px-6 py-3 rounded-full">WhatsApp</a>
           <a href="fees.html" class="border border-white/50 px-6 py-3 rounded-full hover:bg-white/10">See all fees ›</a>
@@ -122,7 +134,7 @@
       </div>
       <div class="relative">
         <div class="sticker absolute right-2 top-0 z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-amber-400 text-neutral-900 font-extrabold grid place-items-center text-center leading-tight shadow-xl border-4 border-white/70">
-          <span class="text-[11px] tracking-wide">SAVE UP TO<br><span class="text-xl">৳<span id="saveNum" data-to="300">300</span></span><br>EVERY MONTH</span></div>
+          <span class="text-[11px] tracking-wide">SAVE<br><span class="text-xl">৳<span id="saveNum">200</span></span><br>EVERY MONTH</span></div>
         <svg viewBox="0 0 320 290" class="w-full max-w-sm mx-auto" role="img" aria-label="Graduation cap above rising bars showing growth">
           <circle cx="160" cy="150" r="132" fill="rgba(255,255,255,.07)"/><circle cx="160" cy="150" r="92" fill="rgba(255,255,255,.07)"/>
           <rect class="bar" x="62" y="205" width="38" height="48" rx="7" fill="#fde68a" style="animation-delay:.1s"/>
@@ -143,20 +155,64 @@
       </div>
     </div>
     <div class="relative border-t border-white/15 bg-black/20 py-3 overflow-hidden text-sm font-semibold text-red-50">
-      <div class="marquee">
-        <div class="flex shrink-0 gap-8 pr-8"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div>
-        <div class="flex shrink-0 gap-8 pr-8" aria-hidden="true"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div>
+      <div class="marquee"><div class="flex shrink-0 gap-8 pr-8"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div><div class="flex shrink-0 gap-8 pr-8" aria-hidden="true"><span>Class 4</span><span>★</span><span>Class 5</span><span>★</span><span>Class 6</span><span>★</span><span>Class 7</span><span>★</span><span>Class 8</span><span>★</span><span>Class 9</span><span>★</span><span>Class 10</span><span>★</span><span>All subjects</span><span>★</span><span>Weekly &amp; Monthly Exams</span><span>★</span><span>Saturday – Thursday</span><span>★</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+  <div class="grid md:grid-cols-2 gap-8 items-start">
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">One place for every class from 4 to 10</h2>
+    <div id="classList" class="mt-5 space-y-3"></div>
+  </div>
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Why SMART LEARNING?</h2>
+    <div class="mt-5 grid sm:grid-cols-2 gap-3">
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📚</span><h3 class="mt-3 font-bold text-sm">All subjects</h3><p class="mt-1 text-xs text-neutral-600">Taught by trained engineering graduates.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">🕒</span><h3 class="mt-3 font-bold text-sm">Fixed timings</h3><p class="mt-1 text-xs text-neutral-600">Saturday to Thursday, with a set time for every class.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📝</span><h3 class="mt-3 font-bold text-sm">Regular exams</h3><p class="mt-1 text-xs text-neutral-600">Merit position for every student.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💻</span><h3 class="mt-3 font-bold text-sm">Online lecture sheets</h3><p class="mt-1 text-xs text-neutral-600">Lecture sheets and exam papers for your class.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">👨‍👩‍👧</span><h3 class="mt-3 font-bold text-sm">Parent updates</h3><p class="mt-1 text-xs text-neutral-600">Check results and monthly fee status anytime.</p></div>
+      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💰</span><h3 class="mt-3 font-bold text-sm">Affordable fees</h3><p class="mt-1 text-xs text-neutral-600">Low monthly fees with a running offer.</p></div>
+    </div>
+    <a href="about.html" class="inline-block mt-5 bg-brand text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark">Know more about us</a>
+  </div>
+  </div>
+
+  <div class="reveal mt-10 grid md:grid-cols-2 bg-white border rounded-[2rem] overflow-hidden">
+    <div class="relative aspect-video md:aspect-auto md:min-h-[320px]">
+      <img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor teaching a student at home" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+      <span class="absolute left-4 top-4 bg-brand text-white text-xs font-bold rounded-full px-4 py-1.5 shadow">🏠 Home Tutor Service</span>
+    </div>
+    <div class="p-7 sm:p-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Skilled &amp; trustworthy <span class="text-brand">home tutors</span> for your child</h2>
+      <p class="mt-3 text-neutral-600">Prefer learning at home? We provide the best home tutors for Class 4 to 10, matched to your child’s class, subjects and needs.</p>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-red-50 text-brand grid place-items-center font-bold">✓</span>Skilled, trustworthy tutors for every subject</li>
+        <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-red-50 text-brand grid place-items-center font-bold">✓</span>Matched to your child’s class and learning needs</li>
+        <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-red-50 text-brand grid place-items-center font-bold">✓</span>Regular progress updates for parents</li>
+        <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-red-50 text-brand grid place-items-center font-bold">✓</span>Comfortable lessons at your own home</li>
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="tel:01624676835" class="bg-brand text-white px-5 py-3 rounded-full hover:bg-brand-dark">📞 Request a home tutor</a>
+        <a href="https://wa.me/8801624676835" target="_blank" rel="noopener" class="border border-neutral-300 px-5 py-3 rounded-full hover:border-brand">WhatsApp us</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="notices" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+<section class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+  <div class="flex items-end justify-between gap-3"><h2 class="text-2xl sm:text-3xl font-extrabold">Meet our teachers</h2><a href="about.html" class="text-sm font-semibold text-brand">About us ›</a></div>
+  <div id="teachers" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><p class="text-neutral-500">Loading…</p></div>
+</section>
+
+<section id="notices" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
   <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">Notice Board</h2>
   <div id="noticeList" class="flex gap-4 overflow-x-auto pb-3 snap-x"><p class="text-neutral-500">Loading notices…</p></div>
 </section>
 
-<section id="contact" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+<section id="contact" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
   <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">Contact us</h2>
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
     <div class="bg-white border rounded-2xl p-5"><p class="font-bold">📞 Phone</p><p class="mt-2 text-neutral-600">01624-676835<br>01964-317562</p><p class="text-xs text-neutral-500 mt-1">WhatsApp available</p></div>
@@ -215,23 +271,44 @@ api('notices').then(n => {
   show(0); play();
 })();
 
-/* ---------- admission section: live fee numbers + count-up + reveal ---------- */
+/* ---------- admission: fees of every class, one by one ---------- */
+const FALLBACK_PLANS = [
+  { title: 'Class 4 – 5', regular: 1000, offer: 800 }, { title: 'Class 6 – 7', regular: 1100, offer: 900 }, { title: 'Class 8', regular: 1200, offer: 1000 },
+  { title: 'Class 9 – 10 · Arts & Commerce', regular: 1300, offer: 1100 }, { title: 'Class 9 – 10 · Science', regular: 1500, offer: 1200 }
+];
+let PLANS = FALLBACK_PLANS, pi = 0, plansTimer;
+function animNum(el, to, ms) {
+  const t0 = performance.now();
+  (function step(t) { const p = Math.min((t - t0) / ms, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function renderPills() {
+  $('feePills').innerHTML = PLANS.map((p, k) => `<button data-k="${k}">${esc(p.title)}</button>`).join('');
+  $('feePills').querySelectorAll('button').forEach(b => b.onclick = () => showPlan(+b.dataset.k));
+}
+function showPlan(n) {
+  pi = (n + PLANS.length) % PLANS.length;
+  const p = PLANS[pi], save = p.regular - p.offer;
+  $('feeTitle').textContent = p.title; $('regNum').textContent = '৳' + p.regular; $('saveSmall').textContent = save;
+  animNum($('offerNum'), p.offer, 900); animNum($('saveNum'), save, 700);
+  const body = $('feeBody'); body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+  const bar = $('feeBar'); bar.classList.remove('fill'); void bar.offsetWidth; bar.classList.add('fill');
+  $('feePills').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === pi));
+}
+$('feeBar').addEventListener('animationend', () => showPlan(pi + 1));
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) plansTimer = setInterval(() => showPlan(pi + 1), 4000);
+renderPills(); showPlan(0);
+api('feeplans').then(p => { if (p.length) { PLANS = p; renderPills(); showPlan(0); } }).catch(() => {});
+
+/* ---------- count-up numbers + scroll reveal ---------- */
 function countUp(el) {
   const to = +el.dataset.to, t0 = performance.now();
-  (function step(t) { const p = Math.min((t - t0) / 1300, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); else el.dataset.done = 1; })(t0);
+  (function step(t) { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
 }
-function setNum(el, v) { el.dataset.to = v; if (el.dataset.done) el.textContent = v; }
-api('feeplans').then(p => {
-  if (!p.length) return;
-  const m = p.reduce((a, b) => b.offer < a.offer ? b : a);
-  setNum($('offerNum'), m.offer); $('regNum').textContent = '৳' + m.regular;
-  setNum($('saveNum'), Math.max(...p.map(x => x.regular - x.offer)));
-}).catch(() => {});
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); io.unobserve(e.target);
   e.target.querySelectorAll('[data-to]').forEach(countUp);
-}), { threshold: 0.25 });
+}), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
