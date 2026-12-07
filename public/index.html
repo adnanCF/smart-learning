@@ -386,7 +386,7 @@ $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = 
     g.scrollTo({ left: it.offsetLeft - (g.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' });
   }
   dots.querySelectorAll('button').forEach((d, k) => d.onclick = () => { go(k); pause(); });
-  function pause() { hold = true; clearTimeout(holdTimer); holdTimer = setTimeout(() => { hold = false; }, 6000); }
+  function pause() { hold = true; clearTimeout(holdTimer); holdTimer = setTimeout(() => { hold = false; }, 3000); }
   ['touchstart', 'pointerdown', 'wheel'].forEach(ev => g.addEventListener(ev, pause, { passive: true }));
   g.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
@@ -403,7 +403,7 @@ $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = 
     setInterval(() => {
       if (!scrollable() || !visible || hold || document.hidden || !$('lb').classList.contains('hidden')) return;
       go(idx + 1);
-    }, 3500);
+    }, 2000);
   }
 })();
 
