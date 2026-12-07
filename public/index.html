@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=980">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,8 +37,34 @@
 #whyDots button{height:.5rem;border-radius:9999px;transition:all .35s ease;background:#d4d4d4;width:.5rem}#whyDots button.on{width:1.5rem;background:#d4141c}
 .bar2{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both paused}.in .bar2{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){.bar2{transform:none}}
+.stat-card{transition:box-shadow .3s ease,border-color .3s ease}
+.stat-card:hover,.stat-card:focus-visible{box-shadow:0 22px 44px -16px rgba(212,20,28,.4);border-color:#d4141c;outline:none}
+.stat-card .glow{position:absolute;left:50%;top:42%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:9999px;background:radial-gradient(circle,rgba(212,20,28,.16),transparent 68%);animation:glowp 3.2s ease-in-out infinite}
+@keyframes glowp{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes bobsm{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.stat-img{animation:bobsm 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.stat-card:hover .stat-img{animation-play-state:paused;transform:scale(1.08) rotate(-1.5deg)}
+.stat-card.pop .stat-img{animation:popbig .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes popbig{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-3deg)}100%{transform:scale(1)}}
+.burst{position:absolute;pointer-events:none;color:#f59e0b;font-size:18px;animation:burst .8s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4) rotate(120deg)}}
+.faq summary{list-style:none}.faq summary::-webkit-details-marker{display:none}.faq[open] .faq-i{transform:rotate(45deg)}.faq-i{transition:transform .3s}
+@media (prefers-reduced-motion:reduce){.stat-img,.stat-card .glow{animation:none}}
 </style>
-<title>SMART LEARNING – Coaching Centre, Gopalganj</title>
+<title>Smart Learning BD – Coaching Centre in Gopalganj | Class 4–10</title>
+<meta name="description" content="Smart Learning BD is a trusted coaching centre in Gopalganj for Class 4 to 10. All subjects, weekly and monthly exams, expert teachers, home tutors and low monthly fees. Admission open.">
+<meta name="keywords" content="Smart Learning, Smart Learning BD, Smart Learning Gopalganj, Coaching Centre in Gopalganj, Top coaching centre in Gopalganj, coaching center in Gopalganj, best coaching in Gopalganj, home tutor in Gopalganj, Class 4 to 10 coaching, স্মার্ট লার্নিং, গোপালগঞ্জ কোচিং সেন্টার">
+<link rel="canonical" href="https://smartlearningbd.online/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#d4141c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SMART LEARNING">
+<meta property="og:title" content="Smart Learning BD – Coaching Centre in Gopalganj | Class 4–10"><meta property="og:description" content="Smart Learning BD is a trusted coaching centre in Gopalganj for Class 4 to 10. All subjects, weekly and monthly exams, expert teachers, home tutors and low monthly fees. Admission open.">
+<meta property="og:url" content="https://smartlearningbd.online/"><meta property="og:image" content="https://smartlearningbd.online/images/slide-1.jpg"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Smart Learning BD – Coaching Centre in Gopalganj | Class 4–10"><meta name="twitter:description" content="Smart Learning BD is a trusted coaching centre in Gopalganj for Class 4 to 10. All subjects, weekly and monthly exams, expert teachers, home tutors and low monthly fees. Admission open."><meta name="twitter:image" content="https://smartlearningbd.online/images/slide-1.jpg">
+<link rel="apple-touch-icon" href="/logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "@id": "https://smartlearningbd.online/#organization", "name": "SMART LEARNING", "alternateName": ["Smart Learning BD", "Smart Learning Gopalganj", "Smart Learning Coaching Centre", "স্মার্ট লার্নিং"], "url": "https://smartlearningbd.online/", "logo": "https://smartlearningbd.online/logo.png", "image": ["https://smartlearningbd.online/images/slide-1.jpg", "https://smartlearningbd.online/images/slide-2.jpg", "https://smartlearningbd.online/images/slide-3.jpg"], "description": "SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj for students of Class 4 to 10. All subjects, weekly and monthly exams, expert teachers, home tutors and affordable monthly fees.", "slogan": "Be Smart, Smart People Can Change the Nation", "telephone": ["+8801624676835", "+8801964317562"], "email": "smartlearning9217@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Against Ansar Camp, Gopalganj Sadar", "addressLocality": "Gopalganj", "addressRegion": "Gopalganj", "addressCountry": "BD"}, "areaServed": [{"@type": "City", "name": "Gopalganj"}, {"@type": "AdministrativeArea", "name": "Gopalganj District"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "18:30"}], "priceRange": "BDT 800 - BDT 1500", "sameAs": ["https://www.facebook.com/profile.php?id=61573617203826"], "knowsAbout": ["Coaching centre in Gopalganj", "Class 4 to 10 coaching", "SSC preparation", "Home tutor in Gopalganj"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Coaching classes (Class 4 to 10)", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 4 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-4", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 5 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-5", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 6 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-6", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 7 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-7", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 8 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-8", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 9 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-9", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Class 10 Coaching – All Subjects", "url": "https://smartlearningbd.online/class-10", "provider": {"@id": "https://smartlearningbd.online/#organization"}}}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://smartlearningbd.online/#website", "url": "https://smartlearningbd.online/", "name": "SMART LEARNING", "alternateName": ["Smart Learning BD", "Smart Learning Gopalganj"], "inLanguage": "en", "publisher": {"@id": "https://smartlearningbd.online/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Smart Learning BD?", "acceptedAnswer": {"@type": "Answer", "text": "SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj Sadar, Gopalganj, for students of Class 4 to 10. We teach all subjects from Saturday to Thursday, with weekly and monthly exams."}}, {"@type": "Question", "name": "Where is the Smart Learning coaching centre in Gopalganj?", "acceptedAnswer": {"@type": "Answer", "text": "We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 or 01964-317562 (WhatsApp available on both numbers)."}}, {"@type": "Question", "name": "Which classes and subjects does Smart Learning teach?", "acceptedAnswer": {"@type": "Answer", "text": "We teach Class 4, 5, 6, 7, 8, 9 and 10 in all subjects. Each class has its own page with timing, fees and details."}}, {"@type": "Question", "name": "What is the monthly fee at Smart Learning?", "acceptedAnswer": {"@type": "Answer", "text": "Offer fees start from ৳800 per month for Class 4–5. Fees depend on the class, and Class 9–10 has separate fees for Science and for Arts and Commerce. Please see our Fees page for the current list."}}, {"@type": "Question", "name": "Is Smart Learning the top coaching centre in Gopalganj?", "acceptedAnswer": {"@type": "Answer", "text": "We let parents and students decide. Families choose us for our experienced teachers who are engineering graduates, regular weekly and monthly exams, online lecture sheets and result tracking, and affordable fees. Call or visit us and ask about a demo class to see for yourself."}}, {"@type": "Question", "name": "Does Smart Learning provide home tutors in Gopalganj?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We provide skilled and trustworthy home tutors for Class 4 to 10, matched to your child’s class and needs. Call us to request one."}}, {"@type": "Question", "name": "How can I admit my child to Smart Learning?", "acceptedAnswer": {"@type": "Answer", "text": "Call or WhatsApp 01624-676835 or 01964-317562, or visit us in Gopalganj Sadar. Tell us the class and we will confirm the batch time and the monthly fee."}}]}</script>
 <style>
 .slide{opacity:0;transition:opacity .9s ease}.slide.active{opacity:1}.slide.active img{animation:kenburns 7s ease-out forwards}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -67,10 +94,10 @@
 <section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
   <div class="overflow-hidden rounded-[2rem] shadow-sm bg-gradient-to-br from-brand to-[#6e0a10]">
     <div id="slider" class="relative bg-neutral-900 aspect-video max-h-[72vh] w-full select-none overflow-hidden">
-      <div class="slide active absolute inset-0"><img src="images/slide-1.jpg" alt="SMART LEARNING – Admission open for Class 4 to 10" class="w-full h-full object-cover"></div>
-      <div class="slide absolute inset-0"><img src="images/slide-2.jpg" alt="A SMART LEARNING teacher explaining a lesson in class" class="w-full h-full object-cover" loading="lazy"></div>
-      <div class="slide absolute inset-0"><img src="images/slide-3.jpg" alt="Students taking weekly and monthly exams" class="w-full h-full object-cover" loading="lazy"></div>
-      <div class="slide absolute inset-0"><img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor guiding a student" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="slide active absolute inset-0"><img src="images/slide-1.jpg" alt="SMART LEARNING coaching centre in Gopalganj – admission open for Class 4 to 10" width="1600" height="900" fetchpriority="high" class="w-full h-full object-cover"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-2.jpg" alt="A SMART LEARNING teacher explaining a lesson in class" width="1600" height="900" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-3.jpg" alt="Students taking weekly and monthly exams" width="1600" height="900" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="slide absolute inset-0"><img src="images/slide-4.jpg" alt="A skilled and trustworthy home tutor guiding a student" width="1600" height="900" class="w-full h-full object-cover" loading="lazy"></div>
       <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10"></div>
       <button id="prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">‹</button>
       <button id="next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand text-2xl font-bold grid place-items-center shadow">›</button>
@@ -79,9 +106,8 @@
     <div class="relative overflow-hidden text-white p-6 sm:p-10 lg:flex items-center justify-between gap-8">
       <div class="absolute -right-16 -top-20 w-64 h-64 rounded-full bg-white/10"></div>
       <div class="relative max-w-2xl">
-        <p class="text-xs font-bold tracking-[.25em] uppercase text-red-100">Be smart · Gopalganj</p>
-        <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold leading-tight">Smart people can change the nation.</h1>
-        <p class="mt-3 text-red-50">Caring, disciplined coaching for Class 4 to 10 in all subjects, with regular exams and personal guidance. Saturday – Thursday.</p>
+        <h1><span class="block text-xs font-bold tracking-[.18em] uppercase text-red-100">Smart Learning BD · Coaching Centre in Gopalganj</span> <span class="mt-2 block text-3xl sm:text-5xl font-extrabold leading-tight">Smart people can change the nation.</span></h1>
+        <p class="mt-3 text-red-50">SMART LEARNING is a trusted coaching centre in Gopalganj for Class 4 to 10 – all subjects, regular exams and personal guidance, Saturday to Thursday.</p>
       </div>
       <div class="relative mt-5 lg:mt-0 flex flex-wrap gap-3 text-sm font-semibold shrink-0">
         <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full hover:bg-amber-100">📞 Call to admit</a>
@@ -92,31 +118,27 @@
   </div>
 </section>
 
-<section id="stats" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-10">
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:0s">
-      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">🏅</div>
-      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="1">0</span>+</p>
-      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
-      <p class="mt-3 text-sm font-semibold text-neutral-600">Year of trust</p>
+<section id="stats" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-10" aria-label="Smart Learning in numbers">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:0s" role="button" tabindex="0" aria-label="1+ year of trust">
+      <span class="glow"></span>
+      <img src="images/stat-year.webp" alt="1+ year of trust – Smart Learning coaching centre, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
+      <span class="sr-only">1+ year of trust</span>
     </div>
-    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.12s">
-      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">🎓</div>
-      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="30">0</span>+</p>
-      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
-      <p class="mt-3 text-sm font-semibold text-neutral-600">Students taught</p>
+    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.12s" role="button" tabindex="0" aria-label="30+ students taught">
+      <span class="glow"></span>
+      <img src="images/stat-students.webp" alt="30+ students taught at Smart Learning, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
+      <span class="sr-only">30+ students taught</span>
     </div>
-    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.24s">
-      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">👩‍🏫</div>
-      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="4">0</span></p>
-      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
-      <p class="mt-3 text-sm font-semibold text-neutral-600">Expert teachers</p>
+    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.24s" role="button" tabindex="0" aria-label="4 expert teachers">
+      <span class="glow"></span>
+      <img src="images/stat-teachers.webp" alt="4 expert teachers at Smart Learning, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
+      <span class="sr-only">4 expert teachers</span>
     </div>
-    <div class="stat bg-white border rounded-3xl p-5 sm:p-7 text-center hover:shadow-lg hover:border-brand transition-shadow" style="--d:.36s">
-      <div class="icon mx-auto w-14 h-14 rounded-full bg-red-50 grid place-items-center text-2xl">📚</div>
-      <p class="mt-4 text-4xl sm:text-5xl font-extrabold text-brand"><span data-to="7">0</span></p>
-      <div class="stat-bar mx-auto mt-3 h-1 rounded bg-brand"></div>
-      <p class="mt-3 text-sm font-semibold text-neutral-600">Classes (4 – 10)</p>
+    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.36s" role="button" tabindex="0" aria-label="7 classes, Class 4 to 10">
+      <span class="glow"></span>
+      <img src="images/stat-classes.webp" alt="7 classes from Class 4 to 10 at Smart Learning" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
+      <span class="sr-only">7 classes, Class 4 to 10</span>
     </div>
   </div>
 </section>
@@ -220,6 +242,19 @@
   <div id="noticeList" class="flex gap-4 overflow-x-auto pb-3 snap-x"><p class="text-neutral-500">Loading notices…</p></div>
 </section>
 
+<section id="faq" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
+  <h2 class="text-2xl sm:text-3xl font-extrabold">Frequently asked questions</h2>
+  <div class="mt-5 max-w-5xl space-y-3 text-sm">
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">What is Smart Learning BD?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj Sadar, Gopalganj, for students of Class 4 to 10. We teach all subjects from Saturday to Thursday, with weekly and monthly exams.</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">Where is the Smart Learning coaching centre in Gopalganj?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 or 01964-317562 (WhatsApp available on both numbers).</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">Which classes and subjects does Smart Learning teach?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">We teach Class 4, 5, 6, 7, 8, 9 and 10 in all subjects. Each class has its own page with timing, fees and details.</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">What is the monthly fee at Smart Learning?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">Offer fees start from ৳800 per month for Class 4–5. Fees depend on the class, and Class 9–10 has separate fees for Science and for Arts and Commerce. Please see our Fees page for the current list.</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">Is Smart Learning the top coaching centre in Gopalganj?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">We let parents and students decide. Families choose us for our experienced teachers who are engineering graduates, regular weekly and monthly exams, online lecture sheets and result tracking, and affordable fees. Call or visit us and ask about a demo class to see for yourself.</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">Does Smart Learning provide home tutors in Gopalganj?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">Yes. We provide skilled and trustworthy home tutors for Class 4 to 10, matched to your child’s class and needs. Call us to request one.</p></details>
+    <details class="faq bg-white border rounded-2xl p-4 sm:p-5"><summary class="cursor-pointer font-bold flex items-center justify-between gap-3">How can I admit my child to Smart Learning?<span class="faq-i shrink-0 w-7 h-7 rounded-full bg-red-50 text-brand grid place-items-center font-bold">+</span></summary><p class="mt-3 text-neutral-600">Call or WhatsApp 01624-676835 or 01964-317562, or visit us in Gopalganj Sadar. Tell us the class and we will confirm the batch time and the monthly fee.</p></details>
+  </div>
+</section>
+
 <section id="contact" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
   <h2 class="text-2xl sm:text-3xl font-extrabold">Contact us</h2>
   <div class="mt-5 max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -242,7 +277,7 @@
 <script>
 getBatches().then(list => {
   $('classList').innerHTML = list.map(s => `
-  <a href="schedule.html#b${s.id}" class="flex items-center justify-between gap-3 bg-white border rounded-2xl p-4 hover:border-brand">
+  <a href="${(s.title.match(/\d+/) ? 'class-' + s.title.match(/\d+/)[0] : 'schedule#b' + s.id)}" title="${esc(s.title)} coaching in Gopalganj – full details" class="flex items-center justify-between gap-3 bg-white border rounded-2xl p-4 hover:border-brand">
     <div><h3 class="font-bold">${esc(s.title)}</h3><p class="text-xs text-neutral-500">${esc(s.subjects)} · ${esc(s.time)}</p></div>
     <span class="w-9 h-9 shrink-0 rounded-full bg-brand text-white grid place-items-center">›</span>
   </a>`).join('');
@@ -406,6 +441,22 @@ $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = 
     }, 2000);
   }
 })();
+
+/* ---------- stat pictures: tap for a little burst ---------- */
+document.querySelectorAll('.stat-card').forEach(c => {
+  const fire = e => {
+    c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    const r = c.getBoundingClientRect(), cx = e && e.clientX ? e.clientX - r.left : r.width / 2, cy = e && e.clientY ? e.clientY - r.top : r.height / 2;
+    for (let i = 0; i < 9; i++) {
+      const sp = document.createElement('span'), a = (Math.PI * 2 * i) / 9, d = 50 + Math.random() * 40;
+      sp.className = 'burst'; sp.textContent = '✦'; sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
+      sp.style.setProperty('--x', Math.cos(a) * d + 'px'); sp.style.setProperty('--y', Math.sin(a) * d + 'px');
+      c.appendChild(sp); setTimeout(() => sp.remove(), 850);
+    }
+  };
+  c.addEventListener('click', fire);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
+});
 
 /* ---------- count-up numbers + scroll reveal ---------- */
 function countUp(el) {

@@ -15,17 +15,18 @@ const SCHEDULE = [
   { c: '9', time: '5:15 PM – 6:30 PM', shift: 'Evening', tag: 'Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.' },
   { c: '10', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.' }
 ];
-const NAV = [['Home', 'index.html'], ['About Us', 'about.html'], ['Batch Schedule', 'schedule.html'], ['Fees', 'fees.html'], ['Contact', 'index.html#contact']];
+const NAV = [['Home', '/'], ['About Us', 'about'], ['Batch Schedule', 'schedule'], ['Fees', 'fees'], ['Contact', '/#contact']];
 
 function siteInit() {
-  const here = location.pathname.split('/').pop() || 'index.html';
-  const link = (n, h, cls) => `<a href="${h}" class="${cls} ${h === here ? 'text-brand' : ''}">${n}</a>`;
-  const logo = `<a href="index.html" class="flex items-center gap-2"><img src="logo.png" class="h-12 w-12" alt="SMART LEARNING logo"><span class="font-extrabold tracking-wide text-lg leading-none">SMART <span class="text-brand">LEARNING</span></span></a>`;
+  const key = h => h === '/' ? 'home' : h.replace(/^\//, '').replace(/\.html$/, '');
+  const here = (location.pathname.replace(/\/$/, '').split('/').pop() || 'home').replace(/\.html$/, '').replace(/^index$/, 'home');
+  const link = (n, h, cls) => `<a href="${h}" class="${cls} ${key(h) === here ? 'text-brand' : ''}">${n}</a>`;
+  const logo = `<a href="/" class="flex items-center gap-2"><img src="logo.png" class="h-12 w-12" alt="SMART LEARNING logo"><span class="font-extrabold tracking-wide text-lg leading-none">SMART <span class="text-brand">LEARNING</span></span></a>`;
   const hd = document.getElementById('site-header');
   if (hd) hd.innerHTML = `
   <div class="bg-neutral-50 border-b"><div class="max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 py-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm"><span class="hidden min-[400px]:inline">📞</span><a href="tel:${SITE.phone1.replace(/-/g, '')}" class="hover:underline">${SITE.phone1}</a><span class="opacity-60">|</span><a href="tel:${SITE.phone2.replace(/-/g, '')}" class="hover:underline">${SITE.phone2}</a></div>
-    <a href="student.html" class="bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm hover:bg-brand-dark">Student Login</a>
+    <a href="student" class="bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm hover:bg-brand-dark">Student Login</a>
   </div></div>
   <nav class="bg-white shadow-sm sticky top-0 z-30"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
     ${logo}
@@ -38,13 +39,14 @@ function siteInit() {
 
   const ft = document.getElementById('site-footer');
   if (ft) ft.innerHTML = `
-  <footer class="bg-neutral-100 mt-16"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+  <footer class="bg-neutral-100 mt-16"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
     <div>${logo}<p class="mt-3 text-neutral-600">Be smart. Smart people can change the nation.</p>
       <div class="mt-3 flex gap-2"><a href="${SITE.fb}" target="_blank" rel="noopener" class="bg-brand text-white rounded-full px-3 py-1.5 font-semibold">Facebook</a><a href="${SITE.wa}" target="_blank" rel="noopener" class="border border-neutral-300 rounded-full px-3 py-1.5 font-semibold">WhatsApp</a></div></div>
-    <div><h3 class="font-bold mb-3">Useful links</h3><div class="space-y-2 text-neutral-600">${NAV.map(([n, h]) => `<a href="${h}" class="block hover:text-brand">${n}</a>`).join('')}<a href="student.html" class="block hover:text-brand">Student Login</a></div></div>
+    <div><h3 class="font-bold mb-3">Useful links</h3><div class="space-y-2 text-neutral-600">${NAV.map(([n, h]) => `<a href="${h}" class="block hover:text-brand">${n}</a>`).join('')}<a href="student" class="block hover:text-brand">Student Login</a></div></div>
+    <div><h3 class="font-bold mb-3">Classes</h3><div class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">Class ${x.c}</a>`).join('')}</div></div>
     <div><h3 class="font-bold mb-3">Contact</h3><div class="space-y-2 text-neutral-600">
       <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
-  </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING. All rights reserved.</p><a href="admin.html" class="font-semibold hover:text-brand">Admin Login</a></div></div></footer>`;
+  </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold hover:text-brand">Admin Login</a></div></div></footer>`;
 }
 document.addEventListener('DOMContentLoaded', siteInit);
 
