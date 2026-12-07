@@ -34,6 +34,8 @@
 @media (prefers-reduced-motion:reduce){.why-in{opacity:1;transform:none}}
 @media (max-width:639px){#whyGrid .why-card{transform:scale(.93);opacity:.7;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s ease,box-shadow .3s ease}#whyGrid .why-in.active .why-card{transform:none;opacity:1;box-shadow:0 14px 30px -12px rgba(212,20,28,.35)}}
 #whyDots button{height:.5rem;border-radius:9999px;transition:all .35s ease;background:#d4d4d4;width:.5rem}#whyDots button.on{width:1.5rem;background:#d4141c}
+.bar2{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both paused}.in .bar2{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.bar2{transform:none}}
 </style>
 <title>SMART LEARNING – Coaching Centre, Gopalganj</title>
 <style>
@@ -147,26 +149,28 @@
           <a href="fees.html" class="col-span-2 sm:col-span-1 text-center sm:border border-white/50 px-6 py-2 sm:py-3 rounded-full hover:bg-white/10 underline sm:no-underline">See all fees ›</a>
         </div>
       </div>
-      <div class="relative">
-        <div class="sticker absolute right-[calc(50%-105px)] md:right-2 top-0 z-10 w-16 h-16 sm:w-28 sm:h-28 rounded-full bg-amber-400 text-neutral-900 font-extrabold grid place-items-center text-center leading-tight shadow-xl border-4 border-white/70">
-          <span class="text-[8px] sm:text-[11px] tracking-wide">SAVE<br><span class="text-sm sm:text-xl">৳<span id="saveNum">200</span></span><br>EVERY MONTH</span></div>
-        <svg viewBox="0 0 320 290" class="w-full max-w-[170px] md:max-w-sm mx-auto" role="img" aria-label="Graduation cap above rising bars showing growth">
-          <circle cx="160" cy="150" r="132" fill="rgba(255,255,255,.07)"/><circle cx="160" cy="150" r="92" fill="rgba(255,255,255,.07)"/>
-          <rect class="bar" x="62" y="205" width="38" height="48" rx="7" fill="#fde68a" style="animation-delay:.1s"/>
-          <rect class="bar" x="110" y="175" width="38" height="78" rx="7" fill="#fcd34d" style="animation-delay:.3s"/>
-          <rect class="bar" x="158" y="145" width="38" height="108" rx="7" fill="#fbbf24" style="animation-delay:.5s"/>
-          <rect class="bar" x="206" y="112" width="38" height="141" rx="7" fill="#ffffff" style="animation-delay:.7s"/>
-          <rect x="48" y="253" width="210" height="6" rx="3" fill="rgba(255,255,255,.45)"/>
-          <g class="cap">
-            <polygon points="150,22 232,54 150,86 68,54" fill="#fff"/>
-            <path d="M104 72v28q46 24 92 0V72l-46 18z" fill="#fde68a"/>
-            <line x1="222" y1="58" x2="222" y2="102" stroke="#fbbf24" stroke-width="4"/><circle cx="222" cy="107" r="6" fill="#fbbf24"/>
-          </g>
-          <text class="star" x="40" y="70" font-size="22" fill="#fde68a">✦</text>
-          <text class="star" x="270" y="120" font-size="26" fill="#fff" style="animation-delay:.8s">✦</text>
-          <text class="star" x="252" y="40" font-size="16" fill="#fcd34d" style="animation-delay:1.4s">✦</text>
-          <text class="star" x="30" y="170" font-size="16" fill="#fff" style="animation-delay:.4s">✦</text>
-        </svg>
+      <div class="md:self-stretch">
+        <div class="relative h-60 md:h-full md:min-h-[380px] rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
+          <div class="absolute inset-x-[5%] top-[30%] bottom-[10%] flex flex-col justify-between pointer-events-none" aria-hidden="true"><i class="block h-px bg-white/10"></i><i class="block h-px bg-white/10"></i><i class="block h-px bg-white/10"></i><i class="block h-px bg-white/10"></i></div>
+          <div class="absolute inset-x-[8%] top-[30%] bottom-[10%] flex items-end gap-[4%]" role="img" aria-label="Bars rising step by step, showing growth">
+        <div class="bar2 flex-1 rounded-t-xl" style="height:30%;background:#fde68a;animation-delay:.1s"></div>
+        <div class="bar2 flex-1 rounded-t-xl" style="height:48%;background:#fcd34d;animation-delay:.25s"></div>
+        <div class="bar2 flex-1 rounded-t-xl" style="height:66%;background:#fbbf24;animation-delay:.4s"></div>
+        <div class="bar2 flex-1 rounded-t-xl" style="height:82%;background:#f59e0b;animation-delay:.55s"></div>
+        <div class="bar2 flex-1 rounded-t-xl" style="height:100%;background:#ffffff;animation-delay:.7s"></div>
+          </div>
+          <svg class="absolute left-[8%] top-[30%] w-[84%] h-[60%] overflow-visible pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="8.4,65 29.2,47 50,29 70.8,13 91.6,-5" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/></svg>
+          <div class="absolute inset-x-[5%] bottom-[10%] h-1.5 rounded bg-white/40"></div>
+          <div class="absolute inset-x-0 top-[3%] flex justify-center pointer-events-none" aria-hidden="true">
+            <svg viewBox="0 0 200 130" class="cap w-[46%] max-w-[240px]"><polygon points="100,8 192,44 100,80 8,44" fill="#fff"/><path d="M44 62v34q56 30 112 0V62l-56 22z" fill="#fde68a"/><line x1="176" y1="48" x2="176" y2="100" stroke="#fbbf24" stroke-width="5"/><circle cx="176" cy="106" r="7" fill="#fbbf24"/></svg>
+          </div>
+          <span class="star absolute left-[7%] top-[10%] text-2xl text-amber-200" aria-hidden="true">✦</span>
+          <span class="star absolute left-[20%] top-[40%] text-base text-white" style="animation-delay:.8s" aria-hidden="true">✦</span>
+          <span class="star absolute right-[26%] top-[8%] text-lg text-amber-300" style="animation-delay:1.4s" aria-hidden="true">✦</span>
+          <span class="star absolute right-[7%] top-[46%] text-2xl text-white" style="animation-delay:.4s" aria-hidden="true">✦</span>
+          <div class="sticker absolute right-3 top-3 z-10 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-amber-400 text-neutral-900 font-extrabold grid place-items-center text-center leading-tight shadow-xl border-4 border-white/70">
+            <span class="text-[9px] sm:text-[11px] tracking-wide">SAVE<br><span class="text-base sm:text-xl">৳<span id="saveNum">200</span></span><br>EVERY MONTH</span></div>
+        </div>
       </div>
     </div>
     <div class="relative border-t border-white/15 bg-black/20 py-3 overflow-hidden text-sm font-semibold text-red-50">
