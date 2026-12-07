@@ -20,6 +20,18 @@
 #feePills button{border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.3rem .8rem;transition:all .25s}
 #feePills button.on{background:#fff;color:#d4141c;border-color:#fff}
 @media (prefers-reduced-motion:reduce){.stat{opacity:1;transform:none}.stat-bar{width:3rem}}
+.why-in{opacity:0;transform:translateY(30px) scale(.96)}
+.in .why-in{animation:popin .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d,0s)}
+.why-card{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease;will-change:transform}
+.why-card:hover,.why-card:focus-visible{box-shadow:0 20px 40px -14px rgba(212,20,28,.4);border-color:#d4141c;outline:none}
+.why-card img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.why-card:hover img{transform:scale(1.08)}
+.why-card .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%)}
+.why-card:hover .shine{transform:translateX(130%);transition:transform .9s ease}
+.why-card .zoom{opacity:0;transform:scale(.6);transition:all .3s ease}.why-card:hover .zoom,.why-card:focus-visible .zoom{opacity:1;transform:none}
+@media (hover:none){.why-card .zoom{opacity:1;transform:none}}
+#whyGrid::-webkit-scrollbar{display:none}#whyGrid{scrollbar-width:none}
+@keyframes lbIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}.lb-img{animation:lbIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@media (prefers-reduced-motion:reduce){.why-in{opacity:1;transform:none}}
 </style>
 <title>SMART LEARNING – Coaching Centre, Gopalganj</title>
 <style>
@@ -162,21 +174,15 @@
 </section>
 
 <section class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
-  <div class="grid md:grid-cols-2 gap-8 items-start">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
   <div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">One place for every class from 4 to 10</h2>
     <div id="classList" class="mt-5 space-y-3"></div>
   </div>
-  <div>
+  <div class="min-w-0">
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Why SMART LEARNING?</h2>
-    <div class="mt-5 grid sm:grid-cols-2 gap-3">
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📚</span><h3 class="mt-3 font-bold text-sm">All subjects</h3><p class="mt-1 text-xs text-neutral-600">Taught by trained engineering graduates.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">🕒</span><h3 class="mt-3 font-bold text-sm">Fixed timings</h3><p class="mt-1 text-xs text-neutral-600">Saturday to Thursday, with a set time for every class.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">📝</span><h3 class="mt-3 font-bold text-sm">Regular exams</h3><p class="mt-1 text-xs text-neutral-600">Merit position for every student.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💻</span><h3 class="mt-3 font-bold text-sm">Online lecture sheets</h3><p class="mt-1 text-xs text-neutral-600">Lecture sheets and exam papers for your class.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">👨‍👩‍👧</span><h3 class="mt-3 font-bold text-sm">Parent updates</h3><p class="mt-1 text-xs text-neutral-600">Check results and monthly fee status anytime.</p></div>
-      <div class="bg-white border rounded-2xl p-4"><span class="w-10 h-10 rounded-full bg-red-50 grid place-items-center text-lg">💰</span><h3 class="mt-3 font-bold text-sm">Affordable fees</h3><p class="mt-1 text-xs text-neutral-600">Low monthly fees with a running offer.</p></div>
-    </div>
+    <p class="mt-1 text-xs text-neutral-500 sm:hidden">Swipe ← → to see more · tap a card to enlarge</p>
+    <div id="whyGrid" class="mt-4 sm:mt-5 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0"></div>
   </div>
   </div>
 
@@ -221,6 +227,13 @@
     <div class="bg-white border rounded-2xl p-5"><p class="font-bold">📍 Address</p><p class="mt-2 text-neutral-600">Against Ansar Camp, Gopalganj Sadar, Gopalganj</p></div>
   </div>
 </section>
+
+<div id="lb" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Enlarged picture">
+  <button id="lbClose" aria-label="Close" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white text-brand text-xl font-bold shadow">✕</button>
+  <button id="lbPrev" aria-label="Previous" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 text-brand text-2xl font-bold shadow">‹</button>
+  <button id="lbNext" aria-label="Next" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 text-brand text-2xl font-bold shadow">›</button>
+  <figure class="max-w-5xl w-full"><img id="lbImg" alt="" class="lb-img w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"><figcaption id="lbCap" class="mt-3 text-center text-white text-sm sm:text-base font-semibold"></figcaption></figure>
+</div>
 
 <div id="site-footer"></div>
 <script src="app.js"></script>
@@ -300,6 +313,56 @@ $('feeBar').addEventListener('animationend', () => showPlan(pi + 1));
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) plansTimer = setInterval(() => showPlan(pi + 1), 4000);
 renderPills(); showPlan(0);
 api('feeplans').then(p => { if (p.length) { PLANS = p; renderPills(); showPlan(0); } }).catch(() => {});
+
+/* ---------- Why SMART LEARNING: picture cards (tilt, shine, enlarge) ---------- */
+const WHY = [
+  { img: 'why-subjects.jpg', bn: 'সকল বিষয়', title: 'All subjects', text: 'Taught by trained engineering graduates, from Class 4 to 10.' },
+  { img: 'why-timings.jpg', bn: 'নির্ধারিত সময়সূচী', title: 'Fixed timings', text: 'Saturday to Thursday, with a set time for every class.' },
+  { img: 'why-exams.jpg', bn: 'নিয়মিত পরীক্ষা', title: 'Regular exams', text: 'Weekly and monthly exams, with a merit position for every student.' },
+  { img: 'why-lecture-v2.jpg', bn: 'অনলাইন লেকচার শিট', title: 'Online lecture sheets', text: 'Lecture sheets and exam papers for your class, anytime.' },
+  { img: 'why-parents.jpg', bn: 'অভিভাবকদের সাথে সংযোগ', title: 'Parent updates', text: 'Check results and monthly fee status anytime.' },
+  { img: 'why-fees-v2.jpg', bn: 'সাশ্রয়ী বেতন', title: 'Affordable fees', text: 'Low monthly fees with a running offer.' }
+];
+$('whyGrid').innerHTML = WHY.map((w, k) => `
+  <div class="why-in shrink-0 w-[82%] snap-center sm:w-auto" style="--d:${k * 0.1}s">
+    <button type="button" data-k="${k}" class="why-card relative block w-full h-full text-left bg-white border rounded-2xl overflow-hidden shadow-sm">
+      <span class="relative block aspect-video overflow-hidden bg-neutral-100">
+        <img src="images/${w.img}" alt="${esc(w.title)} – ${esc(w.bn)}" class="w-full h-full object-cover" loading="lazy">
+        <span class="shine"></span>
+        <span class="zoom absolute right-3 bottom-3 w-9 h-9 rounded-full bg-white/95 text-brand grid place-items-center shadow font-bold" aria-hidden="true">⤢</span>
+      </span>
+      <span class="block p-4">
+        <span class="block text-[11px] font-bold text-brand">${esc(w.bn)}</span>
+        <span class="block mt-0.5 font-extrabold">${esc(w.title)}</span>
+        <span class="block mt-1 text-xs text-neutral-600">${esc(w.text)}</span>
+      </span>
+    </button>
+  </div>`).join('');
+const canTilt = matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.querySelectorAll('.why-card').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    if (!canTilt) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+  });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  c.addEventListener('click', () => openLb(+c.dataset.k));
+});
+let lbi = 0;
+function drawLb() {
+  const w = WHY[lbi], im = $('lbImg');
+  im.style.animation = 'none'; void im.offsetWidth; im.style.animation = '';
+  im.src = 'images/' + w.img; im.alt = w.title; $('lbCap').textContent = w.title + ' · ' + w.bn + '   (' + (lbi + 1) + '/' + WHY.length + ')';
+}
+function openLb(k) { lbi = k; drawLb(); $('lb').classList.remove('hidden'); $('lb').classList.add('flex'); document.body.style.overflow = 'hidden'; }
+function closeLb() { $('lb').classList.add('hidden'); $('lb').classList.remove('flex'); document.body.style.overflow = ''; }
+const stepLb = d => { lbi = (lbi + d + WHY.length) % WHY.length; drawLb(); };
+$('lbClose').onclick = closeLb; $('lbPrev').onclick = () => stepLb(-1); $('lbNext').onclick = () => stepLb(1);
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); });
+document.addEventListener('keydown', e => { if ($('lb').classList.contains('hidden')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') stepLb(1); if (e.key === 'ArrowLeft') stepLb(-1); });
+let lx = null;
+$('lb').addEventListener('touchstart', e => { lx = e.touches[0].clientX; }, { passive: true });
+$('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1); lx = null; });
 
 /* ---------- count-up numbers + scroll reveal ---------- */
 function countUp(el) {
