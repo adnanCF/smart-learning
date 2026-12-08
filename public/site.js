@@ -7,8 +7,8 @@ tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#d4141c', da
   const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* ---------- theme ---------- */
-  let theme = store('sl_theme');                                           // 'light' | 'dark' | null (= follow device)
-  const isDark = () => theme ? theme === 'dark' : mqDark.matches;
+  let theme = store('sl_theme');                                           // 'light' (default) | 'dark' (only if the visitor picked it)
+  const isDark = () => theme === 'dark';                                   // light unless the visitor chose dark
   const css = document.createElement('style');
   css.id = 'sl-ui-css';
   css.textContent = `
@@ -57,7 +57,6 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
   (document.head || root).appendChild(css);
   const paintTheme = () => { root.classList.toggle('dark', isDark()); syncSwitch(); };
   function setTheme(t) { theme = t; store('sl_theme', t); paintTheme(); }
-  mqDark.addEventListener && mqDark.addEventListener('change', () => { if (!theme) paintTheme(); });
 
   /* ---------- language ---------- */
   let lang = store('sl_lang') === 'bn' ? 'bn' : 'en';
@@ -160,6 +159,10 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Class 9 Arts is the start of the SSC journey for arts students. We go deep into History, Geography, Civics and Economics along with every other subject, with a rigorous routine and regular exam practice, so students enter Class 10 well prepared.': 'ক্লাস 9 মানবিক বিভাগ মানবিকের শিক্ষার্থীদের এসএসসি যাত্রার শুরু। কঠোর রুটিন ও নিয়মিত পরীক্ষার অনুশীলনের মাধ্যমে আমরা ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতিসহ প্রতিটি বিষয়ে গভীরে যাই, যাতে শিক্ষার্থীরা ভালোভাবে প্রস্তুত হয়ে ক্লাস 10-এ ওঠে।',
     'Class 10 Science is all about SSC success. Intensive revision of Physics, Chemistry, Biology and Higher Math, model tests and personal guidance help science students prepare with confidence.': 'ক্লাস 10 বিজ্ঞান বিভাগ মানেই এসএসসিতে সাফল্য। পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা বিজ্ঞানের শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে।',
     'Class 10 Arts is all about SSC success. Intensive revision of History, Geography, Civics and Economics, model tests and personal guidance help arts students prepare with confidence.': 'ক্লাস 10 মানবিক বিভাগ মানেই এসএসসিতে সাফল্য। ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতির নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা মানবিকের শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে।',
+    'Primary Scholarship Exam preparation': 'প্রাথমিক বৃত্তি পরীক্ষার প্রস্তুতি',
+    'Focused, step-by-step preparation with realistic demo exams for the Primary Scholarship Exam, so students face it with confidence.': 'প্রাথমিক বৃত্তি পরীক্ষার জন্য লক্ষ্যভিত্তিক, ধাপে ধাপে প্রস্তুতি ও বাস্তবসম ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা আত্মবিশ্বাসের সাথে পরীক্ষা দিতে পারে।',
+    'Class Six admission exam preparation': 'ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার প্রস্তুতি',
+    'Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.': 'ষষ্ঠ শ্রেণিতে স্কুলে ভর্তি পরীক্ষার জন্য স্মার্ট ও পুঙ্খানুপুঙ্খ প্রস্তুতি এবং সময় ধরে ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা স্বপ্নের স্কুলের জন্য প্রস্তুত থাকে।',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
