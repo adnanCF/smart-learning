@@ -1,4 +1,344 @@
 tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#d4141c', dark: '#a80f16' } }, fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] } } } };
+/* ===================== SL-UI: dark/light theme + EN/বাং language ===================== */
+(function () {
+  if (/\/admin(\.html)?\/?$/.test(location.pathname)) return;           // staff panel stays English + light
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+  const root = document.documentElement;
+  const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /* ---------- theme ---------- */
+  let theme = store('sl_theme');                                           // 'light' | 'dark' | null (= follow device)
+  const isDark = () => theme ? theme === 'dark' : mqDark.matches;
+  const css = document.createElement('style');
+  css.id = 'sl-ui-css';
+  css.textContent = `
+.sl-sw{display:inline-flex;align-items:center;gap:.4rem}
+.sl-sw .seg{display:inline-flex;border:1px solid #d4d4d4;border-radius:9999px;overflow:hidden;font-size:12px;font-weight:700;line-height:1}
+.sl-sw .seg button{padding:.45rem .65rem;background:transparent;color:inherit;cursor:pointer}
+.sl-sw .seg button.on{background:#d4141c;color:#fff}
+.sl-sw .lone{display:none;height:2rem;padding:0 .65rem;border:1px solid #d4d4d4;border-radius:9999px;font-size:12px;font-weight:700;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:639px){.sl-sw .seg{display:none}.sl-sw .lone{display:inline-block}}
+.sl-sw .tbtn{width:2rem;height:2rem;border:1px solid #d4d4d4;border-radius:9999px;display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;background:transparent}
+.sl-float{position:fixed;right:.75rem;bottom:.75rem;z-index:60;padding:.35rem;border-radius:9999px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+html.i18n-wait body{opacity:0}
+html[lang=bn] body{font-family:'Hind Siliguri','Manrope',system-ui,sans-serif}
+html[lang=bn] *{letter-spacing:normal!important}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3,html[lang=bn] .leading-tight{line-height:1.4}
+html[lang=bn] .bn-cap{display:none}
+/* dark theme: re-colours the light-mode utility classes the site already uses */
+html.dark{color-scheme:dark}
+html.dark body{background:#0e0e10;color:#ededee}
+html.dark .bg-neutral-50{background-color:#0e0e10}
+html.dark .bg-white:not(.text-brand){background-color:#19191c}
+html.dark .sl-float{background:#19191c}
+html.dark .bg-neutral-100{background-color:#141416}
+html.dark .bg-neutral-200{background-color:#2a2a2e}
+html.dark .bg-red-50{background-color:rgba(212,20,28,.16)}
+html.dark .bg-red-100{background-color:rgba(212,20,28,.22)}
+html.dark .text-neutral-900,html.dark .text-neutral-800{color:#f2f2f3}
+html.dark .text-slate-800{color:#e6e6e8}
+html.dark .text-neutral-700{color:#d2d2d6}
+html.dark .text-neutral-600{color:#b4b4ba}
+html.dark .text-neutral-500,html.dark .text-slate-500{color:#9a9aa2}
+html.dark .text-neutral-300{color:#55555c}
+html.dark .text-brand:not([class*="bg-white"]){color:#ff5d63}
+html.dark :is(.border,.border-t,.border-b,.border-l,.border-r,.border-2,.border-4):not([class*="border-white"]):not([class~="border-brand"]):not([class*="border-neutral"]):not([class*="border-green"]):not([class*="border-red"]){border-color:#2c2c31}
+html.dark .border-neutral-300,html.dark .sl-sw .seg,html.dark .sl-sw .lone,html.dark .sl-sw .tbtn{border-color:#3b3b41}
+html.dark .hover\\:border-brand:hover,html.dark .why-card:hover,html.dark .stat-card:hover{border-color:#d4141c!important}
+html.dark .bg-green-100{background-color:rgba(34,197,94,.16)}
+html.dark .text-green-800{color:#86efac}
+html.dark .border-green-300{border-color:rgba(34,197,94,.45)}
+html.dark .text-red-800{color:#fca5a5}
+html.dark .border-red-300{border-color:rgba(239,68,68,.45)}
+html.dark .text-red-600{color:#f87171}
+html.dark input,html.dark select,html.dark textarea{background-color:#19191c;color:#ededee}
+html.dark #whyDots button:not(.on){background:#3b3b41}
+`;
+  (document.head || root).appendChild(css);
+  const paintTheme = () => { root.classList.toggle('dark', isDark()); syncSwitch(); };
+  function setTheme(t) { theme = t; store('sl_theme', t); paintTheme(); }
+  mqDark.addEventListener && mqDark.addEventListener('change', () => { if (!theme) paintTheme(); });
+
+  /* ---------- language ---------- */
+  let lang = store('sl_lang') === 'bn' ? 'bn' : 'en';
+  if (lang === 'bn') { root.lang = 'bn'; root.classList.add('i18n-wait'); setTimeout(() => root.classList.remove('i18n-wait'), 2500); }
+
+/*I18N-START*/
+  const BND = '০১২৩৪৫৬৭৮৯';
+  const bnDigits = s => s.replace(/\d/g, d => BND[d]);
+  const BN = {
+    /* header / footer / shared */
+    'Student Login': 'স্টুডেন্ট লগইন', 'Home': 'হোম', 'About Us': 'আমাদের সম্পর্কে', 'Batch Schedule': 'ব্যাচ সময়সূচি', 'Fees': 'ফি', 'Contact': 'যোগাযোগ',
+    'Be smart. Smart people can change the nation.': 'স্মার্ট হও। স্মার্টরাই পারে জাতিকে বদলে দিতে।',
+    'Facebook': 'ফেসবুক', 'WhatsApp': 'হোয়াটসঅ্যাপ', 'Useful links': 'দরকারি লিংক', 'Classes': 'ক্লাসসমূহ', 'Admin Login': 'অ্যাডমিন লগইন',
+    'Against Ansar Camp, Gopalganj Sadar, Gopalganj': 'আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ',
+    'Menu': 'মেনু', 'Breadcrumb': 'ব্রেডক্রাম্ব', 'Other classes': 'অন্যান্য ক্লাস', 'Language': 'ভাষা',
+    'Previous slide': 'আগের স্লাইড', 'Next slide': 'পরের স্লাইড', 'Previous': 'আগেরটি', 'Next': 'পরেরটি', 'Close': 'বন্ধ করুন', 'Enlarged picture': 'বড় ছবি',
+    /* home */
+    'Smart Learning BD · Coaching Centre in Gopalganj': 'স্মার্ট লার্নিং বিডি · গোপালগঞ্জের কোচিং সেন্টার',
+    'Smart people can change the nation.': 'স্মার্টরাই পারে জাতিকে বদলে দিতে।',
+    'SMART LEARNING is a trusted coaching centre in Gopalganj for Class 4 to 10 – all subjects, regular exams and personal guidance, Saturday to Thursday.': 'স্মার্ট লার্নিং গোপালগঞ্জের একটি বিশ্বস্ত কোচিং সেন্টার – ক্লাস 4 থেকে 10 পর্যন্ত সব বিষয়, নিয়মিত পরীক্ষা ও ব্যক্তিগত দিকনির্দেশনা, শনিবার থেকে বৃহস্পতিবার।',
+    'Call to admit': 'ভর্তি হতে কল করুন', 'See offer fees': 'অফার ফি দেখুন',
+    'ভর্তি চলছে · ADMISSION OPEN': 'ভর্তি চলছে · এখনই যোগ দিন',
+    'Admission is open': 'ভর্তি চলছে', 'with offer fees': 'অফার ফি-তে',
+    'Class 4 to 10 · All subjects · Saturday – Thursday. Reserve your child’s seat today.': 'ক্লাস 4 থেকে 10 · সব বিষয় · শনিবার – বৃহস্পতিবার। আজই আপনার সন্তানের আসন নিশ্চিত করুন।',
+    'Monthly offer fee': 'মাসিক অফার ফি', '/ month': '/ মাস', 'regular ·': 'সাধারণ ফি ·', 'save ৳': 'সাশ্রয় ৳',
+    'Call now': 'এখনই কল করুন', 'See all fees ›': 'সব ফি দেখুন ›', 'SAVE': 'সাশ্রয়', 'EVERY MONTH': 'প্রতি মাসে',
+    'All subjects': 'সব বিষয়', 'Weekly & Monthly Exams': 'সাপ্তাহিক ও মাসিক পরীক্ষা', 'Saturday – Thursday': 'শনিবার – বৃহস্পতিবার',
+    'One place for every class from 4 to 10': 'ক্লাস 4 থেকে 10 পর্যন্ত সবার জন্য এক ঠিকানা',
+    'Why SMART LEARNING?': 'কেন স্মার্ট লার্নিং?',
+    'Swipe ← → to see more · tap a card to enlarge': 'আরও দেখতে ← → সোয়াইপ করুন · বড় করতে কার্ডে ট্যাপ করুন',
+    'Taught by trained engineering graduates, from Class 4 to 10.': 'ক্লাস 4 থেকে 10 পর্যন্ত প্রশিক্ষিত ইঞ্জিনিয়ারিং গ্র্যাজুয়েটদের পাঠদান।',
+    'Fixed timings': 'নির্ধারিত সময়সূচি', 'Saturday to Thursday, with a set time for every class.': 'শনিবার থেকে বৃহস্পতিবার, প্রতিটি ক্লাসের জন্য নির্দিষ্ট সময়।',
+    'Regular exams': 'নিয়মিত পরীক্ষা', 'Weekly and monthly exams, with a merit position for every student.': 'সাপ্তাহিক ও মাসিক পরীক্ষা, প্রতিটি শিক্ষার্থীর জন্য মেধাক্রম।',
+    'Online lecture sheets': 'অনলাইন লেকচার শিট', 'Lecture sheets and exam papers for your class, anytime.': 'আপনার ক্লাসের লেকচার শিট ও পরীক্ষার প্রশ্ন, যখন খুশি।',
+    'Parent updates': 'অভিভাবকদের জন্য আপডেট', 'Check results and monthly fee status anytime.': 'যেকোনো সময় ফলাফল ও মাসিক ফি-র অবস্থা দেখুন।',
+    'Affordable fees': 'সাশ্রয়ী ফি', 'Low monthly fees with a running offer.': 'চলমান অফারসহ কম মাসিক ফি।',
+    'Home Tutor Service': 'হোম টিউটর সার্ভিস', 'Skilled & trustworthy': 'দক্ষ ও বিশ্বস্ত', 'home tutors': 'হোম টিউটর', 'for your child': 'আপনার সন্তানের জন্য',
+    'Prefer learning at home? We provide the best home tutors for Class 4 to 10, matched to your child’s class, subjects and needs.': 'বাসায় পড়াতে চান? ক্লাস 4 থেকে 10 পর্যন্ত আপনার সন্তানের ক্লাস, বিষয় ও প্রয়োজন অনুযায়ী আমরা সেরা হোম টিউটর দিই।',
+    'Skilled, trustworthy tutors for every subject': 'প্রতিটি বিষয়ের জন্য দক্ষ ও বিশ্বস্ত টিউটর',
+    'Matched to your child’s class and learning needs': 'আপনার সন্তানের ক্লাস ও শেখার প্রয়োজন অনুযায়ী নির্বাচিত',
+    'Regular progress updates for parents': 'অভিভাবকদের জন্য নিয়মিত অগ্রগতির আপডেট', 'Comfortable lessons at your own home': 'নিজের বাসায় আরামদায়ক পাঠ',
+    'Request a home tutor': 'হোম টিউটরের জন্য অনুরোধ করুন', 'WhatsApp us': 'হোয়াটসঅ্যাপ করুন',
+    'Meet our teachers': 'আমাদের শিক্ষকদের সাথে পরিচিত হোন', 'About us ›': 'আমাদের সম্পর্কে ›',
+    'Loading…': 'লোড হচ্ছে…', 'Notice Board': 'নোটিশ বোর্ড', 'Loading notices…': 'নোটিশ লোড হচ্ছে…', 'No notices right now.': 'এখন কোনো নোটিশ নেই।',
+    'Could not load notices.': 'নোটিশ লোড করা যায়নি।', 'Teachers will be listed soon.': 'শিক্ষকদের তালিকা শীঘ্রই আসছে।', 'Could not load teachers.': 'শিক্ষকদের তালিকা লোড করা যায়নি।',
+    'BSc in Textile Engineering (WPE)': 'বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং (WPE)', 'Gopalganj Textile Engineering College': 'গোপালগঞ্জ টেক্সটাইল ইঞ্জিনিয়ারিং কলেজ',
+    'Frequently asked questions': 'সাধারণ জিজ্ঞাসা',
+    'What is Smart Learning BD?': 'স্মার্ট লার্নিং বিডি কী?',
+    'SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj Sadar, Gopalganj, for students of Class 4 to 10. We teach all subjects from Saturday to Thursday, with weekly and monthly exams.': 'স্মার্ট লার্নিং (স্মার্ট লার্নিং বিডি) গোপালগঞ্জ সদরে অবস্থিত একটি কোচিং সেন্টার, যেখানে ক্লাস 4 থেকে 10 পর্যন্ত শিক্ষার্থীরা পড়ে। আমরা শনিবার থেকে বৃহস্পতিবার সব বিষয় পড়াই, সাথে সাপ্তাহিক ও মাসিক পরীক্ষা।',
+    'Where is the Smart Learning coaching centre in Gopalganj?': 'গোপালগঞ্জে স্মার্ট লার্নিং কোচিং সেন্টার কোথায়?',
+    'We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 or 01964-317562 (WhatsApp available on both numbers).': 'আমরা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জে আছি। কল করুন 01624-676835 অথবা 01964-317562 (দুটি নম্বরেই হোয়াটসঅ্যাপ আছে)।',
+    'Which classes and subjects does Smart Learning teach?': 'স্মার্ট লার্নিংয়ে কোন কোন ক্লাস ও বিষয় পড়ানো হয়?',
+    'We teach Class 4, 5, 6, 7, 8, 9 and 10 in all subjects. Each class has its own page with timing, fees and details.': 'আমরা ক্লাস 4, 5, 6, 7, 8, 9 ও 10-এর সব বিষয় পড়াই। প্রতিটি ক্লাসের আলাদা পেজে সময়, ফি ও বিস্তারিত দেওয়া আছে।',
+    'What is the monthly fee at Smart Learning?': 'স্মার্ট লার্নিংয়ে মাসিক ফি কত?',
+    'Offer fees start from ৳800 per month for Class 4–5. Fees depend on the class, and Class 9–10 has separate fees for Science and for Arts and Commerce. Please see our Fees page for the current list.': 'অফার ফি ক্লাস 4–5-এর জন্য মাসে ৳800 থেকে শুরু। ফি ক্লাস অনুযায়ী আলাদা, আর ক্লাস 9–10-এ বিজ্ঞান এবং মানবিক ও ব্যবসায় শিক্ষা বিভাগের ফি আলাদা। বর্তমান তালিকার জন্য আমাদের ফি পেজ দেখুন।',
+    'Is Smart Learning the top coaching centre in Gopalganj?': 'স্মার্ট লার্নিং কি গোপালগঞ্জের সেরা কোচিং সেন্টার?',
+    'We let parents and students decide. Families choose us for our experienced teachers who are B.Sc engineering students, regular weekly and monthly exams, online lecture sheets and result tracking, and affordable fees. Call or visit us and ask about a demo class to see for yourself.': 'সিদ্ধান্তটা আমরা অভিভাবক ও শিক্ষার্থীদের হাতেই ছেড়ে দিই। অভিজ্ঞ বিএসসি ইঞ্জিনিয়ারিং শিক্ষার্থী শিক্ষক, নিয়মিত সাপ্তাহিক ও মাসিক পরীক্ষা, অনলাইন লেকচার শিট ও ফলাফল ট্র্যাকিং এবং সাশ্রয়ী ফি-র কারণে পরিবারগুলো আমাদের বেছে নেয়। কল করুন বা সরাসরি এসে ডেমো ক্লাসের কথা জিজ্ঞাসা করুন, নিজেই দেখে নিন।',
+    'Does Smart Learning provide home tutors in Gopalganj?': 'স্মার্ট লার্নিং কি গোপালগঞ্জে হোম টিউটর দেয়?',
+    'Yes. We provide skilled and trustworthy home tutors for Class 4 to 10, matched to your child’s class and needs. Call us to request one.': 'হ্যাঁ। ক্লাস 4 থেকে 10 পর্যন্ত আপনার সন্তানের ক্লাস ও প্রয়োজন অনুযায়ী আমরা দক্ষ ও বিশ্বস্ত হোম টিউটর দিই। অনুরোধ করতে আমাদের কল করুন।',
+    'How can I admit my child to Smart Learning?': 'আমার সন্তানকে কীভাবে স্মার্ট লার্নিংয়ে ভর্তি করাব?',
+    'Call or WhatsApp 01624-676835 or 01964-317562, or visit us in Gopalganj Sadar. Tell us the class and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 অথবা 01964-317562 নম্বরে, কিংবা গোপালগঞ্জ সদরে সরাসরি আসুন। ক্লাসটি জানান, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
+    'Contact us': 'যোগাযোগ করুন', 'Phone': 'ফোন', 'WhatsApp available on both numbers': 'দুটি নম্বরেই হোয়াটসঅ্যাপ আছে', 'Visit our Facebook page': 'আমাদের ফেসবুক পেজে যান', 'Email': 'ইমেইল', 'Address': 'ঠিকানা',
+    'Smart Learning in numbers': 'সংখ্যায় স্মার্ট লার্নিং', '1+ year of trust': '1+ বছরের আস্থা', '30+ students taught': '30+ শিক্ষার্থী পড়ানো হয়েছে', '4 expert teachers': '4 জন দক্ষ শিক্ষক',
+    '7 classes, Class 4 to 10': '7টি ক্লাস, ক্লাস 4 থেকে 10', 'Bars rising step by step, showing growth': 'ধাপে ধাপে উঠতে থাকা বার, প্রবৃদ্ধি বোঝাচ্ছে',
+    /* about */
+    'A caring coaching centre in Gopalganj for Classes 4 to 10.': 'ক্লাস 4 থেকে 10 পর্যন্ত গোপালগঞ্জের একটি যত্নশীল কোচিং সেন্টার।',
+    'OUR MISSION': 'আমাদের লক্ষ্য', 'OUR VISION': 'আমাদের স্বপ্ন',
+    'To give every student from Class 4 to 10 clear concepts, a disciplined study habit and personal care from teachers, at a fee that families in our area can afford.': 'ক্লাস 4 থেকে 10-এর প্রতিটি শিক্ষার্থীকে পরিষ্কার ধারণা, শৃঙ্খলাবদ্ধ পড়ার অভ্যাস এবং শিক্ষকদের ব্যক্তিগত যত্ন দেওয়া — আমাদের এলাকার পরিবারগুলোর সামর্থ্যের মধ্যে ফি-তে।',
+    'To grow a generation of smart, honest and confident learners who will change the nation, just as our motto says: be smart, because smart people can change the nation.': 'এমন একটি প্রজন্ম গড়ে তোলা, যারা স্মার্ট, সৎ ও আত্মবিশ্বাসী শিক্ষার্থী হয়ে জাতিকে বদলে দেবে — ঠিক আমাদের মূলমন্ত্রের মতো: স্মার্ট হও, কারণ স্মার্টরাই পারে জাতিকে বদলে দিতে।',
+    'Our journey': 'আমাদের পথচলা',
+    'SMART LEARNING has run successfully for one year. In that time we have taught over 30 students, built a team of 4 dedicated teachers, and moved results, lecture sheets and fee records online so that parents always stay informed.': 'স্মার্ট লার্নিং সফলভাবে এক বছর পূর্ণ করেছে। এই সময়ে আমরা 30 জনেরও বেশি শিক্ষার্থীকে পড়িয়েছি, 4 জন নিবেদিত শিক্ষকের একটি দল গড়েছি, এবং ফলাফল, লেকচার শিট ও ফি-র হিসাব অনলাইনে এনেছি, যাতে অভিভাবকরা সবসময় অবগত থাকেন।',
+    'The beginning': 'শুরুর কথা', 'We opened our doors in Gopalganj with a simple goal: no student should be left behind.': 'আমরা গোপালগঞ্জে একটি সহজ লক্ষ্য নিয়ে যাত্রা শুরু করি: কোনো শিক্ষার্থী যেন পিছিয়ে না থাকে।',
+    'One year of growth': 'এক বছরের অগ্রগতি', 'Over 30 students learned with us through regular classes, weekly exams and personal attention.': '30 জনেরও বেশি শিক্ষার্থী নিয়মিত ক্লাস, সাপ্তাহিক পরীক্ষা ও ব্যক্তিগত যত্নের মাধ্যমে আমাদের সাথে শিখেছে।',
+    'Today': 'আজকের দিনে', 'Seven classes (4 – 10), all subjects, Saturday to Thursday, with an online student portal.': 'সাতটি ক্লাস (4 – 10), সব বিষয়, শনিবার থেকে বৃহস্পতিবার, সাথে অনলাইন স্টুডেন্ট পোর্টাল।',
+    /* fees + schedule */
+    'Monthly Fees': 'মাসিক ফি', 'Offer fees are running now. Call to confirm and admit.': 'এখন অফার ফি চলছে। নিশ্চিত করতে ও ভর্তি হতে কল করুন।',
+    'Quick filter:': 'দ্রুত ফিল্টার:', 'All classes': 'সব ক্লাস', 'Fees are per month. For admission or any question, call us.': 'ফি মাসিক। ভর্তি বা যেকোনো প্রশ্নের জন্য আমাদের কল করুন।',
+    'All subjects · Saturday – Thursday': 'সব বিষয় · শনিবার – বৃহস্পতিবার', 'Regular': 'সাধারণ ফি', 'per month · offer fee': 'প্রতি মাস · অফার ফি',
+    'Choose your class:': 'আপনার ক্লাস বেছে নিন:', 'Morning batch': 'সকালের ব্যাচ', 'Evening batch': 'বিকালের ব্যাচ', 'Morning': 'সকাল', 'Evening': 'বিকাল',
+    'Fees are per month. Call us to confirm the current offer.': 'ফি মাসিক। বর্তমান অফার নিশ্চিত করতে আমাদের কল করুন।',
+    /* class pages */
+    'Smart Learning BD · Gopalganj': 'স্মার্ট লার্নিং বিডি · গোপালগঞ্জ',
+    'TIME': 'সময়', 'BATCH': 'ব্যাচ', 'CLASS DAYS': 'ক্লাসের দিন', 'OFFER FEE FROM': 'অফার ফি শুরু', 'Sat – Thu': 'শনি – বৃহ',
+    'Every student gets weekly and monthly exams with a merit position, lecture sheets and exam papers online for their class, and parents can check results and monthly fee status anytime through the student portal.': 'প্রতিটি শিক্ষার্থী সাপ্তাহিক ও মাসিক পরীক্ষা ও মেধাক্রম পায়, নিজের ক্লাসের লেকচার শিট ও পরীক্ষার প্রশ্ন অনলাইনে পায়, আর অভিভাবকরা স্টুডেন্ট পোর্টালের মাধ্যমে যেকোনো সময় ফলাফল ও মাসিক ফি-র অবস্থা দেখতে পারেন।',
+    'Class 4 is where good study habits begin. At SMART LEARNING we keep learning joyful, with simple explanations, plenty of practice and gentle attention for every child, so reading, writing and number skills grow step by step in all subjects.': 'ক্লাস 4 হলো ভালো পড়ার অভ্যাস গড়ার সময়। স্মার্ট লার্নিংয়ে আমরা শেখাকে আনন্দময় রাখি—সহজ ব্যাখ্যা, প্রচুর অনুশীলন এবং প্রতিটি শিশুর প্রতি কোমল মনোযোগের মাধ্যমে সব বিষয়ে পড়া, লেখা ও গণনার দক্ষতা ধাপে ধাপে বাড়ে।',
+    'Class 5 strengthens the basics and prepares children confidently for Class 6. Daily practice, regular tests and caring teachers help every student build a steady study habit in all subjects.': 'ক্লাস 5 মৌলিক ভিত্তি মজবুত করে এবং শিশুদের আত্মবিশ্বাসের সাথে ক্লাস 6-এর জন্য প্রস্তুত করে। প্রতিদিনের অনুশীলন, নিয়মিত পরীক্ষা ও যত্নশীল শিক্ষকদের সহায়তায় প্রতিটি শিক্ষার্থী সব বিষয়ে নিয়মিত পড়ার অভ্যাস গড়ে তোলে।',
+    'Class 6 is a big step into secondary school, with more subjects and deeper concepts. Our teachers explain every chapter clearly and help students organise their study so the new workload feels easy.': 'ক্লাস 6 মাধ্যমিক স্তরে একটি বড় পদক্ষেপ—বিষয় বেশি, ধারণাও গভীর। আমাদের শিক্ষকরা প্রতিটি অধ্যায় পরিষ্কারভাবে বুঝিয়ে দেন এবং পড়াশোনা গুছিয়ে নিতে সাহায্য করেন, ফলে নতুন পড়ার চাপ সহজ মনে হয়।',
+    'Class 7 sharpens understanding and independent thinking. Problem-solving practice in Mathematics and Science, and writing practice in Bangla and English, make students ready for the tougher years ahead.': 'ক্লাস 7-এ বোঝাপড়া ও স্বাধীন চিন্তা আরও ধারালো হয়। গণিত ও বিজ্ঞানে সমস্যা সমাধানের অনুশীলন এবং বাংলা ও ইংরেজিতে লেখার অনুশীলন শিক্ষার্থীদের সামনের কঠিন বছরগুলোর জন্য প্রস্তুত করে।',
+    'Class 8 builds the strong foundation that Class 9 and SSC need. Regular tests, careful feedback and revision keep every student on track in all subjects.': 'ক্লাস 8 সেই শক্ত ভিত্তি গড়ে, যা ক্লাস 9 ও এসএসসির জন্য দরকার। নিয়মিত পরীক্ষা, যত্নসহকারে মতামত ও রিভিশন প্রতিটি শিক্ষার্থীকে সব বিষয়ে ঠিক পথে রাখে।',
+    'Class 9 is the start of the SSC journey. We go deep into every subject with a rigorous routine and regular exam practice, so students enter Class 10 well prepared. Science, Arts and Commerce group students are all welcome.': 'ক্লাস 9 এসএসসি যাত্রার শুরু। কঠোর রুটিন ও নিয়মিত পরীক্ষার অনুশীলনের মাধ্যমে আমরা প্রতিটি বিষয়ে গভীরে যাই, যাতে শিক্ষার্থীরা ভালোভাবে প্রস্তুত হয়ে ক্লাস 10-এ ওঠে। বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা—সব বিভাগের শিক্ষার্থীদের স্বাগত।',
+    'Class 10 is all about SSC success. Intensive revision, model tests and personal guidance help students prepare with confidence. Science, Arts and Commerce group students are all welcome.': 'ক্লাস 10 মানেই এসএসসিতে সাফল্য। নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে। বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা—সব বিভাগের শিক্ষার্থীদের স্বাগত।',
+    'Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.': 'কোমল, খেলাচ্ছলে ও যত্নশীল। আনন্দময় শুরু, যা কৌতূহল এবং পড়া, লেখা ও গণনায় আত্মবিশ্বাস গড়ে তোলে।',
+    'Encouraging and engaging. Strengthens basics and builds a steady habit of daily study.': 'উৎসাহব্যঞ্জক ও আকর্ষণীয়। মৌলিক ভিত্তি মজবুত করে এবং প্রতিদিন পড়ার নিয়মিত অভ্যাস গড়ে তোলে।',
+    'Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.': 'সহায়ক ও সুশৃঙ্খল। পরিষ্কার ধারণার মাধ্যমে শিক্ষার্থীদের উঁচু স্তরের বিষয়ে সহজে এগিয়ে যেতে সাহায্য করে।',
+    'Focused and practical. Sharpens understanding, problem-solving and independent thinking.': 'মনোযোগী ও বাস্তবমুখী। বোঝাপড়া, সমস্যা সমাধান ও স্বাধীন চিন্তাকে ধারালো করে।',
+    'Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.': 'শৃঙ্খলাবদ্ধ ও পুঙ্খানুপুঙ্খ। নিয়মিত পরীক্ষা ও যত্নসহকারে মতামতের মাধ্যমে শক্ত ভিত্তি গড়ে।',
+    'Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.': 'কঠোর ও লক্ষ্যমুখী। প্রতিটি বিষয়ে গভীরতা আনে এবং এসএসসির বছরগুলোর জন্য শিক্ষার্থীদের প্রস্তুত করে।',
+    'Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.': 'নিবিড় ও পরীক্ষামুখী। এসএসসিতে সাফল্যের জন্য রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা।',
+    'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
+    'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
+    'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
+    'Civics': 'পৌরনীতি', 'Economics': 'অর্থনীতি', 'Accounting': 'হিসাববিজ্ঞান', 'Business Entrepreneurship': 'ব্যবসায় উদ্যোগ', 'Finance': 'ফিন্যান্স',
+    'Weekly class routine': 'সাপ্তাহিক ক্লাস রুটিন', 'Sat': 'শনি', 'Sun': 'রবি', 'Mon': 'সোম', 'Tue': 'মঙ্গল', 'Wed': 'বুধ', 'Thu': 'বৃহ', 'Fri': 'শুক্র', 'Exam': 'পরীক্ষা', 'off': 'ছুটি',
+    '. Saturday is our weekly exam day. Friday is a holiday.': '। শনিবার আমাদের সাপ্তাহিক পরীক্ষার দিন। শুক্রবার ছুটি।',
+    'Weekly & monthly exams': 'সাপ্তাহিক ও মাসিক পরীক্ষা', 'Regular tests with a merit position for every student.': 'নিয়মিত পরীক্ষা, প্রতিটি শিক্ষার্থীর জন্য মেধাক্রমসহ।',
+    'Home tutor option': 'হোম টিউটরের সুবিধা', 'Admit your child in': 'আপনার সন্তানকে', 'today': 'আজই ভর্তি করান',
+    'Call or WhatsApp and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
+    'Call or WhatsApp 01624-676835 or 01964-317562, or visit us at Against Ansar Camp, Gopalganj Sadar, and tell us the class.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 অথবা 01964-317562 নম্বরে, কিংবা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদরে সরাসরি আসুন এবং ক্লাসটি জানান।',
+    /* student portal */
+    'Log out': 'লগ আউট', 'Student ID': 'স্টুডেন্ট আইডি', 'Password': 'পাসওয়ার্ড', 'Log in': 'লগইন', 'My Profile': 'আমার প্রোফাইল', 'Name': 'নাম', 'Class': 'ক্লাস',
+    'Batch': 'ব্যাচ', 'Guardian phone': 'অভিভাবকের ফোন', 'Lecture Sheets and Exam Papers': 'লেকচার শিট ও পরীক্ষার প্রশ্ন', 'Lecture Sheets': 'লেকচার শিট',
+    'Exam Questions': 'পরীক্ষার প্রশ্ন', 'Exam Answers': 'পরীক্ষার উত্তর', 'View / Download PDF': 'দেখুন / PDF ডাউনলোড', 'Nothing uploaded yet.': 'এখনো কিছু আপলোড করা হয়নি।',
+    'My Exam Results': 'আমার পরীক্ষার ফলাফল', 'Marks': 'নম্বর', 'Merit position': 'মেধাক্রম', 'No results yet.': 'এখনো কোনো ফলাফল নেই।', 'Tuition Fee –': 'টিউশন ফি –',
+    'Paid': 'পরিশোধিত', 'Due': 'বকেয়া', 'Wrong Student ID or password': 'স্টুডেন্ট আইডি বা পাসওয়ার্ড ভুল', 'Please log in': 'অনুগ্রহ করে লগইন করুন',
+    'Jan': 'জানু', 'Feb': 'ফেব', 'Mar': 'মার্চ', 'Apr': 'এপ্রিল', 'May': 'মে', 'Jun': 'জুন', 'Jul': 'জুলাই', 'Aug': 'আগস্ট', 'Sep': 'সেপ্টে', 'Oct': 'অক্টো', 'Nov': 'নভে', 'Dec': 'ডিসে'
+  };
+  const GRP = { Science: 'বিজ্ঞান', Arts: 'মানবিক', Commerce: 'ব্যবসায় শিক্ষা', 'Arts & Commerce': 'মানবিক ও ব্যবসায় শিক্ষা' };
+  const GRPD = { Science: 'বিজ্ঞান বিভাগ', Arts: 'মানবিক বিভাগ', Commerce: 'ব্যবসায় শিক্ষা বিভাগ' };
+  const MONTH = { Jan: 'জানুয়ারি', Feb: 'ফেব্রুয়ারি', Mar: 'মার্চ', Apr: 'এপ্রিল', May: 'মে', Jun: 'জুন', Jul: 'জুলাই', Aug: 'আগস্ট', Sep: 'সেপ্টেম্বর', Oct: 'অক্টোবর', Nov: 'নভেম্বর', Dec: 'ডিসেম্বর' };
+  const tr = s => (BN[s] !== undefined ? BN[s] : s);
+  function period(h, ap) {
+    h = +h;
+    if (ap === 'AM') return h === 12 ? 'রাত' : h < 6 ? 'ভোর' : 'সকাল';
+    return h === 12 || h < 3 ? 'দুপুর' : h < 6 ? 'বিকাল' : h < 8 ? 'সন্ধ্যা' : 'রাত';
+  }
+  function trTime(a, ap1, b, ap2) {
+    const p1 = period(a.split(':')[0], ap1), p2 = period(b.split(':')[0], ap2);
+    return p1 + ' ' + a + ' – ' + (p2 === p1 ? '' : p2 + ' ') + b;
+  }
+  function trList(s) {
+    const parts = s.split(', '), last = parts.pop(), out = parts.map(tr), i = last.lastIndexOf(' and ');
+    if (BN[last] !== undefined || i < 0) out.push(tr(last)); else out.push(tr(last.slice(0, i)), tr(last.slice(i + 5)));
+    return out.length > 1 ? out.slice(0, -1).join(', ') + ' এবং ' + out[out.length - 1] : out[0];
+  }
+  const TIME = '(\\d{1,2}:\\d{2}) ?(AM|PM) ?[–-] ?(\\d{1,2}:\\d{2}) ?(AM|PM)';
+  const PATS = [
+    [/^Class (\d+)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => 'ক্লাস ' + m[1] + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
+    [/^Class (\d+) (Science|Arts|Commerce)$/, m => 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]]],
+    [/^Subjects we teach in Class (\d+) (Science|Arts|Commerce)$/, m => 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]] + '-এর বিষয়সমূহ'],
+    [/^Subjects we teach in Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এ আমরা যে বিষয়গুলো পড়াই'],
+    [/^About Class (\d+) at SMART LEARNING$/, m => 'স্মার্ট লার্নিংয়ে ক্লাস ' + m[1]],
+    [/^What Class (\d+) students get$/, m => 'ক্লাস ' + m[1] + '-এর শিক্ষার্থীরা যা পায়'],
+    [/^Monthly fee for Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এর মাসিক ফি'],
+    [/^Class (\d+) – common questions$/, m => 'ক্লাস ' + m[1] + ' – সাধারণ জিজ্ঞাসা'],
+    [/^Call to admit in Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এ ভর্তি হতে কল করুন'],
+    [/^Lecture sheets and exam papers for Class (\d+) in the student portal\.$/, m => 'স্টুডেন্ট পোর্টালে ক্লাস ' + m[1] + '-এর লেকচার শিট ও পরীক্ষার প্রশ্ন।'],
+    [/^Skilled, trustworthy home tutors for Class (\d+)\. Call to request\.$/, m => 'ক্লাস ' + m[1] + '-এর জন্য দক্ষ ও বিশ্বস্ত হোম টিউটর। অনুরোধ করতে কল করুন।'],
+    [/^What time is Class (\d+) at Smart Learning\?$/, m => 'স্মার্ট লার্নিংয়ে ক্লাস ' + m[1] + ' কখন?'],
+    [/^Class (\d+) runs Saturday to Thursday,$/, m => 'ক্লাস ' + m[1] + ' শনিবার থেকে বৃহস্পতিবার,'],
+    [new RegExp('^Class (\\d+) runs Saturday to Thursday, ' + TIME + ' \\((morning|evening) batch\\), at our coaching centre in Gopalganj Sadar\\.$'),
+      m => 'ক্লাস ' + m[1] + ' শনিবার থেকে বৃহস্পতিবার, ' + trTime(m[2], m[3], m[4], m[5]) + ' (' + (m[6] === 'morning' ? 'সকালের' : 'বিকালের') + ' ব্যাচ), গোপালগঞ্জ সদরে আমাদের কোচিং সেন্টারে।'],
+    [/^How much is the monthly fee for Class (\d+)\?$/, m => 'ক্লাস ' + m[1] + '-এর মাসিক ফি কত?'],
+    [/^((?:.+?: offer fee ৳\d+ per month \(regular ৳\d+\)\. )+)Call 01624-676835 to confirm the current offer\.$/, m => {
+      const parts = [...m[1].matchAll(/(.+?): offer fee ৳(\d+) per month \(regular ৳(\d+)\)\. ?/g)];
+      return parts.map(p => tr0(p[1]) + ': অফার ফি মাসে ৳' + p[2] + ' (সাধারণ ফি ৳' + p[3] + ')।').join(' ') + ' বর্তমান অফার নিশ্চিত করতে 01624-676835 নম্বরে কল করুন।';
+    }],
+    [/^Which subjects are taught in Class (\d+)\?$/, m => 'ক্লাস ' + m[1] + '-এ কোন কোন বিষয় পড়ানো হয়?'],
+    [/^We teach all subjects of Class (\d+): (.+)\.$/, m => 'আমরা ক্লাস ' + m[1] + '-এর সব বিষয় পড়াই: ' + trList(m[2]) + '।'],
+    [/^We teach all subjects of Class (\d+) in three groups\. (.+)$/, m => 'আমরা ক্লাস ' + m[1] + '-এর সব বিষয় তিনটি বিভাগে পড়াই। ' +
+      [...m[2].matchAll(/(Science|Arts|Commerce): ([^.]+)\./g)].map(g => GRPD[g[1]] + ': ' + trList(g[2]) + '।').join(' ')],
+    [/^How do I admit my child to Class (\d+)\?$/, m => 'আমার সন্তানকে ক্লাস ' + m[1] + '-এ কীভাবে ভর্তি করাব?'],
+    [/^View Class (\d+) details ›$/, m => 'ক্লাস ' + m[1] + '-এর বিস্তারিত দেখুন ›'],
+    [new RegExp('^' + TIME + '$'), m => trTime(m[1], m[2], m[3], m[4])],
+    [/^(৳\s?[\d,]+) off$/, m => m[1] + ' ছাড়'],
+    [/^© (\d{4}) SMART LEARNING \(Smart Learning BD\) – Coaching Centre in Gopalganj\./, m => '© ' + m[1] + ' স্মার্ট লার্নিং (Smart Learning BD) – গোপালগঞ্জের কোচিং সেন্টার। স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।'],
+    [/^(.+) · .+?\s+\((\d+)\/(\d+)\)$/, m => BN[m[1]] !== undefined ? BN[m[1]] + ' (' + m[2] + '/' + m[3] + ')' : null]
+  ];
+  function tr0(t) { const k = t.trim(); for (const [re, fn] of PATS.slice(0, 1)) { const m = k.match(re); if (m) return fn(m); } return tr(k); }
+  const EMOJI = /^((?:\p{Extended_Pictographic}\uFE0F?\u200D?)+\s*)/u;
+  function trKey(key) {
+    if (BN[key] !== undefined) return BN[key];
+    for (const [re, fn] of PATS) { const m = key.match(re); if (m) { const o = fn(m); if (o) return o; } }
+    const e = key.match(EMOJI);
+    if (e && e[0].length < key.length) { const r = trKey(key.slice(e[0].length)); if (r !== null) return e[0] + r; }
+    return null;
+  }
+  function trText(raw) {
+    const key = raw.replace(/\s+/g, ' ').trim();
+    if (!key) return raw;
+    let out = trKey(key);
+    if (out === null) out = key.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\b/g, (a, d, mo, y) => d + ' ' + MONTH[mo] + ' ' + y);
+    if (!/@|https?:|\.com/.test(out)) out = bnDigits(out);
+    return raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0];
+  }
+  const trAttr = v => { const k = v.replace(/\s+/g, ' ').trim(), o = trKey(k); return o === null ? v : bnDigits(o); };
+/*I18N-END*/
+
+  const nstate = new WeakMap(), astate = new WeakMap();
+  const ATTRS = ['placeholder', 'aria-label', 'title'];
+  const skipEl = el => !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest('[data-no-i18n]'));
+  function doText(n) {
+    if (skipEl(n.parentElement)) return;
+    const v = n.nodeValue, st = nstate.get(n);
+    if (st && v === st.out) return;
+    const out = trText(v);
+    nstate.set(n, { src: v, out });
+    if (out !== v) n.nodeValue = out;
+  }
+  function doAttrs(el) {
+    if (skipEl(el)) return;
+    let st = astate.get(el); if (!st) astate.set(el, st = {});
+    ATTRS.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      const v = el.getAttribute(a), s = st[a];
+      if (s && v === s.out) return;
+      const out = trAttr(v); st[a] = { src: v, out };
+      if (out !== v) el.setAttribute(a, out);
+    });
+  }
+  function walk(rootEl) {
+    if (rootEl.nodeType === 3) return doText(rootEl);
+    if (rootEl.nodeType !== 1) return;
+    doAttrs(rootEl);
+    const tw = document.createTreeWalker(rootEl, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) n.nodeType === 3 ? doText(n) : doAttrs(n);
+  }
+  function undo(rootEl) {
+    const tw = document.createTreeWalker(rootEl, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) { const st = nstate.get(n); if (st && n.nodeValue === st.out) n.nodeValue = st.src; nstate.delete(n); }
+      else { const st = astate.get(n); if (st) { ATTRS.forEach(a => { if (st[a] && n.getAttribute(a) === st[a].out) n.setAttribute(a, st[a].src); }); astate.delete(n); } }
+    }
+  }
+  let mo = null;
+  function watch() {
+    if (mo) return;
+    mo = new MutationObserver(list => {
+      for (const r of list) {
+        if (r.type === 'characterData') doText(r.target);
+        else if (r.type === 'attributes') doAttrs(r.target);
+        else r.addedNodes.forEach(walk);
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  function loadBnFont() {
+    if (document.getElementById('sl-bn-font')) return;
+    const l = document.createElement('link'); l.id = 'sl-bn-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+  }
+  function setLang(l) {
+    lang = l === 'bn' ? 'bn' : 'en'; store('sl_lang', lang); root.lang = lang;
+    if (lang === 'bn') { loadBnFont(); walk(document.body); watch(); }
+    else { if (mo) { mo.disconnect(); mo = null; } undo(document.body); }
+    syncSwitch();
+  }
+
+  /* ---------- switcher UI ---------- */
+  const switchHTML = () => `<div class="sl-sw" data-no-i18n>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="bn">বাং</button></div>
+    <button type="button" class="lone" data-lang-toggle></button>
+    <button type="button" class="tbtn" data-theme-btn></button></div>`;
+  function syncSwitch() {
+    document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('on', b.dataset.langBtn === lang));
+    document.querySelectorAll('.sl-sw .seg').forEach(g => g.setAttribute('aria-label', lang === 'bn' ? 'ভাষা' : 'Language'));
+    document.querySelectorAll('[data-lang-toggle]').forEach(b => { b.textContent = lang === 'bn' ? 'EN' : 'বাং'; b.setAttribute('aria-label', lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'); });
+    const dark = isDark();
+    document.querySelectorAll('[data-theme-btn]').forEach(b => {
+      b.textContent = dark ? '☀️' : '🌙';
+      const t = lang === 'bn' ? (dark ? 'লাইট মোডে যান' : 'ডার্ক মোডে যান') : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-label', t); b.title = t;
+    });
+  }
+  function ready() {
+    if (!document.querySelector('.sl-sw')) {
+      const f = document.createElement('div'); f.className = 'sl-float'; f.innerHTML = switchHTML(); document.body.appendChild(f);
+    }
+    document.querySelectorAll('[data-lang-btn]').forEach(b => b.onclick = () => setLang(b.dataset.langBtn));
+    document.querySelectorAll('[data-lang-toggle]').forEach(b => b.onclick = () => setLang(lang === 'bn' ? 'en' : 'bn'));
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.onclick = () => setTheme(isDark() ? 'light' : 'dark'));
+    syncSwitch();
+    if (lang === 'bn') { loadBnFont(); walk(document.body); watch(); }
+    root.classList.remove('i18n-wait');
+  }
+
+  paintTheme();
+  window.SLUI = { switchHTML, ready, setLang, setTheme, _t: { trText, BN, PATS, trKey } };
+})();
+/* =================== end SL-UI =================== */
+
 const SITE = {
   phone1: '01624-676835', phone2: '01964-317562',
   email: 'smartlearning9217@gmail.com',
@@ -31,7 +371,7 @@ function siteInit() {
   <nav class="bg-white shadow-sm sticky top-0 z-30"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
     ${logo}
     <div class="hidden md:flex gap-7 text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'hover:text-brand')).join('')}</div>
-    <button id="menuBtn" class="md:hidden text-2xl px-2" aria-label="Menu">☰</button>
+    <div class="flex items-center gap-1.5">${window.SLUI ? SLUI.switchHTML() : ''}<button id="menuBtn" class="md:hidden text-2xl px-1.5" aria-label="Menu">☰</button></div>
   </div>
   <div id="mobMenu" class="hidden md:hidden border-t px-4 py-2 flex-col text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'block py-2.5')).join('')}</div></nav>`;
   const mb = document.getElementById('menuBtn');
@@ -48,7 +388,7 @@ function siteInit() {
       <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold whitespace-nowrap shrink-0 hover:text-brand">Admin Login</a></div></div></footer>`;
 }
-document.addEventListener('DOMContentLoaded', siteInit);
+document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLUI) SLUI.ready(); });
 
 async function getBatches() {
   try { const b = await api('batches'); if (b.length) return b; } catch (e) {}
