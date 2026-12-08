@@ -44,7 +44,7 @@ html.dark .text-neutral-300{color:#55555c}
 html.dark .text-brand:not([class*="bg-white"]){color:#ff5d63}
 html.dark :is(.border,.border-t,.border-b,.border-l,.border-r,.border-2,.border-4):not([class*="border-white"]):not([class~="border-brand"]):not([class*="border-neutral"]):not([class*="border-green"]):not([class*="border-red"]){border-color:#2c2c31}
 html.dark .border-neutral-300,html.dark .sl-sw .seg,html.dark .sl-sw .lone,html.dark .sl-sw .tbtn{border-color:#3b3b41}
-html.dark .hover\\:border-brand:hover,html.dark .why-card:hover,html.dark .stat-card:hover{border-color:#d4141c!important}
+html.dark .hover\\:border-brand:hover,html.dark .why-card:hover,html.dark .stat-card:hover,html.dark .f5:hover{border-color:#d4141c!important}
 html.dark .bg-green-100{background-color:rgba(34,197,94,.16)}
 html.dark .text-green-800{color:#86efac}
 html.dark .border-green-300{border-color:rgba(34,197,94,.45)}
@@ -163,6 +163,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Focused, step-by-step preparation with realistic demo exams for the Primary Scholarship Exam, so students face it with confidence.': 'প্রাথমিক বৃত্তি পরীক্ষার জন্য লক্ষ্যভিত্তিক, ধাপে ধাপে প্রস্তুতি ও বাস্তবসম ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা আত্মবিশ্বাসের সাথে পরীক্ষা দিতে পারে।',
     'Class Six admission exam preparation': 'ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার প্রস্তুতি',
     'Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.': 'ষষ্ঠ শ্রেণিতে স্কুলে ভর্তি পরীক্ষার জন্য স্মার্ট ও পুঙ্খানুপুঙ্খ প্রস্তুতি এবং সময় ধরে ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা স্বপ্নের স্কুলের জন্য প্রস্তুত থাকে।',
+    'Class 5 special': 'ক্লাস 5 স্পেশাল', '✨ Class 5 special': '✨ ক্লাস 5 স্পেশাল', 'Enlarge picture': 'ছবি বড় করুন',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
