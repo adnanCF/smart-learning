@@ -72,8 +72,10 @@ SELECT column1,column2,column3,column4,column5,column6,column7 FROM (VALUES
 ('Class 6','All subjects','Saturday – Thursday','8:15 AM – 9:30 AM','Morning','Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.',3),
 ('Class 7','All subjects','Saturday – Thursday','8:15 AM – 9:30 AM','Morning','Focused and practical. Sharpens understanding, problem-solving and independent thinking.',4),
 ('Class 8','All subjects','Saturday – Thursday','4:00 PM – 5:15 PM','Evening','Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.',5),
-('Class 9','All subjects','Saturday – Thursday','5:15 PM – 6:30 PM','Evening','Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.',6),
-('Class 10','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.',7))
+('Class 9 Science','All subjects','Saturday – Thursday','5:15 PM – 6:30 PM','Evening','Rigorous and goal-oriented. Deepens Physics, Chemistry, Biology and Higher Math for the SSC years.',6),
+('Class 9 Arts','All subjects','Saturday – Thursday','5:15 PM – 6:30 PM','Evening','Rigorous and goal-oriented. Builds strong understanding in History, Geography, Civics and Economics for the SSC years.',7),
+('Class 10 Science','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision and model tests in Physics, Chemistry, Biology and Higher Math for SSC success.',8),
+('Class 10 Arts','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.',9))
 ;
 
 CREATE TABLE IF NOT EXISTS fee_plans (
@@ -91,8 +93,10 @@ SELECT column1,column2,column3,column4,column5,column6 FROM (VALUES
 ('Class 4 – 5','Class 4 – 5','All subjects · Saturday – Thursday',1000,800,1),
 ('Class 6 – 7','Class 6 – 7','All subjects · Saturday – Thursday',1100,900,2),
 ('Class 8','Class 8','All subjects · Saturday – Thursday',1200,1000,3),
-('Class 9 – 10 · Arts & Commerce','Class 9 – 10','All subjects · Saturday – Thursday',1300,1100,4),
-('Class 9 – 10 · Science','Class 9 – 10','All subjects · Saturday – Thursday',1500,1200,5));
+('Class 9 Science','Class 9 Science','All subjects · Saturday – Thursday',1500,1200,4),
+('Class 9 Arts','Class 9 Arts','All subjects · Saturday – Thursday',1300,1100,5),
+('Class 10 Science','Class 10 Science','All subjects · Saturday – Thursday',1500,1200,6),
+('Class 10 Arts','Class 10 Arts','All subjects · Saturday – Thursday',1300,1100,7));
 
 CREATE INDEX IF NOT EXISTS idx_results_student ON results(student_id);
 CREATE INDEX IF NOT EXISTS idx_files_class ON files(class);
