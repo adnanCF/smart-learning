@@ -115,8 +115,8 @@
     <section id="t-feeplans" class="tab hidden space-y-4">
       <form id="fpForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
         <h2 class="sm:col-span-3 font-bold text-lg" id="fpTitle">Add fee plan</h2>
-        <input id="fp_title" class="inp" placeholder="Title (e.g. Class 9 – 10 · Science)" required>
-        <input id="fp_group" class="inp" placeholder="Filter label (e.g. Class 9 – 10)">
+        <input id="fp_title" class="inp" placeholder="Title (e.g. Class 9 Science)" required>
+        <input id="fp_group" class="inp" placeholder="Filter label (e.g. Class 9 Science)">
         <input id="fp_note" class="inp" placeholder="Note" value="All subjects · Saturday – Thursday">
         <input id="fp_reg" type="number" min="0" class="inp" placeholder="Regular fee (taka)" required>
         <input id="fp_off" type="number" min="0" class="inp" placeholder="Offer fee (taka)" required>
@@ -173,7 +173,7 @@
 <script src="app.js"></script>
 <script>
 const K = 'sl_admin';
-const CLASSES = ['4', '5', '6', '7', '8', '9', '10'];
+const CLASSES = ['4', '5', '6', '7', '8', '9 Science', '9 Arts', '10 Science', '10 Arts'];
 const TL = { lecture: 'Lecture Sheet', question: 'Exam Question', answer: 'Exam Answer' };
 let STUDENTS = [], editing = null, FILES = [], feeState = {};
 const A = (p, o = {}) => api(p, { ...o, key: K });

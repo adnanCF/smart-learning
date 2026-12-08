@@ -108,18 +108,18 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'What is Smart Learning BD?': 'স্মার্ট লার্নিং বিডি কী?',
     'SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj Sadar, Gopalganj, for students of Class 4 to 10. We teach all subjects from Saturday to Thursday, with weekly and monthly exams.': 'স্মার্ট লার্নিং (স্মার্ট লার্নিং বিডি) গোপালগঞ্জ সদরে অবস্থিত একটি কোচিং সেন্টার, যেখানে ক্লাস 4 থেকে 10 পর্যন্ত শিক্ষার্থীরা পড়ে। আমরা শনিবার থেকে বৃহস্পতিবার সব বিষয় পড়াই, সাথে সাপ্তাহিক ও মাসিক পরীক্ষা।',
     'Where is the Smart Learning coaching centre in Gopalganj?': 'গোপালগঞ্জে স্মার্ট লার্নিং কোচিং সেন্টার কোথায়?',
-    'We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 or 01964-317562 (WhatsApp available on both numbers).': 'আমরা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জে আছি। কল করুন 01624-676835 অথবা 01964-317562 (দুটি নম্বরেই হোয়াটসঅ্যাপ আছে)।',
+    'We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 (WhatsApp also available) or 01964-317562 (calls only).': 'আমরা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জে আছি। কল করুন 01624-676835 (হোয়াটসঅ্যাপও আছে) অথবা 01964-317562 (শুধু কলের জন্য)।',
     'Which classes and subjects does Smart Learning teach?': 'স্মার্ট লার্নিংয়ে কোন কোন ক্লাস ও বিষয় পড়ানো হয়?',
-    'We teach Class 4, 5, 6, 7, 8, 9 and 10 in all subjects. Each class has its own page with timing, fees and details.': 'আমরা ক্লাস 4, 5, 6, 7, 8, 9 ও 10-এর সব বিষয় পড়াই। প্রতিটি ক্লাসের আলাদা পেজে সময়, ফি ও বিস্তারিত দেওয়া আছে।',
+    'We teach Class 4, 5, 6, 7 and 8, and Class 9 and Class 10 in the Science and Arts groups, in all subjects. Each class has its own page with timing, fees and details.': 'আমরা ক্লাস 4, 5, 6, 7 ও 8 এবং বিজ্ঞান ও মানবিক বিভাগসহ ক্লাস 9 ও ক্লাস 10-এর সব বিষয় পড়াই। প্রতিটি ক্লাসের আলাদা পেজে সময়, ফি ও বিস্তারিত দেওয়া আছে।',
     'What is the monthly fee at Smart Learning?': 'স্মার্ট লার্নিংয়ে মাসিক ফি কত?',
-    'Offer fees start from ৳800 per month for Class 4–5. Fees depend on the class, and Class 9–10 has separate fees for Science and for Arts and Commerce. Please see our Fees page for the current list.': 'অফার ফি ক্লাস 4–5-এর জন্য মাসে ৳800 থেকে শুরু। ফি ক্লাস অনুযায়ী আলাদা, আর ক্লাস 9–10-এ বিজ্ঞান এবং মানবিক ও ব্যবসায় শিক্ষা বিভাগের ফি আলাদা। বর্তমান তালিকার জন্য আমাদের ফি পেজ দেখুন।',
+    'Offer fees start from ৳800 per month for Class 4–5. Fees depend on the class, and Class 9 and Class 10 have separate fees for Science and for Arts. Please see our Fees page for the current list.': 'অফার ফি ক্লাস 4–5-এর জন্য মাসে ৳800 থেকে শুরু। ফি ক্লাস অনুযায়ী আলাদা, আর ক্লাস 9 ও 10-এ বিজ্ঞান ও মানবিক বিভাগের ফি আলাদা। বর্তমান তালিকার জন্য আমাদের ফি পেজ দেখুন।',
     'Is Smart Learning the top coaching centre in Gopalganj?': 'স্মার্ট লার্নিং কি গোপালগঞ্জের সেরা কোচিং সেন্টার?',
     'We let parents and students decide. Families choose us for our experienced teachers who are B.Sc engineering students, regular weekly and monthly exams, online lecture sheets and result tracking, and affordable fees. Call or visit us and ask about a demo class to see for yourself.': 'সিদ্ধান্তটা আমরা অভিভাবক ও শিক্ষার্থীদের হাতেই ছেড়ে দিই। অভিজ্ঞ বিএসসি ইঞ্জিনিয়ারিং শিক্ষার্থী শিক্ষক, নিয়মিত সাপ্তাহিক ও মাসিক পরীক্ষা, অনলাইন লেকচার শিট ও ফলাফল ট্র্যাকিং এবং সাশ্রয়ী ফি-র কারণে পরিবারগুলো আমাদের বেছে নেয়। কল করুন বা সরাসরি এসে ডেমো ক্লাসের কথা জিজ্ঞাসা করুন, নিজেই দেখে নিন।',
     'Does Smart Learning provide home tutors in Gopalganj?': 'স্মার্ট লার্নিং কি গোপালগঞ্জে হোম টিউটর দেয়?',
     'Yes. We provide skilled and trustworthy home tutors for Class 4 to 10, matched to your child’s class and needs. Call us to request one.': 'হ্যাঁ। ক্লাস 4 থেকে 10 পর্যন্ত আপনার সন্তানের ক্লাস ও প্রয়োজন অনুযায়ী আমরা দক্ষ ও বিশ্বস্ত হোম টিউটর দিই। অনুরোধ করতে আমাদের কল করুন।',
     'How can I admit my child to Smart Learning?': 'আমার সন্তানকে কীভাবে স্মার্ট লার্নিংয়ে ভর্তি করাব?',
-    'Call or WhatsApp 01624-676835 or 01964-317562, or visit us in Gopalganj Sadar. Tell us the class and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 অথবা 01964-317562 নম্বরে, কিংবা গোপালগঞ্জ সদরে সরাসরি আসুন। ক্লাসটি জানান, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
-    'Contact us': 'যোগাযোগ করুন', 'Phone': 'ফোন', 'WhatsApp available on both numbers': 'দুটি নম্বরেই হোয়াটসঅ্যাপ আছে', 'Visit our Facebook page': 'আমাদের ফেসবুক পেজে যান', 'Email': 'ইমেইল', 'Address': 'ঠিকানা',
+    'Call or WhatsApp 01624-676835, call 01964-317562, or visit us in Gopalganj Sadar. Tell us the class and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 নম্বরে, কল করুন 01964-317562 নম্বরে, কিংবা গোপালগঞ্জ সদরে সরাসরি আসুন। ক্লাসটি জানান, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
+    'Contact us': 'যোগাযোগ করুন', 'Phone': 'ফোন', 'WhatsApp available on 01624-676835 only': 'শুধু 01624-676835 নম্বরে হোয়াটসঅ্যাপ আছে', 'Visit our Facebook page': 'আমাদের ফেসবুক পেজে যান', 'Email': 'ইমেইল', 'Address': 'ঠিকানা',
     'Smart Learning in numbers': 'সংখ্যায় স্মার্ট লার্নিং', '1+ year of trust': '1+ বছরের আস্থা', '30+ students taught': '30+ শিক্ষার্থী পড়ানো হয়েছে', '4 expert teachers': '4 জন দক্ষ শিক্ষক',
     '7 classes, Class 4 to 10': '7টি ক্লাস, ক্লাস 4 থেকে 10', 'Bars rising step by step, showing growth': 'ধাপে ধাপে উঠতে থাকা বার, প্রবৃদ্ধি বোঝাচ্ছে',
     /* about */
@@ -147,25 +147,29 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Class 6 is a big step into secondary school, with more subjects and deeper concepts. Our teachers explain every chapter clearly and help students organise their study so the new workload feels easy.': 'ক্লাস 6 মাধ্যমিক স্তরে একটি বড় পদক্ষেপ—বিষয় বেশি, ধারণাও গভীর। আমাদের শিক্ষকরা প্রতিটি অধ্যায় পরিষ্কারভাবে বুঝিয়ে দেন এবং পড়াশোনা গুছিয়ে নিতে সাহায্য করেন, ফলে নতুন পড়ার চাপ সহজ মনে হয়।',
     'Class 7 sharpens understanding and independent thinking. Problem-solving practice in Mathematics and Science, and writing practice in Bangla and English, make students ready for the tougher years ahead.': 'ক্লাস 7-এ বোঝাপড়া ও স্বাধীন চিন্তা আরও ধারালো হয়। গণিত ও বিজ্ঞানে সমস্যা সমাধানের অনুশীলন এবং বাংলা ও ইংরেজিতে লেখার অনুশীলন শিক্ষার্থীদের সামনের কঠিন বছরগুলোর জন্য প্রস্তুত করে।',
     'Class 8 builds the strong foundation that Class 9 and SSC need. Regular tests, careful feedback and revision keep every student on track in all subjects.': 'ক্লাস 8 সেই শক্ত ভিত্তি গড়ে, যা ক্লাস 9 ও এসএসসির জন্য দরকার। নিয়মিত পরীক্ষা, যত্নসহকারে মতামত ও রিভিশন প্রতিটি শিক্ষার্থীকে সব বিষয়ে ঠিক পথে রাখে।',
-    'Class 9 is the start of the SSC journey. We go deep into every subject with a rigorous routine and regular exam practice, so students enter Class 10 well prepared. Science, Arts and Commerce group students are all welcome.': 'ক্লাস 9 এসএসসি যাত্রার শুরু। কঠোর রুটিন ও নিয়মিত পরীক্ষার অনুশীলনের মাধ্যমে আমরা প্রতিটি বিষয়ে গভীরে যাই, যাতে শিক্ষার্থীরা ভালোভাবে প্রস্তুত হয়ে ক্লাস 10-এ ওঠে। বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা—সব বিভাগের শিক্ষার্থীদের স্বাগত।',
-    'Class 10 is all about SSC success. Intensive revision, model tests and personal guidance help students prepare with confidence. Science, Arts and Commerce group students are all welcome.': 'ক্লাস 10 মানেই এসএসসিতে সাফল্য। নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে। বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা—সব বিভাগের শিক্ষার্থীদের স্বাগত।',
     'Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.': 'কোমল, খেলাচ্ছলে ও যত্নশীল। আনন্দময় শুরু, যা কৌতূহল এবং পড়া, লেখা ও গণনায় আত্মবিশ্বাস গড়ে তোলে।',
     'Encouraging and engaging. Strengthens basics and builds a steady habit of daily study.': 'উৎসাহব্যঞ্জক ও আকর্ষণীয়। মৌলিক ভিত্তি মজবুত করে এবং প্রতিদিন পড়ার নিয়মিত অভ্যাস গড়ে তোলে।',
     'Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.': 'সহায়ক ও সুশৃঙ্খল। পরিষ্কার ধারণার মাধ্যমে শিক্ষার্থীদের উঁচু স্তরের বিষয়ে সহজে এগিয়ে যেতে সাহায্য করে।',
     'Focused and practical. Sharpens understanding, problem-solving and independent thinking.': 'মনোযোগী ও বাস্তবমুখী। বোঝাপড়া, সমস্যা সমাধান ও স্বাধীন চিন্তাকে ধারালো করে।',
     'Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.': 'শৃঙ্খলাবদ্ধ ও পুঙ্খানুপুঙ্খ। নিয়মিত পরীক্ষা ও যত্নসহকারে মতামতের মাধ্যমে শক্ত ভিত্তি গড়ে।',
-    'Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.': 'কঠোর ও লক্ষ্যমুখী। প্রতিটি বিষয়ে গভীরতা আনে এবং এসএসসির বছরগুলোর জন্য শিক্ষার্থীদের প্রস্তুত করে।',
-    'Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.': 'নিবিড় ও পরীক্ষামুখী। এসএসসিতে সাফল্যের জন্য রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা।',
+    'Rigorous and goal-oriented. Deepens Physics, Chemistry, Biology and Higher Math for the SSC years.': 'কঠোর ও লক্ষ্যমুখী। এসএসসির বছরগুলোর জন্য পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতে গভীরতা আনে।',
+    'Rigorous and goal-oriented. Builds strong understanding in History, Geography, Civics and Economics for the SSC years.': 'কঠোর ও লক্ষ্যমুখী। এসএসসির বছরগুলোর জন্য ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতিতে শক্ত বোঝাপড়া গড়ে তোলে।',
+    'Intensive and exam-focused. Revision and model tests in Physics, Chemistry, Biology and Higher Math for SSC success.': 'নিবিড় ও পরীক্ষামুখী। এসএসসিতে সাফল্যের জন্য পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতে রিভিশন ও মডেল টেস্ট।',
+    'Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.': 'নিবিড় ও পরীক্ষামুখী। এসএসসিতে সাফল্যের জন্য ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতিতে রিভিশন ও মডেল টেস্ট।',
+    'Class 9 Science is the start of the SSC journey for science students. We go deep into Physics, Chemistry, Biology and Higher Math along with every other subject, with a rigorous routine and regular exam practice, so students enter Class 10 well prepared.': 'ক্লাস 9 বিজ্ঞান বিভাগ বিজ্ঞানের শিক্ষার্থীদের এসএসসি যাত্রার শুরু। কঠোর রুটিন ও নিয়মিত পরীক্ষার অনুশীলনের মাধ্যমে আমরা পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতসহ প্রতিটি বিষয়ে গভীরে যাই, যাতে শিক্ষার্থীরা ভালোভাবে প্রস্তুত হয়ে ক্লাস 10-এ ওঠে।',
+    'Class 9 Arts is the start of the SSC journey for arts students. We go deep into History, Geography, Civics and Economics along with every other subject, with a rigorous routine and regular exam practice, so students enter Class 10 well prepared.': 'ক্লাস 9 মানবিক বিভাগ মানবিকের শিক্ষার্থীদের এসএসসি যাত্রার শুরু। কঠোর রুটিন ও নিয়মিত পরীক্ষার অনুশীলনের মাধ্যমে আমরা ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতিসহ প্রতিটি বিষয়ে গভীরে যাই, যাতে শিক্ষার্থীরা ভালোভাবে প্রস্তুত হয়ে ক্লাস 10-এ ওঠে।',
+    'Class 10 Science is all about SSC success. Intensive revision of Physics, Chemistry, Biology and Higher Math, model tests and personal guidance help science students prepare with confidence.': 'ক্লাস 10 বিজ্ঞান বিভাগ মানেই এসএসসিতে সাফল্য। পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা বিজ্ঞানের শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে।',
+    'Class 10 Arts is all about SSC success. Intensive revision of History, Geography, Civics and Economics, model tests and personal guidance help arts students prepare with confidence.': 'ক্লাস 10 মানবিক বিভাগ মানেই এসএসসিতে সাফল্য। ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতির নিবিড় রিভিশন, মডেল টেস্ট ও ব্যক্তিগত দিকনির্দেশনা মানবিকের শিক্ষার্থীদের আত্মবিশ্বাসের সাথে প্রস্তুতি নিতে সাহায্য করে।',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
-    'Civics': 'পৌরনীতি', 'Economics': 'অর্থনীতি', 'Accounting': 'হিসাববিজ্ঞান', 'Business Entrepreneurship': 'ব্যবসায় উদ্যোগ', 'Finance': 'ফিন্যান্স',
+    'Civics': 'পৌরনীতি', 'Economics': 'অর্থনীতি',
     'Weekly class routine': 'সাপ্তাহিক ক্লাস রুটিন', 'Sat': 'শনি', 'Sun': 'রবি', 'Mon': 'সোম', 'Tue': 'মঙ্গল', 'Wed': 'বুধ', 'Thu': 'বৃহ', 'Fri': 'শুক্র', 'Exam': 'পরীক্ষা', 'off': 'ছুটি',
     '. Saturday is our weekly exam day. Friday is a holiday.': '। শনিবার আমাদের সাপ্তাহিক পরীক্ষার দিন। শুক্রবার ছুটি।',
     'Weekly & monthly exams': 'সাপ্তাহিক ও মাসিক পরীক্ষা', 'Regular tests with a merit position for every student.': 'নিয়মিত পরীক্ষা, প্রতিটি শিক্ষার্থীর জন্য মেধাক্রমসহ।',
     'Home tutor option': 'হোম টিউটরের সুবিধা', 'Admit your child in': 'আপনার সন্তানকে', 'today': 'আজই ভর্তি করান',
     'Call or WhatsApp and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
-    'Call or WhatsApp 01624-676835 or 01964-317562, or visit us at Against Ansar Camp, Gopalganj Sadar, and tell us the class.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 অথবা 01964-317562 নম্বরে, কিংবা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদরে সরাসরি আসুন এবং ক্লাসটি জানান।',
+    'Call or WhatsApp 01624-676835, call 01964-317562, or visit us at Against Ansar Camp, Gopalganj Sadar, and tell us the class.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 নম্বরে, কল করুন 01964-317562 নম্বরে, কিংবা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদরে সরাসরি আসুন এবং ক্লাসটি জানান।',
     /* student portal */
     'Log out': 'লগ আউট', 'Student ID': 'স্টুডেন্ট আইডি', 'Password': 'পাসওয়ার্ড', 'Log in': 'লগইন', 'My Profile': 'আমার প্রোফাইল', 'Name': 'নাম', 'Class': 'ক্লাস',
     'Batch': 'ব্যাচ', 'Guardian phone': 'অভিভাবকের ফোন', 'Lecture Sheets and Exam Papers': 'লেকচার শিট ও পরীক্ষার প্রশ্ন', 'Lecture Sheets': 'লেকচার শিট',
@@ -174,8 +178,8 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Paid': 'পরিশোধিত', 'Due': 'বকেয়া', 'Wrong Student ID or password': 'স্টুডেন্ট আইডি বা পাসওয়ার্ড ভুল', 'Please log in': 'অনুগ্রহ করে লগইন করুন',
     'Jan': 'জানু', 'Feb': 'ফেব', 'Mar': 'মার্চ', 'Apr': 'এপ্রিল', 'May': 'মে', 'Jun': 'জুন', 'Jul': 'জুলাই', 'Aug': 'আগস্ট', 'Sep': 'সেপ্টে', 'Oct': 'অক্টো', 'Nov': 'নভে', 'Dec': 'ডিসে'
   };
-  const GRP = { Science: 'বিজ্ঞান', Arts: 'মানবিক', Commerce: 'ব্যবসায় শিক্ষা', 'Arts & Commerce': 'মানবিক ও ব্যবসায় শিক্ষা' };
-  const GRPD = { Science: 'বিজ্ঞান বিভাগ', Arts: 'মানবিক বিভাগ', Commerce: 'ব্যবসায় শিক্ষা বিভাগ' };
+  const GRP = { Science: 'বিজ্ঞান', Arts: 'মানবিক' };
+  const GRPD = { Science: 'বিজ্ঞান বিভাগ', Arts: 'মানবিক বিভাগ' };
   const MONTH = { Jan: 'জানুয়ারি', Feb: 'ফেব্রুয়ারি', Mar: 'মার্চ', Apr: 'এপ্রিল', May: 'মে', Jun: 'জুন', Jul: 'জুলাই', Aug: 'আগস্ট', Sep: 'সেপ্টেম্বর', Oct: 'অক্টোবর', Nov: 'নভেম্বর', Dec: 'ডিসেম্বর' };
   const tr = s => (BN[s] !== undefined ? BN[s] : s);
   function period(h, ap) {
@@ -193,33 +197,32 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     return out.length > 1 ? out.slice(0, -1).join(', ') + ' এবং ' + out[out.length - 1] : out[0];
   }
   const TIME = '(\\d{1,2}:\\d{2}) ?(AM|PM) ?[–-] ?(\\d{1,2}:\\d{2}) ?(AM|PM)';
+  const CLX = 'Class (\\d+(?: Science| Arts)?)';
+  const SUF = { '': ['', ''], e: ['-এ', 'ে'], er: ['-এর', 'ের'] };
+  const lbl = (x, s) => { const m = x.match(/^(\d+)(?: (Science|Arts))?$/), k = SUF[s || '']; return m[2] ? 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]] + k[1] : 'ক্লাস ' + m[1] + k[0]; };
   const PATS = [
-    [/^Class (\d+)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => 'ক্লাস ' + m[1] + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
-    [/^Class (\d+) (Science|Arts|Commerce)$/, m => 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]]],
-    [/^Subjects we teach in Class (\d+) (Science|Arts|Commerce)$/, m => 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]] + '-এর বিষয়সমূহ'],
-    [/^Subjects we teach in Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এ আমরা যে বিষয়গুলো পড়াই'],
-    [/^About Class (\d+) at SMART LEARNING$/, m => 'স্মার্ট লার্নিংয়ে ক্লাস ' + m[1]],
-    [/^What Class (\d+) students get$/, m => 'ক্লাস ' + m[1] + '-এর শিক্ষার্থীরা যা পায়'],
-    [/^Monthly fee for Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এর মাসিক ফি'],
-    [/^Class (\d+) – common questions$/, m => 'ক্লাস ' + m[1] + ' – সাধারণ জিজ্ঞাসা'],
-    [/^Call to admit in Class (\d+)$/, m => 'ক্লাস ' + m[1] + '-এ ভর্তি হতে কল করুন'],
-    [/^Lecture sheets and exam papers for Class (\d+) in the student portal\.$/, m => 'স্টুডেন্ট পোর্টালে ক্লাস ' + m[1] + '-এর লেকচার শিট ও পরীক্ষার প্রশ্ন।'],
-    [/^Skilled, trustworthy home tutors for Class (\d+)\. Call to request\.$/, m => 'ক্লাস ' + m[1] + '-এর জন্য দক্ষ ও বিশ্বস্ত হোম টিউটর। অনুরোধ করতে কল করুন।'],
-    [/^What time is Class (\d+) at Smart Learning\?$/, m => 'স্মার্ট লার্নিংয়ে ক্লাস ' + m[1] + ' কখন?'],
-    [/^Class (\d+) runs Saturday to Thursday,$/, m => 'ক্লাস ' + m[1] + ' শনিবার থেকে বৃহস্পতিবার,'],
-    [new RegExp('^Class (\\d+) runs Saturday to Thursday, ' + TIME + ' \\((morning|evening) batch\\), at our coaching centre in Gopalganj Sadar\\.$'),
-      m => 'ক্লাস ' + m[1] + ' শনিবার থেকে বৃহস্পতিবার, ' + trTime(m[2], m[3], m[4], m[5]) + ' (' + (m[6] === 'morning' ? 'সকালের' : 'বিকালের') + ' ব্যাচ), গোপালগঞ্জ সদরে আমাদের কোচিং সেন্টারে।'],
-    [/^How much is the monthly fee for Class (\d+)\?$/, m => 'ক্লাস ' + m[1] + '-এর মাসিক ফি কত?'],
+    [/^Class (\d+(?: Science| Arts)?)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => lbl(m[1]) + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
+    [new RegExp('^Subjects we teach in ' + CLX + '$'), m => lbl(m[1], 'e') + ' আমরা যে বিষয়গুলো পড়াই'],
+    [new RegExp('^About ' + CLX + ' at SMART LEARNING$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1])],
+    [new RegExp('^What ' + CLX + ' students get$'), m => lbl(m[1], 'er') + ' শিক্ষার্থীরা যা পায়'],
+    [new RegExp('^Monthly fee for ' + CLX + '$'), m => lbl(m[1], 'er') + ' মাসিক ফি'],
+    [new RegExp('^' + CLX + ' – common questions$'), m => lbl(m[1]) + ' – সাধারণ জিজ্ঞাসা'],
+    [new RegExp('^Call to admit in ' + CLX + '$'), m => lbl(m[1], 'e') + ' ভর্তি হতে কল করুন'],
+    [new RegExp('^Lecture sheets and exam papers for ' + CLX + ' in the student portal\\.$'), m => 'স্টুডেন্ট পোর্টালে ' + lbl(m[1], 'er') + ' লেকচার শিট ও পরীক্ষার প্রশ্ন।'],
+    [new RegExp('^Skilled, trustworthy home tutors for ' + CLX + '\\. Call to request\\.$'), m => lbl(m[1], 'er') + ' জন্য দক্ষ ও বিশ্বস্ত হোম টিউটর। অনুরোধ করতে কল করুন।'],
+    [new RegExp('^What time is ' + CLX + ' at Smart Learning\\?$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1]) + ' কখন?'],
+    [new RegExp('^' + CLX + ' runs Saturday to Thursday,$'), m => lbl(m[1]) + ' শনিবার থেকে বৃহস্পতিবার,'],
+    [new RegExp('^' + CLX + ' runs Saturday to Thursday, ' + TIME + ' \\((morning|evening) batch\\), at our coaching centre in Gopalganj Sadar\\.$'),
+      m => lbl(m[1]) + ' শনিবার থেকে বৃহস্পতিবার, ' + trTime(m[2], m[3], m[4], m[5]) + ' (' + (m[6] === 'morning' ? 'সকালের' : 'বিকালের') + ' ব্যাচ), গোপালগঞ্জ সদরে আমাদের কোচিং সেন্টারে।'],
+    [new RegExp('^How much is the monthly fee for ' + CLX + '\\?$'), m => lbl(m[1], 'er') + ' মাসিক ফি কত?'],
     [/^((?:.+?: offer fee ৳\d+ per month \(regular ৳\d+\)\. )+)Call 01624-676835 to confirm the current offer\.$/, m => {
       const parts = [...m[1].matchAll(/(.+?): offer fee ৳(\d+) per month \(regular ৳(\d+)\)\. ?/g)];
       return parts.map(p => tr0(p[1]) + ': অফার ফি মাসে ৳' + p[2] + ' (সাধারণ ফি ৳' + p[3] + ')।').join(' ') + ' বর্তমান অফার নিশ্চিত করতে 01624-676835 নম্বরে কল করুন।';
     }],
-    [/^Which subjects are taught in Class (\d+)\?$/, m => 'ক্লাস ' + m[1] + '-এ কোন কোন বিষয় পড়ানো হয়?'],
-    [/^We teach all subjects of Class (\d+): (.+)\.$/, m => 'আমরা ক্লাস ' + m[1] + '-এর সব বিষয় পড়াই: ' + trList(m[2]) + '।'],
-    [/^We teach all subjects of Class (\d+) in three groups\. (.+)$/, m => 'আমরা ক্লাস ' + m[1] + '-এর সব বিষয় তিনটি বিভাগে পড়াই। ' +
-      [...m[2].matchAll(/(Science|Arts|Commerce): ([^.]+)\./g)].map(g => GRPD[g[1]] + ': ' + trList(g[2]) + '।').join(' ')],
-    [/^How do I admit my child to Class (\d+)\?$/, m => 'আমার সন্তানকে ক্লাস ' + m[1] + '-এ কীভাবে ভর্তি করাব?'],
-    [/^View Class (\d+) details ›$/, m => 'ক্লাস ' + m[1] + '-এর বিস্তারিত দেখুন ›'],
+    [new RegExp('^Which subjects are taught in ' + CLX + '\\?$'), m => lbl(m[1], 'e') + ' কোন কোন বিষয় পড়ানো হয়?'],
+    [new RegExp('^We teach all subjects of ' + CLX + ': (.+)\\.$'), m => 'আমরা ' + lbl(m[1], 'er') + ' সব বিষয় পড়াই: ' + trList(m[2]) + '।'],
+    [new RegExp('^How do I admit my child to ' + CLX + '\\?$'), m => 'আমার সন্তানকে ' + lbl(m[1], 'e') + ' কীভাবে ভর্তি করাব?'],
+    [new RegExp('^View ' + CLX + ' details ›$'), m => lbl(m[1], 'er') + ' বিস্তারিত দেখুন ›'],
     [new RegExp('^' + TIME + '$'), m => trTime(m[1], m[2], m[3], m[4])],
     [/^(৳\s?[\d,]+) off$/, m => m[1] + ' ছাড়'],
     [/^© (\d{4}) SMART LEARNING \(Smart Learning BD\) – Coaching Centre in Gopalganj\./, m => '© ' + m[1] + ' স্মার্ট লার্নিং (Smart Learning BD) – গোপালগঞ্জের কোচিং সেন্টার। স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।'],
@@ -347,14 +350,17 @@ const SITE = {
   address: 'Against Ansar Camp, Gopalganj Sadar, Gopalganj'
 };
 const SCHEDULE = [
-  { c: '4', time: '7:00 AM – 8:15 AM', shift: 'Morning', tag: 'Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.' },
-  { c: '5', time: '7:00 AM – 8:15 AM', shift: 'Morning', tag: 'Encouraging and engaging. Strengthens basics and builds a steady habit of daily study.' },
-  { c: '6', time: '8:15 AM – 9:30 AM', shift: 'Morning', tag: 'Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.' },
-  { c: '7', time: '8:15 AM – 9:30 AM', shift: 'Morning', tag: 'Focused and practical. Sharpens understanding, problem-solving and independent thinking.' },
-  { c: '8', time: '4:00 PM – 5:15 PM', shift: 'Evening', tag: 'Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.' },
-  { c: '9', time: '5:15 PM – 6:30 PM', shift: 'Evening', tag: 'Rigorous and goal-oriented. Deepens every subject and prepares students for the SSC years.' },
-  { c: '10', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision, model tests and personal guidance for SSC success.' }
+  { c: '4', title: 'Class 4', time: '7:00 AM – 8:15 AM', shift: 'Morning', tag: 'Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.' },
+  { c: '5', title: 'Class 5', time: '7:00 AM – 8:15 AM', shift: 'Morning', tag: 'Encouraging and engaging. Strengthens basics and builds a steady habit of daily study.' },
+  { c: '6', title: 'Class 6', time: '8:15 AM – 9:30 AM', shift: 'Morning', tag: 'Supportive and structured. Helps students move smoothly into higher-level subjects with clear concepts.' },
+  { c: '7', title: 'Class 7', time: '8:15 AM – 9:30 AM', shift: 'Morning', tag: 'Focused and practical. Sharpens understanding, problem-solving and independent thinking.' },
+  { c: '8', title: 'Class 8', time: '4:00 PM – 5:15 PM', shift: 'Evening', tag: 'Disciplined and thorough. Builds strong foundations with regular tests and careful feedback.' },
+  { c: '9-science', title: 'Class 9 Science', time: '5:15 PM – 6:30 PM', shift: 'Evening', tag: 'Rigorous and goal-oriented. Deepens Physics, Chemistry, Biology and Higher Math for the SSC years.' },
+  { c: '9-arts', title: 'Class 9 Arts', time: '5:15 PM – 6:30 PM', shift: 'Evening', tag: 'Rigorous and goal-oriented. Builds strong understanding in History, Geography, Civics and Economics for the SSC years.' },
+  { c: '10-science', title: 'Class 10 Science', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision and model tests in Physics, Chemistry, Biology and Higher Math for SSC success.' },
+  { c: '10-arts', title: 'Class 10 Arts', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.' }
 ];
+function classSlug(t) { const m = (t || '').trim().match(/^class\s*(\d+)(?:\s+(science|arts))?$/i); return m ? 'class-' + m[1] + (m[2] ? '-' + m[2].toLowerCase() : '') : null; }
 const NAV = [['Home', '/'], ['About Us', 'about'], ['Batch Schedule', 'schedule'], ['Fees', 'fees'], ['Contact', '/#contact']];
 
 function siteInit() {
@@ -383,7 +389,7 @@ function siteInit() {
     <div>${logo}<p class="mt-3 text-neutral-600">Be smart. Smart people can change the nation.</p>
       <div class="mt-3 flex gap-2"><a href="${SITE.fb}" target="_blank" rel="noopener" class="bg-brand text-white rounded-full px-3 py-1.5 font-semibold">Facebook</a><a href="${SITE.wa}" target="_blank" rel="noopener" class="border border-neutral-300 rounded-full px-3 py-1.5 font-semibold">WhatsApp</a></div></div>
     <div><h3 class="font-bold mb-3">Useful links</h3><div class="space-y-2 text-neutral-600">${NAV.map(([n, h]) => `<a href="${h}" class="block hover:text-brand">${n}</a>`).join('')}<a href="student" class="block hover:text-brand">Student Login</a></div></div>
-    <div><h3 class="font-bold mb-3">Classes</h3><div class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">Class ${x.c}</a>`).join('')}</div></div>
+    <div><h3 class="font-bold mb-3">Classes</h3><div class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">${x.title}</a>`).join('')}</div></div>
     <div><h3 class="font-bold mb-3">Contact</h3><div class="space-y-2 text-neutral-600">
       <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold whitespace-nowrap shrink-0 hover:text-brand">Admin Login</a></div></div></footer>`;
@@ -392,5 +398,5 @@ document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLU
 
 async function getBatches() {
   try { const b = await api('batches'); if (b.length) return b; } catch (e) {}
-  return SCHEDULE.map((s, i) => ({ id: i + 1, title: 'Class ' + s.c, subjects: 'All subjects', days: 'Saturday – Thursday', time: s.time, shift: s.shift, description: s.tag }));
+  return SCHEDULE.map((s, i) => ({ id: i + 1, title: s.title, subjects: 'All subjects', days: 'Saturday – Thursday', time: s.time, shift: s.shift, description: s.tag }));
 }
