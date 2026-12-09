@@ -1,9 +1,6 @@
--- Run ONCE in Cloudflare → D1 → your database → Console.
--- Adds the editable "What students get" features (safe to run again: it only fills an empty table).
-
 CREATE TABLE IF NOT EXISTS features (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  classes TEXT NOT NULL DEFAULT 'all',      -- 'all' or comma list: 4,5,6,7,8,9-science,9-arts,10-science,10-arts
+  classes TEXT NOT NULL DEFAULT 'all',
   title TEXT NOT NULL,
   title_bn TEXT NOT NULL DEFAULT '',
   details TEXT NOT NULL DEFAULT '',
@@ -11,7 +8,7 @@ CREATE TABLE IF NOT EXISTS features (
   emoji TEXT NOT NULL DEFAULT '✨',
   special INTEGER NOT NULL DEFAULT 0,
   sort_order INTEGER NOT NULL DEFAULT 0,
-  image TEXT,                                -- image path (/images/...) or uploaded data URL
+  image TEXT,
   updated INTEGER NOT NULL DEFAULT 0
 );
 
