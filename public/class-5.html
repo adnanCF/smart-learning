@@ -11,22 +11,6 @@
 <style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}.faq summary{list-style:none}.faq summary::-webkit-details-marker{display:none}.faq[open] .faq-i{transform:rotate(45deg)}.faq-i{transition:transform .3s}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.up{animation:up .7s ease both}
 
-/* Class 5 feature cards */
-@keyframes f5in{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes f5kb{from{transform:scale(1)}to{transform:scale(1.08)}}
-@keyframes f5shine{to{transform:translateX(120%)}}
-@keyframes f5bob{50%{transform:translateY(-5px)}}
-@keyframes f5pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
-.f5{opacity:0;transition:transform .3s,box-shadow .3s,border-color .3s}
-.f5.in{opacity:1;animation:f5in .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms) backwards}
-.f5:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(212,20,28,.45);border-color:#d4141c}
-.f5-img{aspect-ratio:16/9;background:#fdf0dc;cursor:zoom-in}
-.f5-img img{width:100%;height:100%;object-fit:cover;display:block}
-.f5.in .f5-img img{animation:f5kb 10s ease-in-out infinite alternate}
-.f5-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%)}
-.f5.in .f5-img::after{animation:f5shine 1.3s ease calc(var(--d,0ms) + 700ms) 1 both}
-.f5-badge{position:absolute;left:.6rem;bottom:.6rem;width:2.5rem;height:2.5rem;border-radius:9999px;background:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:f5bob 3s ease-in-out infinite}
-.f5-tag{position:absolute;left:.6rem;top:.6rem;background:#f59e0b;color:#fff;font-weight:800;font-size:11px;padding:.3rem .65rem;border-radius:9999px;animation:f5pulse 2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <noscript><style>.f5{opacity:1}</style></noscript>
 <title>Class 5 Coaching in Gopalganj – Smart Learning BD</title>
@@ -69,49 +53,13 @@
 
 <section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-12">
   <h2 class="text-2xl sm:text-3xl font-extrabold">What Class 5 students get</h2>
-  <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:0ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-scholarship-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-scholarship-1000.webp" srcset="images/c5-scholarship-500.webp 500w, images/c5-scholarship-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Two Class 5 students lifting a golden trophy after Primary Scholarship Exam preparation">
-        <span class="f5-badge" aria-hidden="true">🏆</span><span class="f5-tag">✨ Class 5 special</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Primary Scholarship Exam preparation</p><p class="mt-1 text-neutral-600">Focused, step-by-step preparation with realistic demo exams for the Primary Scholarship Exam, so students face it with confidence.</p></div>
-    </article>
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:120ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-class6-admission-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-class6-admission-1000.webp" srcset="images/c5-class6-admission-500.webp 500w, images/c5-class6-admission-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Two students holding practice papers in front of their dream school for Class Six admission exam preparation">
-        <span class="f5-badge" aria-hidden="true">🏫</span><span class="f5-tag">✨ Class 5 special</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Class Six admission exam preparation</p><p class="mt-1 text-neutral-600">Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.</p></div>
-    </article>
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:240ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-exams-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-exams-1000.webp" srcset="images/c5-exams-500.webp 500w, images/c5-exams-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Class 5 students taking a weekly exam in class">
-        <span class="f5-badge" aria-hidden="true">📝</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Weekly &amp; monthly exams</p><p class="mt-1 text-neutral-600">Regular tests with a merit position for every student.</p></div>
-    </article>
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:0ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-lecture-sheets-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-lecture-sheets-1000.webp" srcset="images/c5-lecture-sheets-500.webp 500w, images/c5-lecture-sheets-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Students using online lecture sheets and PDF files on a laptop">
-        <span class="f5-badge" aria-hidden="true">💻</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Online lecture sheets</p><p class="mt-1 text-neutral-600">Lecture sheets and exam papers for Class 5 in the student portal.</p></div>
-    </article>
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:120ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-parent-updates-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-parent-updates-1000.webp" srcset="images/c5-parent-updates-500.webp 500w, images/c5-parent-updates-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Parents checking their child's result and fee status on a phone with a teacher">
-        <span class="f5-badge" aria-hidden="true">👨‍👩‍👧</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Parent updates</p><p class="mt-1 text-neutral-600">Check results and monthly fee status anytime.</p></div>
-    </article>
-    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:240ms">
-      <button type="button" class="f5-img relative block w-full overflow-hidden" data-full="images/c5-home-tutor-1000.webp" aria-label="Enlarge picture">
-        <img src="images/c5-home-tutor-1000.webp" srcset="images/c5-home-tutor-500.webp 500w, images/c5-home-tutor-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="A home tutor teaching a child at home while a parent brings tea">
-        <span class="f5-badge" aria-hidden="true">🏠</span>
-      </button>
-      <div class="p-5"><p class="font-bold">Home tutor option</p><p class="mt-1 text-neutral-600">Skilled, trustworthy home tutors for Class 5. Call to request.</p></div>
-    </article>
+  <div id="featGrid" data-class="5" data-sig="1:0,2:0,3:0,4:0,6:0,7:0" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:0ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-scholarship-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-scholarship-1000.webp" srcset="/images/c5-scholarship-500.webp 500w, /images/c5-scholarship-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Primary Scholarship Exam preparation"><span class="f5-badge" aria-hidden="true">🏆</span><span class="f5-tag">✨ Class 5 special</span></button><div class="p-5"><p class="font-bold">Primary Scholarship Exam preparation</p><p class="mt-1 text-neutral-600">Focused, step-by-step preparation with realistic demo exams for the Primary Scholarship Exam, so students face it with confidence.</p></div></article>
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:120ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-class6-admission-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-class6-admission-1000.webp" srcset="/images/c5-class6-admission-500.webp 500w, /images/c5-class6-admission-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Class Six admission exam preparation"><span class="f5-badge" aria-hidden="true">🏫</span><span class="f5-tag">✨ Class 5 special</span></button><div class="p-5"><p class="font-bold">Class Six admission exam preparation</p><p class="mt-1 text-neutral-600">Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.</p></div></article>
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:240ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-exams-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-exams-1000.webp" srcset="/images/c5-exams-500.webp 500w, /images/c5-exams-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Weekly &amp; monthly exams"><span class="f5-badge" aria-hidden="true">📝</span></button><div class="p-5"><p class="font-bold">Weekly &amp; monthly exams</p><p class="mt-1 text-neutral-600">Regular tests with a merit position for every student.</p></div></article>
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:0ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-lecture-sheets-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-lecture-sheets-1000.webp" srcset="/images/c5-lecture-sheets-500.webp 500w, /images/c5-lecture-sheets-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Online lecture sheets"><span class="f5-badge" aria-hidden="true">💻</span></button><div class="p-5"><p class="font-bold">Online lecture sheets</p><p class="mt-1 text-neutral-600">Lecture sheets and exam papers for Class 5 in the student portal.</p></div></article>
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:120ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-parent-updates-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-parent-updates-1000.webp" srcset="/images/c5-parent-updates-500.webp 500w, /images/c5-parent-updates-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Parent updates"><span class="f5-badge" aria-hidden="true">👨‍👩‍👧</span></button><div class="p-5"><p class="font-bold">Parent updates</p><p class="mt-1 text-neutral-600">Check results and monthly fee status anytime.</p></div></article>
+    <article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:240ms"><button type="button" class="f5-img relative block w-full overflow-hidden" data-full="/images/c5-home-tutor-1000.webp" aria-label="Enlarge picture"><img src="/images/c5-home-tutor-1000.webp" srcset="/images/c5-home-tutor-500.webp 500w, /images/c5-home-tutor-1000.webp 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width="1000" height="563" loading="lazy" decoding="async" alt="Home tutor option"><span class="f5-badge" aria-hidden="true">🏠</span></button><div class="p-5"><p class="font-bold">Home tutor option</p><p class="mt-1 text-neutral-600">Skilled, trustworthy home tutors for Class 5. Call to request.</p></div></article>
   </div>
 </section>
 
@@ -198,25 +146,6 @@ api('feeplans').then(p => {
       <p class="text-2xl font-extrabold text-brand">${tk(f.offer)}</p><p class="text-xs text-neutral-500">per month · offer fee</p></div>
     </div>`).join('');
 }).catch(() => {});
-</script>
-<script>
-(function () {
-  const cards = document.querySelectorAll('.f5');
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 }) : null;
-  cards.forEach(c => io ? io.observe(c) : c.classList.add('in'));
-  let lb;
-  const close = () => { if (lb) { lb.remove(); lb = null; } };
-  document.querySelectorAll('.f5-img').forEach(b => b.addEventListener('click', () => {
-    close();
-    lb = document.createElement('div');
-    lb.className = 'fixed inset-0 z-[70] bg-black/85 grid place-items-center p-4';
-    lb.style.animation = 'f5in .3s ease';
-    lb.innerHTML = '<img src="' + b.dataset.full + '" alt="' + b.querySelector('img').alt + '" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl"><button type="button" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-brand text-2xl font-bold">×</button>';
-    lb.onclick = close;
-    document.body.appendChild(lb);
-  }));
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
 </script>
 </body>
 </html>

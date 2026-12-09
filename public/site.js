@@ -25,6 +25,28 @@ html[lang=bn] body{font-family:'Hind Siliguri','Manrope',system-ui,sans-serif}
 html[lang=bn] *{letter-spacing:normal!important}
 html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3,html[lang=bn] .leading-tight{line-height:1.4}
 html[lang=bn] .bn-cap{display:none}
+/* class feature cards (What students get) */
+@keyframes f5in{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes f5kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes f5shine{to{transform:translateX(120%)}}
+@keyframes f5bob{50%{transform:translateY(-5px)}}
+@keyframes f5pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+.f5{opacity:0;transition:transform .3s,box-shadow .3s,border-color .3s}
+.f5.in{opacity:1;animation:f5in .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms) backwards}
+.f5:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(212,20,28,.45);border-color:#d4141c}
+.f5-img{aspect-ratio:16/9;background:#fdf0dc;cursor:zoom-in}
+.f5-img img{width:100%;height:100%;object-fit:cover;display:block}
+.f5.in .f5-img img{animation:f5kb 10s ease-in-out infinite alternate}
+.f5-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%)}
+.f5.in .f5-img::after{animation:f5shine 1.3s ease calc(var(--d,0ms) + 700ms) 1 both}
+.f5-badge{position:absolute;left:.6rem;bottom:.6rem;width:2.5rem;height:2.5rem;border-radius:9999px;background:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:f5bob 3s ease-in-out infinite}
+.f5-tag{position:absolute;left:.6rem;top:.6rem;z-index:1;background:#f59e0b;color:#fff;font-weight:800;font-size:11px;padding:.3rem .65rem;border-radius:9999px;animation:f5pulse 2s ease-in-out infinite}
+.f5-noimg{display:grid;place-items:center;cursor:default;background:linear-gradient(135deg,#fff1e0,#ffe0e3 55%,#ffd2d6)}
+.f5-noimg::before{content:"";position:absolute;width:11rem;height:11rem;border-radius:9999px;background:rgba(212,20,28,.08);right:-2rem;top:-3rem}
+.f5-big{position:relative;font-size:4.2rem;line-height:1;animation:f5bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
+.fbn{display:none}
+html[lang=bn] .has-bn .fbn{display:inline}
+html[lang=bn] .has-bn .fen{display:none}
 /* dark theme: re-colours the light-mode utility classes the site already uses */
 html.dark{color-scheme:dark}
 html.dark body{background:#0e0e10;color:#ededee}
@@ -163,7 +185,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Focused, step-by-step preparation with realistic demo exams for the Primary Scholarship Exam, so students face it with confidence.': 'প্রাথমিক বৃত্তি পরীক্ষার জন্য লক্ষ্যভিত্তিক, ধাপে ধাপে প্রস্তুতি ও বাস্তবসম ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা আত্মবিশ্বাসের সাথে পরীক্ষা দিতে পারে।',
     'Class Six admission exam preparation': 'ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার প্রস্তুতি',
     'Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.': 'ষষ্ঠ শ্রেণিতে স্কুলে ভর্তি পরীক্ষার জন্য স্মার্ট ও পুঙ্খানুপুঙ্খ প্রস্তুতি এবং সময় ধরে ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা স্বপ্নের স্কুলের জন্য প্রস্তুত থাকে।',
-    'Class 5 special': 'ক্লাস 5 স্পেশাল', '✨ Class 5 special': '✨ ক্লাস 5 স্পেশাল', 'Enlarge picture': 'ছবি বড় করুন',
+    'Special': 'বিশেষ', 'Enlarge picture': 'ছবি বড় করুন',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
@@ -206,6 +228,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
   const lbl = (x, s) => { const m = x.match(/^(\d+)(?: (Science|Arts))?$/), k = SUF[s || '']; return m[2] ? 'ক্লাস ' + m[1] + ' ' + GRPD[m[2]] + k[1] : 'ক্লাস ' + m[1] + k[0]; };
   const PATS = [
     [/^Class (\d+(?: Science| Arts)?)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => lbl(m[1]) + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
+    [new RegExp('^' + CLX + ' special$'), m => lbl(m[1]) + ' স্পেশাল'],
     [new RegExp('^Subjects we teach in ' + CLX + '$'), m => lbl(m[1], 'e') + ' আমরা যে বিষয়গুলো পড়াই'],
     [new RegExp('^About ' + CLX + ' at SMART LEARNING$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1])],
     [new RegExp('^What ' + CLX + ' students get$'), m => lbl(m[1], 'er') + ' শিক্ষার্থীরা যা পায়'],
@@ -398,7 +421,50 @@ function siteInit() {
       <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold whitespace-nowrap shrink-0 hover:text-brand">Admin Login</a></div></div></footer>`;
 }
-document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLUI) SLUI.ready(); });
+
+/* ===== class features (editable in the admin panel) ===== */
+function featImg(f) { return !f.image ? '' : f.image === 'blob' ? '/api/feature-image/' + f.id + '?v=' + (f.updated || 0) : f.image; }
+function featLabel(k) { const m = String(k).match(/^(\d+)(?:-(science|arts))?$/); return m ? 'Class ' + m[1] + (m[2] ? ' ' + m[2][0].toUpperCase() + m[2].slice(1) : '') : k; }
+function featLabelBn(k) { const m = String(k).match(/^(\d+)(?:-(science|arts))?$/); return m ? 'ক্লাস ' + m[1] + (m[2] ? (m[2] === 'science' ? ' বিজ্ঞান বিভাগ' : ' মানবিক বিভাগ') : '') : k; }
+function featCard(f, i, key) {
+  const L = featLabel(key), LB = featLabelBn(key), fill = (s, b) => String(s || '').replace(/\{class\}/gi, b ? LB : L);
+  const two = (en, bn, cls) => bn ? `<p class="${cls} has-bn"><span class="fen">${esc(fill(en))}</span><span class="fbn">${esc(fill(bn, 1))}</span></p>` : `<p class="${cls}">${esc(fill(en))}</p>`;
+  const ks = String(f.classes).split(','), tag = f.special ? `<span class="f5-tag">${esc(f.classes !== 'all' && ks.length === 1 ? '✨ ' + featLabel(ks[0]) + ' special' : '✨ Special')}</span>` : '';
+  const src = featImg(f), e = esc(f.emoji || '✨');
+  const top = src
+    ? `<button type="button" class="f5-img relative block w-full overflow-hidden" data-full="${esc(src)}" aria-label="Enlarge picture"><img src="${esc(src)}"${/-1000\.webp$/.test(src) ? ` srcset="${esc(src.replace('-1000.webp', '-500.webp'))} 500w, ${esc(src)} 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"` : ''} width="1000" height="563" loading="lazy" decoding="async" alt="${esc(fill(f.title))}"><span class="f5-badge" aria-hidden="true">${e}</span>${tag}</button>`
+    : `<div class="f5-img f5-noimg relative block w-full overflow-hidden"><span class="f5-big" aria-hidden="true">${e}</span>${tag}</div>`;
+  return `<article class="f5 bg-white border rounded-2xl overflow-hidden" style="--d:${(i % 3) * 120}ms">${top}<div class="p-5">${two(f.title, f.title_bn, 'font-bold')}${two(f.details, f.details_bn, 'mt-1 text-neutral-600')}</div></article>`;
+}
+function watchCards() {
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 }) : null;
+  document.querySelectorAll('.f5:not([data-w])').forEach(c => { c.dataset.w = 1; io ? io.observe(c) : c.classList.add('in'); });
+}
+async function initFeatures() {
+  const g = document.getElementById('featGrid'); if (!g) return;
+  watchCards();
+  try {
+    const mine = (await api('features')).filter(f => f.classes === 'all' || String(f.classes).split(',').includes(g.dataset.class));
+    if (mine.map(f => f.id + ':' + (f.updated || 0)).join(',') !== g.dataset.sig) {
+      g.innerHTML = mine.map((f, i) => featCard(f, i, g.dataset.class)).join('');
+      g.closest('section').classList.toggle('hidden', !mine.length);
+      watchCards();
+      if (window.SLUI && localStorage.getItem('sl_lang') === 'bn') SLUI.setLang('bn');
+    }
+  } catch (e) { /* keep the built-in cards */ }
+}
+(function () {
+  let lb; const close = () => { if (lb) { lb.remove(); lb = null; } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.f5-img[data-full]'); if (!b) return;
+    close(); lb = document.createElement('div');
+    lb.className = 'fixed inset-0 z-[70] bg-black/85 grid place-items-center p-4'; lb.style.animation = 'f5in .3s ease';
+    lb.innerHTML = '<img src="' + b.dataset.full + '" alt="" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl"><button type="button" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-brand text-2xl font-bold">×</button>';
+    lb.onclick = close; document.body.appendChild(lb);
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLUI) SLUI.ready(); initFeatures(); });
 
 async function getBatches() {
   try { const b = await api('batches'); if (b.length) return b; } catch (e) {}

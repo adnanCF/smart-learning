@@ -36,6 +36,7 @@
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="students">Students</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="feeplans">Fee Plans</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="features">Class Features</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
@@ -143,6 +144,35 @@
       <div id="baList" class="space-y-2"></div>
     </section>
 
+    <!-- CLASS FEATURES -->
+    <section id="t-features" class="tab hidden space-y-4">
+      <form id="ftForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-2 gap-3">
+        <h2 class="sm:col-span-2 font-bold text-lg" id="ftTitle">Add feature</h2>
+        <p class="sm:col-span-2 text-xs text-slate-500">These cards appear in “What Class … students get” on the class pages. In the title or details you can write <b>{class}</b> and it becomes the class name (for example “Class 5”).</p>
+        <input id="ft_title" class="inp" placeholder="Feature title (English)" maxlength="150" required>
+        <input id="ft_title_bn" class="inp" placeholder="Feature title in Bangla (optional)" maxlength="150">
+        <textarea id="ft_details" class="inp" rows="3" placeholder="Details about the feature (English)" maxlength="600"></textarea>
+        <textarea id="ft_details_bn" class="inp" rows="3" placeholder="Details in Bangla (optional)" maxlength="600"></textarea>
+        <div class="sm:col-span-2">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Show this feature on</p>
+          <div id="ft_classes" class="flex flex-wrap gap-2 text-sm"></div>
+        </div>
+        <label class="flex items-center gap-2 text-sm"><input id="ft_special" type="checkbox" class="w-4 h-4"> Mark as <b>special</b> (shows a “✨ Special” tag; for one class it shows “✨ Class 5 special”)</label>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="ft_emoji" class="inp" placeholder="Icon (emoji, e.g. 🏆)" maxlength="8" value="✨">
+          <input id="ft_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+          <img id="ft_prev" alt="" class="hidden w-40 aspect-video rounded-lg object-cover border">
+          <label class="text-sm text-slate-600">Picture (16:9 looks best — it is resized automatically)<input id="ft_image" type="file" accept="image/*" class="block text-xs mt-1"></label>
+          <button type="button" id="ft_rmimg" class="hidden text-red-600 text-sm font-semibold">Remove picture</button>
+        </div>
+        <div class="sm:col-span-2 flex gap-2"><button class="btn" id="ftSave">Add feature</button><button type="button" id="ftCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div class="flex items-center gap-2 text-sm"><span class="font-semibold">Show features of:</span><select id="ft_filter" class="inp !w-auto"></select></div>
+      <div id="ftList" class="space-y-2"></div>
+    </section>
+
     <!-- TEACHERS -->
     <section id="t-teachers" class="tab hidden space-y-4">
       <form id="teForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
@@ -198,7 +228,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -303,6 +333,76 @@ $('baForm').addEventListener('submit', e => {
     const body = { title: $('ba_title').value, subjects: $('ba_subjects').value, days: $('ba_days').value, time: $('ba_time').value, shift: $('ba_shift').value, sort_order: $('ba_order').value, description: $('ba_desc').value };
     if (baEditing) await A('admin/batches/' + baEditing, { method: 'PUT', body }); else await A('admin/batches', { method: 'POST', body });
     resetBa(); loadBatches();
+  });
+});
+
+/* ---------- class features ---------- */
+const FEAT_CLASSES = [['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8'], ['9-science', 'Class 9 Science'], ['9-arts', 'Class 9 Arts'], ['10-science', 'Class 10 Science'], ['10-arts', 'Class 10 Arts']];
+let FEATS = [], ftEditing = null, ftImage = null, ftRemove = false;
+$('ft_classes').innerHTML = `<label class="flex items-center gap-1.5 border rounded-full px-3 py-1.5 bg-red-50 font-semibold"><input type="checkbox" id="ftc_all" checked> All classes</label>` +
+  FEAT_CLASSES.map(([k, l]) => `<label class="flex items-center gap-1.5 border rounded-full px-3 py-1.5"><input type="checkbox" class="ftc" value="${k}" disabled> ${l}</label>`).join('');
+$('ft_filter').innerHTML = '<option value="">All classes</option>' + FEAT_CLASSES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+$('ftc_all').onchange = () => { document.querySelectorAll('.ftc').forEach(c => { c.disabled = $('ftc_all').checked; if ($('ftc_all').checked) c.checked = false; }); };
+$('ft_filter').onchange = drawFeatures;
+function readWide(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const W = 1000, H = 563, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
+      c.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      let u = c.toDataURL('image/webp', .82); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .85);
+      URL.revokeObjectURL(url); res(u);
+    };
+    img.onerror = () => rej(new Error('Could not read this image'));
+    img.src = url;
+  });
+}
+function featSummary(f) {
+  if (f.classes === 'all') return 'All classes';
+  return f.classes.split(',').map(k => (FEAT_CLASSES.find(x => x[0] === k) || [k, k])[1]).join(', ');
+}
+function loadFeatures() { run(async () => { FEATS = await api('features'); drawFeatures(); }); }
+function drawFeatures() {
+  const fl = $('ft_filter').value;
+  const list = FEATS.filter(f => !fl || f.classes === 'all' || f.classes.split(',').includes(fl));
+  $('ftList').innerHTML = list.length ? list.map(f => {
+    const img = featImg(f);
+    return `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3">
+      ${img ? `<img src="${esc(img)}" alt="" class="w-24 aspect-video rounded-md object-cover border shrink-0">` : `<div class="w-24 aspect-video rounded-md bg-red-50 grid place-items-center text-3xl shrink-0">${esc(f.emoji)}</div>`}
+      <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(f.title)} ${f.special ? '<span class="text-xs bg-amber-500 text-white rounded-full px-2 py-0.5 font-bold">✨ Special</span>' : ''}</p>
+      <p class="text-xs text-slate-500 truncate">${esc(featSummary(f))} · order ${f.sort_order}</p></div>
+      <button class="text-brand font-semibold text-sm" onclick="editFt(${f.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delFt(${f.id})">Delete</button></div>`;
+  }).join('') : '<p class="text-slate-500">No features for this selection.</p>';
+}
+function resetFt() {
+  ftEditing = null; ftImage = null; ftRemove = false; $('ftForm').reset(); $('ft_emoji').value = '✨';
+  $('ftc_all').checked = true; $('ftc_all').onchange(); $('ft_prev').classList.add('hidden'); $('ft_rmimg').classList.add('hidden');
+  $('ftTitle').textContent = 'Add feature'; $('ftSave').textContent = 'Add feature'; $('ftCancel').classList.add('hidden');
+}
+function editFt(id) {
+  const f = FEATS.find(x => x.id === id); resetFt(); ftEditing = id;
+  $('ft_title').value = f.title; $('ft_title_bn').value = f.title_bn || ''; $('ft_details').value = f.details || ''; $('ft_details_bn').value = f.details_bn || '';
+  $('ft_emoji').value = f.emoji || '✨'; $('ft_order').value = f.sort_order; $('ft_special').checked = !!f.special;
+  const all = f.classes === 'all'; $('ftc_all').checked = all; $('ftc_all').onchange();
+  if (!all) document.querySelectorAll('.ftc').forEach(c => c.checked = f.classes.split(',').includes(c.value));
+  const img = featImg(f); if (img) { $('ft_prev').src = img; $('ft_prev').classList.remove('hidden'); $('ft_rmimg').classList.remove('hidden'); }
+  $('ftTitle').textContent = 'Edit feature'; $('ftSave').textContent = 'Save changes'; $('ftCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delFt(id) { if (confirm('Delete this feature?')) run(async () => { await A('admin/features/' + id, { method: 'DELETE' }); loadFeatures(); }); }
+$('ftCancel').onclick = resetFt;
+$('ft_image').onchange = () => run(async () => { const f = $('ft_image').files[0]; if (f) { ftImage = await readWide(f); ftRemove = false; $('ft_prev').src = ftImage; $('ft_prev').classList.remove('hidden'); $('ft_rmimg').classList.remove('hidden'); } });
+$('ft_rmimg').onclick = () => { ftImage = null; ftRemove = true; $('ft_image').value = ''; $('ft_prev').classList.add('hidden'); $('ft_rmimg').classList.add('hidden'); };
+$('ftForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const classes = $('ftc_all').checked ? ['all'] : [...document.querySelectorAll('.ftc:checked')].map(c => c.value);
+    if (!classes.length) throw new Error('Choose at least one class (or “All classes”).');
+    const body = { title: $('ft_title').value, title_bn: $('ft_title_bn').value, details: $('ft_details').value, details_bn: $('ft_details_bn').value, emoji: $('ft_emoji').value,
+      sort_order: $('ft_order').value, special: $('ft_special').checked, classes, image: ftImage, remove_image: ftRemove };
+    if (ftEditing) await A('admin/features/' + ftEditing, { method: 'PUT', body }); else await A('admin/features', { method: 'POST', body });
+    resetFt(); loadFeatures();
   });
 });
 
