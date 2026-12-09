@@ -30,6 +30,16 @@ async function verify(env, req) {
 }
 const okPhoto = p => !p || (/^data:image\/(jpeg|png|webp);base64,/.test(p) && p.length < 400000);
 const clean = v => String(v ?? '').trim();
+const FKEYS = ['4', '5', '6', '7', '8', '9-science', '9-arts', '10-science', '10-arts'];
+const okImg = p => /^data:image\/(jpeg|png|webp);base64,/.test(p) && p.length < 900000;
+function featClasses(v) {
+  const l = [].concat(v || []).map(clean).filter(Boolean);
+  if (!l.length || l.includes('all')) return 'all';
+  const ok = FKEYS.filter(k => l.includes(k));
+  return ok.length ? ok.join(',') : null;
+}
+
+const seg0 = p => p.split('/')[0];
 
 export async function onRequest({ request, env, params }) {
   const path = [].concat(params.path || []).join('/');
@@ -48,6 +58,18 @@ export async function onRequest({ request, env, params }) {
 
     if (path === 'feeplans' && m === 'GET')
       return J((await db.prepare('SELECT id,title,group_key,note,regular,offer,sort_order FROM fee_plans ORDER BY sort_order,id').all()).results);
+
+    if (path === 'features' && m === 'GET')
+      return J((await db.prepare("SELECT id,classes,title,title_bn,details,details_bn,emoji,special,sort_order,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image FROM features ORDER BY sort_order,id").all()).results);
+
+    if (seg0(path) === 'feature-image' && m === 'GET') {
+      const r = await db.prepare('SELECT image FROM features WHERE id=?').bind(parseInt(path.split('/')[1])).first();
+      const mm = r && r.image && r.image.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+      if (!mm) return new Response('Not found', { status: 404 });
+      const bin = atob(mm[2]), buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      return new Response(buf, { headers: { 'content-type': mm[1], 'cache-control': 'public, max-age=31536000, immutable' } });
+    }
 
     if (path === 'login' && m === 'POST') {
       if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
@@ -165,6 +187,29 @@ export async function onRequest({ request, env, params }) {
         return J({ ok: true });
       }
       if (m === 'DELETE') { await db.prepare('DELETE FROM teachers WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'features') {
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        if (!clean(b.title)) return err('Enter the feature title');
+        const cls = featClasses(b.classes);
+        if (!cls) return err('Choose at least one class');
+        if (b.image && !okImg(b.image)) return err('The image is not valid or is too large');
+        const vals = [cls, clean(b.title).slice(0, 150), clean(b.title_bn).slice(0, 150), clean(b.details).slice(0, 600), clean(b.details_bn).slice(0, 600),
+          (clean(b.emoji) || '✨').slice(0, 8), b.special ? 1 : 0, parseInt(b.sort_order) || 0];
+        const now = Date.now();
+        if (m === 'POST') {
+          await db.prepare('INSERT INTO features (classes,title,title_bn,details,details_bn,emoji,special,sort_order,image,updated) VALUES (?,?,?,?,?,?,?,?,?,?)')
+            .bind(...vals, b.image || null, now).run();
+        } else {
+          await db.prepare('UPDATE features SET classes=?,title=?,title_bn=?,details=?,details_bn=?,emoji=?,special=?,sort_order=?,updated=? WHERE id=?').bind(...vals, now, rid).run();
+          if (b.image) await db.prepare('UPDATE features SET image=? WHERE id=?').bind(b.image, rid).run();
+          else if (b.remove_image) await db.prepare('UPDATE features SET image=NULL WHERE id=?').bind(rid).run();
+        }
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM features WHERE id=?').bind(rid).run(); return J({ ok: true }); }
     }
 
     if (res === 'files') {
