@@ -204,6 +204,9 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Paid': 'পরিশোধিত', 'Due': 'বকেয়া', 'Wrong Student ID or password': 'স্টুডেন্ট আইডি বা পাসওয়ার্ড ভুল', 'Please log in': 'অনুগ্রহ করে লগইন করুন',
     'Jan': 'জানু', 'Feb': 'ফেব', 'Mar': 'মার্চ', 'Apr': 'এপ্রিল', 'May': 'মে', 'Jun': 'জুন', 'Jul': 'জুলাই', 'Aug': 'আগস্ট', 'Sep': 'সেপ্টে', 'Oct': 'অক্টো', 'Nov': 'নভে', 'Dec': 'ডিসে'
   };
+  const DB = { Saturday: 'শনিবার', Sunday: 'রবিবার', Monday: 'সোমবার', Tuesday: 'মঙ্গলবার', Wednesday: 'বুধবার', Thursday: 'বৃহস্পতিবার', Friday: 'শুক্রবার' };
+  const DS = { Sat: 'শনি', Sun: 'রবি', Mon: 'সোম', Tue: 'মঙ্গল', Wed: 'বুধ', Thu: 'বৃহ', Fri: 'শুক্র' };
+  const DAYRE = '(Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday)';
   const GRP = { Science: 'বিজ্ঞান', Arts: 'মানবিক' };
   const GRPD = { Science: 'বিজ্ঞান বিভাগ', Arts: 'মানবিক বিভাগ' };
   const MONTH = { Jan: 'জানুয়ারি', Feb: 'ফেব্রুয়ারি', Mar: 'মার্চ', Apr: 'এপ্রিল', May: 'মে', Jun: 'জুন', Jul: 'জুলাই', Aug: 'আগস্ট', Sep: 'সেপ্টেম্বর', Oct: 'অক্টোবর', Nov: 'নভেম্বর', Dec: 'ডিসেম্বর' };
@@ -238,9 +241,15 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     [new RegExp('^Lecture sheets and exam papers for ' + CLX + ' in the student portal\\.$'), m => 'স্টুডেন্ট পোর্টালে ' + lbl(m[1], 'er') + ' লেকচার শিট ও পরীক্ষার প্রশ্ন।'],
     [new RegExp('^Skilled, trustworthy home tutors for ' + CLX + '\\. Call to request\\.$'), m => lbl(m[1], 'er') + ' জন্য দক্ষ ও বিশ্বস্ত হোম টিউটর। অনুরোধ করতে কল করুন।'],
     [new RegExp('^What time is ' + CLX + ' at Smart Learning\\?$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1]) + ' কখন?'],
-    [new RegExp('^' + CLX + ' runs Saturday to Thursday,$'), m => lbl(m[1]) + ' শনিবার থেকে বৃহস্পতিবার,'],
-    [new RegExp('^' + CLX + ' runs Saturday to Thursday, ' + TIME + ' \\((morning|evening) batch\\), at our coaching centre in Gopalganj Sadar\\.$'),
-      m => lbl(m[1]) + ' শনিবার থেকে বৃহস্পতিবার, ' + trTime(m[2], m[3], m[4], m[5]) + ' (' + (m[6] === 'morning' ? 'সকালের' : 'বিকালের') + ' ব্যাচ), গোপালগঞ্জ সদরে আমাদের কোচিং সেন্টারে।'],
+    [new RegExp('^' + CLX + ' runs$'), m => lbl(m[1])],
+    [new RegExp('^' + DAYRE + ' to ' + DAYRE + '$'), m => DB[m[1]] + ' থেকে ' + DB[m[2]]],
+    [new RegExp('^' + DAYRE + ' [–-] ' + DAYRE + '$'), m => DB[m[1]] + ' – ' + DB[m[2]]],
+    [/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) – (Sat|Sun|Mon|Tue|Wed|Thu|Fri)$/, m => DS[m[1]] + ' – ' + DS[m[2]]],
+    [new RegExp('^' + CLX + ' runs ' + DAYRE + ' to ' + DAYRE + ',$'), m => lbl(m[1]) + ' ' + DB[m[2]] + ' থেকে ' + DB[m[3]] + ','],
+    [/^Offer fees start from ৳(\d+) per month for (.+?)\. Fees depend on the class, and Class 9 and Class 10 have separate fees for Science and for Arts\. Please see our Fees page for the current list\.$/,
+      m => 'অফার ফি ' + tr0(m[2]) + '-এর জন্য মাসে ৳' + m[1] + ' থেকে শুরু। ফি ক্লাস অনুযায়ী আলাদা, আর ক্লাস 9 ও 10-এ বিজ্ঞান ও মানবিক বিভাগের ফি আলাদা। বর্তমান তালিকার জন্য আমাদের ফি পেজ দেখুন।'],
+    [new RegExp('^' + CLX + ' runs ' + DAYRE + ' to ' + DAYRE + ', ' + TIME + ' \\((morning|evening) batch\\), at our coaching centre in Gopalganj Sadar\\.$'),
+      m => lbl(m[1]) + ' ' + DB[m[2]] + ' থেকে ' + DB[m[3]] + ', ' + trTime(m[4], m[5], m[6], m[7]) + ' (' + (m[8] === 'morning' ? 'সকালের' : 'বিকালের') + ' ব্যাচ), গোপালগঞ্জ সদরে আমাদের কোচিং সেন্টারে।'],
     [new RegExp('^How much is the monthly fee for ' + CLX + '\\?$'), m => lbl(m[1], 'er') + ' মাসিক ফি কত?'],
     [/^((?:.+?: offer fee ৳\d+ per month \(regular ৳\d+\)\. )+)Call 01624-676835 to confirm the current offer\.$/, m => {
       const parts = [...m[1].matchAll(/(.+?): offer fee ৳(\d+) per month \(regular ৳(\d+)\)\. ?/g)];
@@ -416,7 +425,7 @@ function siteInit() {
     <div>${logo}<p class="mt-3 text-neutral-600">Be smart. Smart people can change the nation.</p>
       <div class="mt-3 flex gap-2"><a href="${SITE.fb}" target="_blank" rel="noopener" class="bg-brand text-white rounded-full px-3 py-1.5 font-semibold">Facebook</a><a href="${SITE.wa}" target="_blank" rel="noopener" class="border border-neutral-300 rounded-full px-3 py-1.5 font-semibold">WhatsApp</a></div></div>
     <div><h3 class="font-bold mb-3">Useful links</h3><div class="space-y-2 text-neutral-600">${NAV.map(([n, h]) => `<a href="${h}" class="block hover:text-brand">${n}</a>`).join('')}<a href="student" class="block hover:text-brand">Student Login</a></div></div>
-    <div><h3 class="font-bold mb-3">Classes</h3><div class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">${x.title}</a>`).join('')}</div></div>
+    <div><h3 class="font-bold mb-3">Classes</h3><div id="ftClasses" class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">${x.title}</a>`).join('')}</div></div>
     <div><h3 class="font-bold mb-3">Contact</h3><div class="space-y-2 text-neutral-600">
       <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold whitespace-nowrap shrink-0 hover:text-brand">Admin Login</a></div></div></footer>`;
@@ -464,7 +473,80 @@ async function initFeatures() {
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
-document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLUI) SLUI.ready(); initFeatures(); });
+
+/* ===== class pages: every copy of the time, days and fee follows the admin panel ===== */
+const DAYS_FULL = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+function parseDays(t) {
+  const m = String(t || '').match(/^\s*([A-Za-z]+)\s*(?:–|-|to)\s*([A-Za-z]+)\s*$/), f = x => DAYS_FULL.findIndex(d => d.toLowerCase().startsWith(x.slice(0, 3).toLowerCase()));
+  if (!m) return null; const a = f(m[1]), b = f(m[2]); return a < 0 || b < 0 || a > b ? null : [a, b];
+}
+async function syncClassPage(key) {
+  const g = id => document.getElementById(id), set = (id, t) => { const e = g(id); if (e) e.textContent = t; };
+  const m = key.match(/^(\d+)(?:-(science|arts))?$/), C = +m[1], G = m[2] ? m[2][0].toUpperCase() + m[2].slice(1) : '', L = featLabel(key);
+  const tk = n => '৳' + Number(n).toLocaleString('en-US');
+  const inRange = p => { const x = (p.group_key + ' ' + p.title).match(/Class\s*(\d+)(?:\s*[–-]\s*(\d+))?/i); return !!x && C >= +x[1] && C <= +(x[2] || x[1]); };
+  let b = null, mine = [];
+  try {
+    const list = await getBatches(), name = x => (x.title || '').trim();
+    b = list.find(x => new RegExp('^class\\s*' + C + (G ? '\\s+' + G : '') + '$', 'i').test(name(x))) || (G ? list.find(x => new RegExp('^class\\s*' + C + '$', 'i').test(name(x))) : null);
+  } catch (e) {}
+  try { mine = (await api('feeplans')).filter(p => inRange(p) && (!G || new RegExp(G, 'i').test(p.group_key + ' ' + p.title))); } catch (e) {}
+  let time = null, shift = null, daysTo = null, minOffer = null, timeText = null, feeText = null;
+  if (b) {
+    if (b.time) { ['cTime', 'gTime', 'rTime'].forEach(i => set(i, b.time)); time = b.time; }
+    if (b.shift) { set('gShift', b.shift + ' batch'); shift = b.shift; }
+    if (b.description) set('cTag', b.description);
+    if (b.days) {
+      set('cDays', b.days); set('gDays', b.days.replace(/(Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday)/g, x => x.slice(0, 3)));
+      const r = parseDays(b.days);
+      if (r) {
+        daysTo = DAYS_FULL[r[0]] + ' to ' + DAYS_FULL[r[1]]; set('rDays', daysTo);
+        const grid = g('rGrid');
+        if (grid) grid.innerHTML = DAYS_FULL.map((d, i) => { const n = d.slice(0, 3);
+          return i >= r[0] && i <= r[1] ? (i === 0 ? `<div class="rounded-xl py-3 bg-amber-500 text-white">${n}<br><span class="font-medium">Exam</span></div>` : `<div class="rounded-xl py-3 bg-brand text-white">${n}</div>`)
+            : `<div class="rounded-xl py-3 bg-neutral-200 text-neutral-500">${n}<br><span class="font-medium">off</span></div>`; }).join('');
+      }
+    }
+    if (time && shift && daysTo) { timeText = `${L} runs ${daysTo}, ${time} (${shift.toLowerCase()} batch), at our coaching centre in Gopalganj Sadar.`; set('faqTime', timeText); }
+  }
+  if (mine.length) {
+    minOffer = Math.min(...mine.map(x => x.offer)); set('gFee', minOffer);
+    if (g('feeBox')) g('feeBox').innerHTML = mine.map(f => `
+    <div class="bg-white border rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4">
+      <div><h3 class="text-lg font-extrabold">${esc(f.title)}</h3><p class="text-sm text-neutral-600 mt-1">${esc(f.note)}</p></div>
+      <div class="text-right shrink-0"><p class="text-xs font-semibold text-neutral-500">Regular <span class="line-through">${tk(f.regular)}</span> <span class="ml-1 bg-red-50 text-brand rounded-full px-2 py-0.5">${tk(f.regular - f.offer)} off</span></p>
+      <p class="text-2xl font-extrabold text-brand">${tk(f.offer)}</p><p class="text-xs text-neutral-500">per month · offer fee</p></div>
+    </div>`).join('');
+    feeText = mine.map(f => `${f.title}: offer fee ৳${f.offer} per month (regular ৳${f.regular}). `).join('') + 'Call 01624-676835 to confirm the current offer.';
+    set('faqFee', feeText);
+  }
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(sc => {
+    try {
+      const d = JSON.parse(sc.textContent); let ch = false;
+      if (d['@type'] === 'FAQPage') d.mainEntity.forEach(q => {
+        if (/^What time/.test(q.name) && timeText) { q.acceptedAnswer.text = timeText; ch = true; }
+        if (/^How much/.test(q.name) && feeText) { q.acceptedAnswer.text = feeText; ch = true; }
+      });
+      if (d['@type'] === 'Course' && d.offers && minOffer != null) { d.offers.price = String(minOffer); ch = true; }
+      if (ch) sc.textContent = JSON.stringify(d);
+    } catch (e) {}
+  });
+  ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'].forEach(sel => {
+    const mt = document.querySelector(sel); if (!mt) return; let c = mt.content;
+    if (time) c = c.replace(/\d{1,2}:\d{2} (?:AM|PM) – \d{1,2}:\d{2} (?:AM|PM)/, time);
+    if (daysTo) c = c.replace(/(?:Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday)\s*–\s*(?:Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday)/, daysTo.replace(' to ', '–'));
+    if (minOffer != null) c = c.replace(/Offer fee(?: from)? ৳[\d,]+/, 'Offer fee ৳' + minOffer);
+    mt.content = c;
+  });
+}
+async function syncFooterClasses() {
+  const el = document.getElementById('ftClasses'); if (!el) return;
+  try {
+    const l = (await getBatches()).filter(b => classSlug(b.title));
+    if (l.length) el.innerHTML = l.map(b => `<a href="${classSlug(b.title)}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">${esc(b.title)}</a>`).join('');
+  } catch (e) {}
+}
+document.addEventListener('DOMContentLoaded', () => { siteInit(); if (window.SLUI) SLUI.ready(); initFeatures(); syncFooterClasses(); });
 
 async function getBatches() {
   try { const b = await api('batches'); if (b.length) return b; } catch (e) {}
