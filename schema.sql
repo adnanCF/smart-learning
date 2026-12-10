@@ -126,3 +126,25 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8,column9,c
 ('5','Home tutor option','','Skilled, trustworthy home tutors for {class}. Call to request.','','🏠',0,60,'/images/c5-home-tutor-1000.webp',0),
 ('4,6,7,8,9-science,9-arts,10-science,10-arts','Home tutor option','','Skilled, trustworthy home tutors for {class}. Call to request.','','🏠',0,60,NULL,0)
 ) WHERE NOT EXISTS (SELECT 1 FROM features);
+
+CREATE TABLE IF NOT EXISTS why_cards (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  title_bn TEXT NOT NULL DEFAULT '',
+  details TEXT NOT NULL DEFAULT '',
+  details_bn TEXT NOT NULL DEFAULT '',
+  image TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  updated INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT INTO why_cards (title,title_bn,details,details_bn,image,sort_order,active,updated)
+SELECT column1,column2,column3,column4,column5,column6,column7,column8 FROM (VALUES
+('All subjects','সকল বিষয়','Taught by trained engineering graduates, from Class 4 to 10.','','/images/why-subjects.jpg',10,1,0),
+('Fixed timings','নির্ধারিত সময়সূচী','Saturday to Thursday, with a set time for every class.','','/images/why-timings.jpg',20,1,0),
+('Regular exams','নিয়মিত পরীক্ষা','Weekly and monthly exams, with a merit position for every student.','','/images/why-exams.jpg',30,1,0),
+('Online lecture sheets','অনলাইন লেকচার শিট','Lecture sheets and exam papers for your class, anytime.','','/images/why-lecture-v2.jpg',40,1,0),
+('Parent updates','অভিভাবকদের সাথে সংযোগ','Check results and monthly fee status anytime.','','/images/why-parents.jpg',50,1,0),
+('Affordable fees','সাশ্রয়ী বেতন','Low monthly fees with a running offer.','','/images/why-fees-v2.jpg',60,1,0)
+) WHERE NOT EXISTS (SELECT 1 FROM why_cards);
