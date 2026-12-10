@@ -71,6 +71,33 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8,column9,c
   featReady = true;
 }
 
+let whyReady = false;
+async function ensureWhy(db) {
+  if (whyReady) return;
+  await db.prepare(`CREATE TABLE IF NOT EXISTS why_cards (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  title_bn TEXT NOT NULL DEFAULT '',
+  details TEXT NOT NULL DEFAULT '',
+  details_bn TEXT NOT NULL DEFAULT '',
+  image TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  updated INTEGER NOT NULL DEFAULT 0
+)`).run();
+  await db.prepare(`INSERT INTO why_cards (title,title_bn,details,details_bn,image,sort_order,active,updated)
+SELECT column1,column2,column3,column4,column5,column6,column7,column8 FROM (VALUES
+('All subjects','সকল বিষয়','Taught by trained engineering graduates, from Class 4 to 10.','','/images/why-subjects.jpg',10,1,0),
+('Fixed timings','নির্ধারিত সময়সূচী','Saturday to Thursday, with a set time for every class.','','/images/why-timings.jpg',20,1,0),
+('Regular exams','নিয়মিত পরীক্ষা','Weekly and monthly exams, with a merit position for every student.','','/images/why-exams.jpg',30,1,0),
+('Online lecture sheets','অনলাইন লেকচার শিট','Lecture sheets and exam papers for your class, anytime.','','/images/why-lecture-v2.jpg',40,1,0),
+('Parent updates','অভিভাবকদের সাথে সংযোগ','Check results and monthly fee status anytime.','','/images/why-parents.jpg',50,1,0),
+('Affordable fees','সাশ্রয়ী বেতন','Low monthly fees with a running offer.','','/images/why-fees-v2.jpg',60,1,0)
+) WHERE NOT EXISTS (SELECT 1 FROM why_cards)`).run();
+  whyReady = true;
+}
+const WHY_COLS = "id,title,title_bn,details,details_bn,sort_order,active,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image";
+
 const seg0 = p => p.split('/')[0];
 
 export async function onRequest({ request, env, params }) {
@@ -96,8 +123,14 @@ export async function onRequest({ request, env, params }) {
       return J((await db.prepare("SELECT id,classes,title,title_bn,details,details_bn,emoji,special,sort_order,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image FROM features ORDER BY sort_order,id").all()).results);
     }
 
-    if (seg0(path) === 'feature-image' && m === 'GET') {
-      const r = await db.prepare('SELECT image FROM features WHERE id=?').bind(parseInt(path.split('/')[1])).first();
+    if (path === 'why' && m === 'GET') {
+      await ensureWhy(db);
+      return J((await db.prepare('SELECT ' + WHY_COLS + ' FROM why_cards WHERE active=1 ORDER BY sort_order,id').all()).results);
+    }
+
+    if ((seg0(path) === 'feature-image' || seg0(path) === 'why-image') && m === 'GET') {
+      const tbl = seg0(path) === 'why-image' ? 'why_cards' : 'features';
+      const r = await db.prepare('SELECT image FROM ' + tbl + ' WHERE id=?').bind(parseInt(path.split('/')[1])).first();
       const mm = r && r.image && r.image.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
       if (!mm) return new Response('Not found', { status: 404 });
       const bin = atob(mm[2]), buf = new Uint8Array(bin.length);
@@ -221,6 +254,27 @@ export async function onRequest({ request, env, params }) {
         return J({ ok: true });
       }
       if (m === 'DELETE') { await db.prepare('DELETE FROM teachers WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'why') {
+      await ensureWhy(db);
+      if (m === 'GET') return J((await db.prepare('SELECT ' + WHY_COLS + ' FROM why_cards ORDER BY sort_order,id').all()).results);
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        if (!clean(b.title)) return err('Enter the card title');
+        if (b.image && !okImg(b.image)) return err('The image is not valid or is too large');
+        const vals = [clean(b.title).slice(0, 120), clean(b.title_bn).slice(0, 120), clean(b.details).slice(0, 400), clean(b.details_bn).slice(0, 400), parseInt(b.sort_order) || 0, b.active === false ? 0 : 1];
+        const now = Date.now();
+        if (m === 'POST') {
+          await db.prepare('INSERT INTO why_cards (title,title_bn,details,details_bn,sort_order,active,image,updated) VALUES (?,?,?,?,?,?,?,?)').bind(...vals, b.image || null, now).run();
+        } else {
+          await db.prepare('UPDATE why_cards SET title=?,title_bn=?,details=?,details_bn=?,sort_order=?,active=?,updated=? WHERE id=?').bind(...vals, now, rid).run();
+          if (b.image) await db.prepare('UPDATE why_cards SET image=? WHERE id=?').bind(b.image, rid).run();
+          else if (b.remove_image) await db.prepare('UPDATE why_cards SET image=NULL WHERE id=?').bind(rid).run();
+        }
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM why_cards WHERE id=?').bind(rid).run(); return J({ ok: true }); }
     }
 
     if (res === 'features') {
