@@ -37,6 +37,7 @@
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="feeplans">Fee Plans</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="features">Class Features</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="why">Why Smart Learning</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="results">Results</button>
@@ -173,6 +174,27 @@
       <div id="ftList" class="space-y-2"></div>
     </section>
 
+    <!-- WHY SMART LEARNING -->
+    <section id="t-why" class="tab hidden space-y-4">
+      <form id="whForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-2 gap-3">
+        <h2 class="sm:col-span-2 font-bold text-lg" id="whTitle">Add card</h2>
+        <p class="sm:col-span-2 text-xs text-slate-500">These are the picture cards in “Why SMART LEARNING?” on the home page.</p>
+        <input id="wh_title" class="inp" placeholder="Title (English)" maxlength="120" required>
+        <input id="wh_title_bn" class="inp" placeholder="Title in Bangla (small red line; also the title in বাং view)" maxlength="120">
+        <textarea id="wh_details" class="inp" rows="3" placeholder="Details (English)" maxlength="400"></textarea>
+        <textarea id="wh_details_bn" class="inp" rows="3" placeholder="Details in Bangla (optional)" maxlength="400"></textarea>
+        <input id="wh_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <label class="flex items-center gap-2 text-sm"><input id="wh_active" type="checkbox" class="w-4 h-4" checked> Show on the website</label>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+          <img id="wh_prev" alt="" class="hidden w-40 aspect-video rounded-lg object-cover border">
+          <label class="text-sm text-slate-600">Picture (16:9 looks best — it is resized automatically)<input id="wh_image" type="file" accept="image/*" class="block text-xs mt-1"></label>
+          <button type="button" id="wh_rmimg" class="hidden text-red-600 text-sm font-semibold">Remove picture</button>
+        </div>
+        <div class="sm:col-span-2 flex gap-2"><button class="btn" id="whSave">Add card</button><button type="button" id="whCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div id="whList" class="space-y-2"></div>
+    </section>
+
     <!-- TEACHERS -->
     <section id="t-teachers" class="tab hidden space-y-4">
       <form id="teForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3">
@@ -228,7 +250,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'why') loadWhy(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -336,6 +358,47 @@ $('baForm').addEventListener('submit', e => {
   });
 });
 
+/* ---------- why smart learning cards ---------- */
+let WHYS = [], whEditing = null, whImage = null, whRemove = false;
+const whyImgUrl = w => w.image === 'blob' ? '/api/why-image/' + w.id + '?v=' + (w.updated || 0) : (w.image || '');
+function loadWhy() { run(async () => { WHYS = await A('admin/why'); drawWhy(); }); }
+function drawWhy() {
+  $('whList').innerHTML = WHYS.length ? WHYS.map(w => {
+    const img = whyImgUrl(w);
+    return `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3 ${w.active ? '' : 'opacity-60'}">
+      ${img ? `<img src="${esc(img)}" alt="" class="w-24 aspect-video rounded-md object-cover border shrink-0">` : '<div class="w-24 aspect-video rounded-md bg-red-50 shrink-0"></div>'}
+      <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(w.title)} ${w.active ? '' : '<span class="text-xs bg-slate-500 text-white rounded-full px-2 py-0.5 font-bold">Hidden</span>'}</p>
+      <p class="text-xs text-slate-500 truncate">${esc(w.title_bn || '')} · order ${w.sort_order}</p></div>
+      <button class="text-brand font-semibold text-sm" onclick="editWh(${w.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delWh(${w.id})">Delete</button></div>`;
+  }).join('') : '<p class="text-slate-500">No cards yet.</p>';
+}
+function resetWh() {
+  whEditing = null; whImage = null; whRemove = false; $('whForm').reset(); $('wh_active').checked = true;
+  $('wh_prev').classList.add('hidden'); $('wh_rmimg').classList.add('hidden');
+  $('whTitle').textContent = 'Add card'; $('whSave').textContent = 'Add card'; $('whCancel').classList.add('hidden');
+}
+function editWh(id) {
+  const w = WHYS.find(x => x.id === id); resetWh(); whEditing = id;
+  $('wh_title').value = w.title; $('wh_title_bn').value = w.title_bn || ''; $('wh_details').value = w.details || ''; $('wh_details_bn').value = w.details_bn || '';
+  $('wh_order').value = w.sort_order; $('wh_active').checked = !!w.active;
+  const img = whyImgUrl(w); if (img) { $('wh_prev').src = img; $('wh_prev').classList.remove('hidden'); $('wh_rmimg').classList.remove('hidden'); }
+  $('whTitle').textContent = 'Edit card'; $('whSave').textContent = 'Save changes'; $('whCancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function delWh(id) { if (confirm('Delete this card?')) run(async () => { await A('admin/why/' + id, { method: 'DELETE' }); loadWhy(); }); }
+$('whCancel').onclick = resetWh;
+$('wh_image').onchange = () => run(async () => { const f = $('wh_image').files[0]; if (f) { whImage = await readWide(f, 1200, 675); whRemove = false; $('wh_prev').src = whImage; $('wh_prev').classList.remove('hidden'); $('wh_rmimg').classList.remove('hidden'); } });
+$('wh_rmimg').onclick = () => { whImage = null; whRemove = true; $('wh_image').value = ''; $('wh_prev').classList.add('hidden'); $('wh_rmimg').classList.add('hidden'); };
+$('whForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const body = { title: $('wh_title').value, title_bn: $('wh_title_bn').value, details: $('wh_details').value, details_bn: $('wh_details_bn').value,
+      sort_order: $('wh_order').value, active: $('wh_active').checked, image: whImage, remove_image: whRemove };
+    if (whEditing) await A('admin/why/' + whEditing, { method: 'PUT', body }); else await A('admin/why', { method: 'POST', body });
+    resetWh(); loadWhy();
+  });
+});
+
 /* ---------- class features ---------- */
 const FEAT_CLASSES = [['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8'], ['9-science', 'Class 9 Science'], ['9-arts', 'Class 9 Arts'], ['10-science', 'Class 10 Science'], ['10-arts', 'Class 10 Arts']];
 let FEATS = [], ftEditing = null, ftImage = null, ftRemove = false;
@@ -344,11 +407,11 @@ $('ft_classes').innerHTML = `<label class="flex items-center gap-1.5 border roun
 $('ft_filter').innerHTML = '<option value="">All classes</option>' + FEAT_CLASSES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
 $('ftc_all').onchange = () => { document.querySelectorAll('.ftc').forEach(c => { c.disabled = $('ftc_all').checked; if ($('ftc_all').checked) c.checked = false; }); };
 $('ft_filter').onchange = drawFeatures;
-function readWide(file) {
+function readWide(file, W = 1000, H = 563) {
   return new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const W = 1000, H = 563, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
       const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
       c.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
       let u = c.toDataURL('image/webp', .82); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .85);

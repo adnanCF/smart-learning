@@ -373,45 +373,56 @@ getBatches().then(list => {
   document.querySelectorAll('.marquee > div').forEach(d => { d.innerHTML = html; });
 });
 
-/* ---------- Why SMART LEARNING: picture cards (tilt, shine, enlarge) ---------- */
-const WHY = [
-  { img: 'why-subjects.jpg', bn: 'সকল বিষয়', title: 'All subjects', text: 'Taught by trained engineering graduates, from Class 4 to 10.' },
-  { img: 'why-timings.jpg', bn: 'নির্ধারিত সময়সূচী', title: 'Fixed timings', text: 'Saturday to Thursday, with a set time for every class.' },
-  { img: 'why-exams.jpg', bn: 'নিয়মিত পরীক্ষা', title: 'Regular exams', text: 'Weekly and monthly exams, with a merit position for every student.' },
-  { img: 'why-lecture-v2.jpg', bn: 'অনলাইন লেকচার শিট', title: 'Online lecture sheets', text: 'Lecture sheets and exam papers for your class, anytime.' },
-  { img: 'why-parents.jpg', bn: 'অভিভাবকদের সাথে সংযোগ', title: 'Parent updates', text: 'Check results and monthly fee status anytime.' },
-  { img: 'why-fees-v2.jpg', bn: 'সাশ্রয়ী বেতন', title: 'Affordable fees', text: 'Low monthly fees with a running offer.' }
+/* ---------- Why SMART LEARNING: picture cards (editable in the admin panel) ---------- */
+const WHY_DEFAULT = [
+  { id: 1, title: "All subjects", title_bn: "সকল বিষয়", details: "Taught by trained engineering graduates, from Class 4 to 10.", image: "/images/why-subjects.jpg", updated: 0 },
+  { id: 2, title: "Fixed timings", title_bn: "নির্ধারিত সময়সূচী", details: "Saturday to Thursday, with a set time for every class.", image: "/images/why-timings.jpg", updated: 0 },
+  { id: 3, title: "Regular exams", title_bn: "নিয়মিত পরীক্ষা", details: "Weekly and monthly exams, with a merit position for every student.", image: "/images/why-exams.jpg", updated: 0 },
+  { id: 4, title: "Online lecture sheets", title_bn: "অনলাইন লেকচার শিট", details: "Lecture sheets and exam papers for your class, anytime.", image: "/images/why-lecture-v2.jpg", updated: 0 },
+  { id: 5, title: "Parent updates", title_bn: "অভিভাবকদের সাথে সংযোগ", details: "Check results and monthly fee status anytime.", image: "/images/why-parents.jpg", updated: 0 },
+  { id: 6, title: "Affordable fees", title_bn: "সাশ্রয়ী বেতন", details: "Low monthly fees with a running offer.", image: "/images/why-fees-v2.jpg", updated: 0 }
 ];
-$('whyGrid').innerHTML = WHY.map((w, k) => `
+let WHY = WHY_DEFAULT, whyCtl = null, lbi = 0;
+const whySig = l => l.map(w => w.id + ':' + (w.updated || 0)).join(',');
+const whyImg = w => w.image === 'blob' ? '/api/why-image/' + w.id + '?v=' + (w.updated || 0) : w.image;
+const dual = (en, bn, cls) => bn ? `<span class="${cls} has-bn"><span class="fen">${esc(en)}</span><span class="fbn">${esc(bn)}</span></span>` : `<span class="${cls}">${esc(en)}</span>`;
+const canTilt = matchMedia('(hover:hover) and (pointer:fine)').matches;
+function buildWhy(list) {
+  WHY = list;
+  const g = $('whyGrid');
+  [...g.parentElement.children].slice(0, 3).forEach(e => e.classList.toggle('hidden', !list.length));
+  g.innerHTML = list.map((w, k) => `
   <div class="why-in shrink-0 w-[82%] snap-center sm:w-auto" style="--d:${k * 0.1}s">
     <button type="button" data-k="${k}" class="why-card relative block w-full h-full text-left bg-white border rounded-2xl overflow-hidden shadow-sm">
       <span class="relative block aspect-video overflow-hidden bg-neutral-100">
-        <img src="images/${w.img}" alt="${esc(w.title)} – ${esc(w.bn)}" class="w-full h-full object-cover" loading="lazy">
+        <img src="${esc(whyImg(w))}" alt="${esc(w.title)}" class="w-full h-full object-cover" loading="lazy">
         <span class="shine"></span>
         <span class="zoom absolute right-3 bottom-3 w-9 h-9 rounded-full bg-white/95 text-brand grid place-items-center shadow font-bold" aria-hidden="true">⤢</span>
       </span>
       <span class="block p-4">
-        <span class="bn-cap block text-[11px] font-bold text-brand">${esc(w.bn)}</span>
-        <span class="block mt-0.5 font-extrabold">${esc(w.title)}</span>
-        <span class="block mt-1 text-xs text-neutral-600">${esc(w.text)}</span>
+        ${w.title_bn ? `<span class="bn-cap block text-[11px] font-bold text-brand">${esc(w.title_bn)}</span>` : ''}
+        ${dual(w.title, w.title_bn, 'block mt-0.5 font-extrabold')}
+        ${dual(w.details, w.details_bn, 'block mt-1 text-xs text-neutral-600')}
       </span>
     </button>
   </div>`).join('');
-const canTilt = matchMedia('(hover:hover) and (pointer:fine)').matches;
-document.querySelectorAll('.why-card').forEach(c => {
-  c.addEventListener('pointermove', e => {
-    if (!canTilt) return;
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+  g.querySelectorAll('.why-card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (!canTilt) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('click', () => openLb(+c.dataset.k));
   });
-  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  c.addEventListener('click', () => openLb(+c.dataset.k));
-});
-let lbi = 0;
+  if (whyCtl) whyCtl.destroy();
+  whyCtl = list.length ? whySlider() : null;
+}
 function drawLb() {
-  const w = WHY[lbi], im = $('lbImg');
+  const w = WHY[lbi], im = $('lbImg'), bn = document.documentElement.lang === 'bn' && w.title_bn;
   im.style.animation = 'none'; void im.offsetWidth; im.style.animation = '';
-  im.src = 'images/' + w.img; im.alt = w.title; $('lbCap').textContent = w.title + ' · ' + w.bn + '   (' + (lbi + 1) + '/' + WHY.length + ')';
+  im.src = whyImg(w); im.alt = w.title;
+  $('lbCap').textContent = (bn ? w.title_bn : w.title + (w.title_bn ? ' · ' + w.title_bn : '')) + '   (' + (lbi + 1) + '/' + WHY.length + ')';
 }
 function openLb(k) { lbi = k; drawLb(); $('lb').classList.remove('hidden'); $('lb').classList.add('flex'); document.body.style.overflow = 'hidden'; }
 function closeLb() { $('lb').classList.add('hidden'); $('lb').classList.remove('flex'); document.body.style.overflow = ''; }
@@ -424,7 +435,7 @@ $('lb').addEventListener('touchstart', e => { lx = e.touches[0].clientX; }, { pa
 $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1); lx = null; });
 
 /* ---------- Why cards: auto-rolling on phones ---------- */
-(function () {
+function whySlider() {
   const g = $('whyGrid'), items = [...g.children];
   const dots = document.createElement('div');
   dots.id = 'whyDots'; dots.className = 'sm:hidden mt-1 flex justify-center gap-2';
@@ -444,8 +455,9 @@ $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = 
   }
   dots.querySelectorAll('button').forEach((d, k) => d.onclick = () => { go(k); pause(); });
   function pause() { hold = true; clearTimeout(holdTimer); holdTimer = setTimeout(() => { hold = false; }, 3000); }
-  ['touchstart', 'pointerdown', 'wheel'].forEach(ev => g.addEventListener(ev, pause, { passive: true }));
-  g.addEventListener('scroll', () => {
+  const pauseEvs = ['touchstart', 'pointerdown', 'wheel'];
+  pauseEvs.forEach(ev => g.addEventListener(ev, pause, { passive: true }));
+  const onScroll = () => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
       const mid = g.scrollLeft + g.clientWidth / 2;
@@ -453,16 +465,22 @@ $('lb').addEventListener('touchend', e => { if (lx === null) return; const dx = 
       items.forEach((it, k) => { const c = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid); if (c < d) { d = c; best = k; } });
       if (best !== idx) mark(best);
     }, 80);
-  }, { passive: true });
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(g);
+  };
+  g.addEventListener('scroll', onScroll, { passive: true });
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 });
+  io.observe(g);
   mark(0);
+  let timer = null;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => {
+    timer = setInterval(() => {
       if (!scrollable() || !visible || hold || document.hidden || !$('lb').classList.contains('hidden')) return;
       go(idx + 1);
     }, 2000);
   }
-})();
+  return { destroy() { clearInterval(timer); clearTimeout(holdTimer); clearTimeout(scrollTimer); g.removeEventListener('scroll', onScroll); pauseEvs.forEach(ev => g.removeEventListener(ev, pause)); io.disconnect(); dots.remove(); } };
+}
+buildWhy(WHY_DEFAULT);
+api('why').then(list => { if (whySig(list) !== whySig(WHY_DEFAULT)) buildWhy(list); }).catch(() => {});
 
 /* ---------- stat pictures: tap for a little burst ---------- */
 document.querySelectorAll('.stat-card').forEach(c => {
