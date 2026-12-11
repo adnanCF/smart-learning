@@ -148,3 +148,25 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8 FROM (VAL
 ('Parent updates','অভিভাবকদের সাথে সংযোগ','Check results and monthly fee status anytime.','','/images/why-parents.jpg',50,1,0),
 ('Affordable fees','সাশ্রয়ী বেতন','Low monthly fees with a running offer.','','/images/why-fees-v2.jpg',60,1,0)
 ) WHERE NOT EXISTS (SELECT 1 FROM why_cards);
+
+CREATE TABLE IF NOT EXISTS hero_slides (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  image TEXT,
+  alt TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  updated INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT ''
+);
+
+INSERT INTO hero_slides (image,alt,sort_order,active,updated)
+SELECT column1,column2,column3,column4,column5 FROM (VALUES
+('/images/slide-1.jpg','SMART LEARNING coaching centre in Gopalganj – admission open for Class 4 to 10',10,1,0),
+('/images/slide-2.jpg','A SMART LEARNING teacher explaining a lesson in class',20,1,0),
+('/images/slide-3.jpg','Students taking weekly and monthly exams',30,1,0),
+('/images/slide-4.jpg','A skilled and trustworthy home tutor guiding a student',40,1,0)
+) WHERE NOT EXISTS (SELECT 1 FROM hero_slides);
