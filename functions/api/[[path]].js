@@ -130,6 +130,53 @@ async function heroText(db) {
   return o;
 }
 
+let admReady = false;
+async function ensureAdmissions(db) {
+  if (admReady) return;
+  await db.prepare(`CREATE TABLE IF NOT EXISTS admissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ref TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  father TEXT NOT NULL,
+  mother TEXT NOT NULL,
+  class TEXT NOT NULL,
+  institution TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  whatsapp TEXT NOT NULL,
+  address TEXT NOT NULL,
+  pay_method TEXT NOT NULL,
+  pay_ref TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL,
+  fee INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL,
+  paid_at INTEGER NOT NULL DEFAULT 0
+)`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT ''
+)`).run();
+  admReady = true;
+}
+const ADM_CLASSES = ['Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9 Science', 'Class 9 Arts', 'Class 10 Science', 'Class 10 Arts'];
+const ADM_STATUS = ['admitted', 'pending', 'paid', 'rejected'];
+const ADM_COLS = 'id,ref,name,father,mother,class,institution,mobile,whatsapp,address,pay_method,pay_ref,status,fee,note,created,updated,paid_at';
+const normMobile = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('880')) d = '0' + d.slice(3); return d; };
+const okMobile = v => /^01[3-9]\d{8}$/.test(v);
+async function admSettings(db) {
+  const o = { fee: 0, number: '01540-128617' };
+  for (const r of (await db.prepare("SELECT key,value FROM site_settings WHERE key IN ('adm_fee','adm_pay_number')").all()).results) {
+    if (r.key === 'adm_fee') o.fee = parseInt(r.value) || 0;
+    if (r.key === 'adm_pay_number' && r.value) o.number = r.value;
+  }
+  return o;
+}
+function newRef() {
+  const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(8));
+  return 'SLA-' + [...b].map(x => al[x % al.length]).join('');
+}
+
 const seg0 = p => p.split('/')[0];
 
 export async function onRequest({ request, env, params }) {
@@ -158,6 +205,43 @@ export async function onRequest({ request, env, params }) {
     if (path === 'why' && m === 'GET') {
       await ensureWhy(db);
       return J((await db.prepare('SELECT ' + WHY_COLS + ' FROM why_cards WHERE active=1 ORDER BY sort_order,id').all()).results);
+    }
+
+    if (path === 'admission-info' && m === 'GET') { await ensureAdmissions(db); return J(await admSettings(db)); }
+
+    if (path === 'admission' && m === 'POST') {
+      await ensureAdmissions(db);
+      const b = await request.json().catch(() => ({}));
+      if (clean(b.website)) return J({ ok: true });
+      const f = { name: clean(b.name), father: clean(b.father), mother: clean(b.mother), institution: clean(b.institution), address: clean(b.address) };
+      const cls = clean(b.class), grp = clean(b.group), mobile = normMobile(b.mobile), wa = normMobile(b.whatsapp);
+      let klass = 'Class ' + cls;
+      if (cls === '9' || cls === '10') { if (!['Science', 'Arts'].includes(grp)) return err('Please choose Science or Arts'); klass += ' ' + grp; }
+      if (!ADM_CLASSES.includes(klass)) return err('Please fill in all the required fields.');
+      if (Object.values(f).some(v => v.length < 2) || f.name.length > 80 || f.father.length > 80 || f.mother.length > 80 || f.institution.length > 120 || f.address.length > 250) return err('Please fill in all the required fields.');
+      if (!okMobile(mobile) || !okMobile(wa)) return err('Enter a valid 11-digit mobile number, like 01XXXXXXXXX');
+      const pm = clean(b.pay_method), payRef = clean(b.pay_ref).slice(0, 40);
+      if (!['cash', 'bkash', 'nagad'].includes(pm)) return err('Please choose a payment option');
+      if (pm !== 'cash' && (payRef.length < 4 || !b.confirmed)) return err('Please fill in all the required fields.');
+      const day = Date.now() - 86400000;
+      const dup = await db.prepare('SELECT COUNT(*) c FROM admissions WHERE mobile=? AND created>? AND lower(name)=lower(?)').bind(mobile, day, f.name).first();
+      if (dup && dup.c > 0) return err('We already have an application for this student. Please use “Check status” with your Application ID.');
+      const many = await db.prepare('SELECT COUNT(*) c FROM admissions WHERE mobile=? AND created>?').bind(mobile, day).first();
+      if (many && many.c >= 5) return err('Too many applications from this number today. Please call us.');
+      const fee = (await admSettings(db)).fee, now = Date.now(), status = pm === 'cash' ? 'admitted' : 'pending';
+      let ref = newRef();
+      for (let i = 0; i < 5 && await db.prepare('SELECT 1 x FROM admissions WHERE ref=?').bind(ref).first(); i++) ref = newRef();
+      await db.prepare('INSERT INTO admissions (ref,name,father,mother,class,institution,mobile,whatsapp,address,pay_method,pay_ref,status,fee,note,created,updated,paid_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        .bind(ref, f.name, f.father, f.mother, klass, f.institution, mobile, wa, f.address, pm, pm === 'cash' ? '' : payRef, status, fee, '', now, now, 0).run();
+      return J({ ref, status });
+    }
+
+    if (path === 'admission-status' && m === 'POST') {
+      await ensureAdmissions(db);
+      const b = await request.json().catch(() => ({}));
+      const r = await db.prepare('SELECT ' + ADM_COLS + ' FROM admissions WHERE ref=?').bind(clean(b.ref).toUpperCase()).first();
+      if (!r || normMobile(b.mobile) !== r.mobile) return err('No application was found with this ID and mobile number.', 404);
+      return J({ ...r, number: (await admSettings(db)).number });
     }
 
     if (path === 'hero' && m === 'GET') {
@@ -291,6 +375,35 @@ export async function onRequest({ request, env, params }) {
         return J({ ok: true });
       }
       if (m === 'DELETE') { await db.prepare('DELETE FROM teachers WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'admissions') {
+      await ensureAdmissions(db);
+      if (m === 'GET') return J((await db.prepare('SELECT ' + ADM_COLS + ' FROM admissions ORDER BY id DESC LIMIT 1000').all()).results);
+      if (m === 'PUT') {
+        const b = await request.json();
+        if (!ADM_STATUS.includes(b.status)) return err('Invalid status');
+        const now = Date.now(), cur = await db.prepare('SELECT status,paid_at FROM admissions WHERE id=?').bind(rid).first();
+        if (!cur) return err('Not found', 404);
+        const paidAt = b.status === 'paid' ? (cur.paid_at || now) : 0;
+        await db.prepare('UPDATE admissions SET status=?,note=?,updated=?,paid_at=? WHERE id=?').bind(b.status, clean(b.note).slice(0, 300), now, paidAt, rid).run();
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM admissions WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'admission-settings') {
+      await ensureAdmissions(db);
+      if (m === 'GET') return J(await admSettings(db));
+      if (m === 'PUT') {
+        const b = await request.json(), fee = clean(b.fee).replace(/[^0-9]/g, '').slice(0, 6), num = clean(b.number);
+        if (num && !/^[0-9+\- ]{10,20}$/.test(num)) return err('Enter a valid payment number');
+        for (const [k, v] of [['adm_fee', fee], ['adm_pay_number', num]]) {
+          if (v) await db.prepare('INSERT INTO site_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind(k, v).run();
+          else await db.prepare('DELETE FROM site_settings WHERE key=?').bind(k).run();
+        }
+        return J({ ok: true });
+      }
     }
 
     if (res === 'hero-slides') {
