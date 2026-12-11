@@ -98,6 +98,38 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8 FROM (VAL
 }
 const WHY_COLS = "id,title,title_bn,details,details_bn,sort_order,active,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image";
 
+let heroReady = false;
+async function ensureHero(db) {
+  if (heroReady) return;
+  await db.prepare(`CREATE TABLE IF NOT EXISTS hero_slides (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  image TEXT,
+  alt TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  updated INTEGER NOT NULL DEFAULT 0
+)`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT ''
+)`).run();
+  await db.prepare(`INSERT INTO hero_slides (image,alt,sort_order,active,updated)
+SELECT column1,column2,column3,column4,column5 FROM (VALUES
+('/images/slide-1.jpg','SMART LEARNING coaching centre in Gopalganj – admission open for Class 4 to 10',10,1,0),
+('/images/slide-2.jpg','A SMART LEARNING teacher explaining a lesson in class',20,1,0),
+('/images/slide-3.jpg','Students taking weekly and monthly exams',30,1,0),
+('/images/slide-4.jpg','A skilled and trustworthy home tutor guiding a student',40,1,0)
+) WHERE NOT EXISTS (SELECT 1 FROM hero_slides)`).run();
+  heroReady = true;
+}
+const HERO_KEYS = ['eyebrow', 'title', 'text', 'btn_call', 'btn_login', 'btn_fees'].flatMap(k => ['hero_' + k, 'hero_' + k + '_bn']);
+const HERO_COLS = "id,alt,sort_order,active,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image";
+async function heroText(db) {
+  const o = {};
+  for (const r of (await db.prepare('SELECT key,value FROM site_settings').all()).results) if (HERO_KEYS.includes(r.key)) o[r.key] = r.value;
+  return o;
+}
+
 const seg0 = p => p.split('/')[0];
 
 export async function onRequest({ request, env, params }) {
@@ -128,8 +160,13 @@ export async function onRequest({ request, env, params }) {
       return J((await db.prepare('SELECT ' + WHY_COLS + ' FROM why_cards WHERE active=1 ORDER BY sort_order,id').all()).results);
     }
 
-    if ((seg0(path) === 'feature-image' || seg0(path) === 'why-image') && m === 'GET') {
-      const tbl = seg0(path) === 'why-image' ? 'why_cards' : 'features';
+    if (path === 'hero' && m === 'GET') {
+      await ensureHero(db);
+      return J({ slides: (await db.prepare('SELECT ' + HERO_COLS + ' FROM hero_slides WHERE active=1 ORDER BY sort_order,id').all()).results, text: await heroText(db) });
+    }
+
+    if ((seg0(path) === 'feature-image' || seg0(path) === 'why-image' || seg0(path) === 'hero-image') && m === 'GET') {
+      const tbl = seg0(path) === 'why-image' ? 'why_cards' : seg0(path) === 'hero-image' ? 'hero_slides' : 'features';
       const r = await db.prepare('SELECT image FROM ' + tbl + ' WHERE id=?').bind(parseInt(path.split('/')[1])).first();
       const mm = r && r.image && r.image.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
       if (!mm) return new Response('Not found', { status: 404 });
@@ -254,6 +291,41 @@ export async function onRequest({ request, env, params }) {
         return J({ ok: true });
       }
       if (m === 'DELETE') { await db.prepare('DELETE FROM teachers WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'hero-slides') {
+      await ensureHero(db);
+      if (m === 'GET') return J((await db.prepare('SELECT ' + HERO_COLS + ' FROM hero_slides ORDER BY sort_order,id').all()).results);
+      if (m === 'POST' || m === 'PUT') {
+        const b = await request.json();
+        if (b.image && !okImg(b.image)) return err('The image is not valid or is too large');
+        if (m === 'POST' && !b.image) return err('Choose a picture for the slide');
+        const vals = [clean(b.alt).slice(0, 200), parseInt(b.sort_order) || 0, b.active === false ? 0 : 1];
+        const now = Date.now();
+        if (m === 'POST') {
+          await db.prepare('INSERT INTO hero_slides (alt,sort_order,active,image,updated) VALUES (?,?,?,?,?)').bind(...vals, b.image, now).run();
+        } else {
+          await db.prepare('UPDATE hero_slides SET alt=?,sort_order=?,active=?,updated=? WHERE id=?').bind(...vals, now, rid).run();
+          if (b.image) await db.prepare('UPDATE hero_slides SET image=? WHERE id=?').bind(b.image, rid).run();
+        }
+        return J({ ok: true });
+      }
+      if (m === 'DELETE') { await db.prepare('DELETE FROM hero_slides WHERE id=?').bind(rid).run(); return J({ ok: true }); }
+    }
+
+    if (res === 'hero-text') {
+      await ensureHero(db);
+      if (m === 'GET') return J(await heroText(db));
+      if (m === 'PUT') {
+        const b = await request.json(), v = b.values || {};
+        for (const k of HERO_KEYS) {
+          if (!(k in v)) continue;
+          const val = clean(v[k]).slice(0, 600);
+          if (val) await db.prepare('INSERT INTO site_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind(k, val).run();
+          else await db.prepare('DELETE FROM site_settings WHERE key=?').bind(k).run();
+        }
+        return J({ ok: true });
+      }
     }
 
     if (res === 'why') {
