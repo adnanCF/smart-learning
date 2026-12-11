@@ -186,6 +186,106 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Class Six admission exam preparation': 'ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার প্রস্তুতি',
     'Smart, thorough preparation with timed demo exams for the Class Six school admission exam, so students are ready for the school they dream of.': 'ষষ্ঠ শ্রেণিতে স্কুলে ভর্তি পরীক্ষার জন্য স্মার্ট ও পুঙ্খানুপুঙ্খ প্রস্তুতি এবং সময় ধরে ডেমো পরীক্ষা, যাতে শিক্ষার্থীরা স্বপ্নের স্কুলের জন্য প্রস্তুত থাকে।',
     'Special': 'বিশেষ', 'Enlarge picture': 'ছবি বড় করুন',
+    'Admission': 'ভর্তি',
+    'Online Admission': 'অনলাইন ভর্তি',
+    'Fill in the form, choose how you will pay, and download your admission form as a PDF.': 'ফরম পূরণ করুন, পেমেন্টের মাধ্যম বেছে নিন এবং আপনার ভর্তি ফরমটি পিডিএফ আকারে ডাউনলোড করুন।',
+    'Fill the form': 'ফরম পূরণ',
+    'Choose payment': 'পেমেন্ট নির্বাচন',
+    'Download your form': 'ফরম ডাউনলোড',
+    'Admission Form': 'ভর্তি ফরম',
+    'All fields are required. Please check every detail before you submit.': 'সব ঘর পূরণ করা বাধ্যতামূলক। জমা দেওয়ার আগে সব তথ্য ভালোভাবে দেখে নিন।',
+    'Student information': 'শিক্ষার্থীর তথ্য',
+    'Student’s name': 'শিক্ষার্থীর নাম',
+    'Father’s name': 'পিতার নাম',
+    'Mother’s name': 'মাতার নাম',
+    'Class you are applying for': 'যে শ্রেণিতে ভর্তি হতে চান',
+    'School / institution': 'শিক্ষা প্রতিষ্ঠান',
+    'Group (only for Class 9 – 10)': 'বিভাগ নির্বাচন (শুধু নবম – দশম শ্রেণির জন্য)',
+    'Guardian’s mobile number': 'অভিভাবকের মোবাইল নম্বর',
+    'WhatsApp number': 'হোয়াটসঅ্যাপ নম্বর',
+    'Address': 'ঠিকানা',
+    'Student’s full name': 'শিক্ষার্থীর পূর্ণ নাম',
+    'Father’s full name': 'পিতার পূর্ণ নাম',
+    'Mother’s full name': 'মাতার পূর্ণ নাম',
+    'Name of the school or college': 'স্কুল বা কলেজের নাম',
+    'Village / area, post office, upazila, district': 'গ্রাম / এলাকা, ডাকঘর, উপজেলা, জেলা',
+    'Select your class': 'শ্রেণি নির্বাচন করুন',
+    'Arts': 'মানবিক',
+    'Same as the mobile number': 'মোবাইল নম্বরের মতোই',
+    '11 digits, like 01XXXXXXXXX': '১১ সংখ্যা, যেমন 01XXXXXXXXX',
+    'Payment': 'পেমেন্ট',
+    'Choose how you would like to pay the admission fee.': 'ভর্তি ফি কীভাবে পরিশোধ করবেন তা বেছে নিন।',
+    'Online payment': 'অনলাইন পেমেন্ট',
+    'bKash or Nagad – verified by our team': 'বিকাশ বা নগদ – আমাদের টিম যাচাই করবে',
+    'Cash payment': 'নগদ পেমেন্ট',
+    'Pay in person at the coaching centre': 'কোচিং সেন্টারে সরাসরি পরিশোধ করুন',
+    'bKash': 'বিকাশ',
+    'Nagad': 'নগদ',
+    'Send money to this number': 'এই নম্বরে সেন্ড মানি করুন',
+    'Personal number · use “Send Money”': 'পার্সোনাল নম্বর · “সেন্ড মানি” ব্যবহার করুন',
+    'Copy number': 'নম্বর কপি করুন',
+    'Copied!': 'কপি হয়েছে!',
+    'Admission fee': 'ভর্তি ফি',
+    'Open your bKash or Nagad app and choose “Send Money”.': 'আপনার বিকাশ বা নগদ অ্যাপ খুলে “সেন্ড মানি” বেছে নিন।',
+    'Enter the number above and send the admission fee.': 'উপরের নম্বরটি দিয়ে ভর্তি ফি পাঠান।',
+    'Come back here, confirm below, and enter the number you paid from or the Transaction ID (TrxID).': 'এখানে ফিরে এসে নিচে নিশ্চিত করুন এবং যে নম্বর থেকে পাঠিয়েছেন সেটি অথবা ট্রানজেকশন আইডি (TrxID) লিখুন।',
+    'I have sent the money': 'আমি টাকা পাঠিয়েছি',
+    'Your bKash / Nagad number or Transaction ID': 'আপনার বিকাশ / নগদ নম্বর অথবা ট্রানজেকশন আইডি',
+    'Number or TrxID': 'নম্বর অথবা TrxID',
+    'Used only to verify your payment.': 'শুধু আপনার পেমেন্ট যাচাইয়ের জন্য ব্যবহার করা হবে।',
+    'Pay in cash at the coaching centre': 'কোচিং সেন্টারে নগদে পরিশোধ করুন',
+    'Your admission is recorded as soon as you submit this form. The admission fee is collected in person, in cash, at the SMART LEARNING office during class hours. Until the fee is received, your admission form will show the amount as “Due”. Please keep your Application ID with you when you visit.': 'ফরম জমা দেওয়ার সঙ্গে সঙ্গেই আপনার ভর্তি নিবন্ধিত হবে। ভর্তি ফি ক্লাসের সময়ে স্মার্ট লার্নিং অফিসে সরাসরি নগদে গ্রহণ করা হয়। ফি গ্রহণের আগ পর্যন্ত আপনার ভর্তি ফরমে পরিমাণটি “বকেয়া” হিসেবে দেখানো হবে। অফিসে আসার সময় আপনার অ্যাপ্লিকেশন আইডি সঙ্গে রাখুন।',
+    'Submit admission': 'ভর্তি জমা দিন',
+    'Submitting…': 'জমা হচ্ছে…',
+    'By submitting, you confirm that the information above is correct.': 'জমা দেওয়ার মাধ্যমে আপনি নিশ্চিত করছেন যে উপরের তথ্যগুলো সঠিক।',
+    'This field is required': 'এই ঘরটি পূরণ করা আবশ্যক',
+    'Enter a valid 11-digit mobile number, like 01XXXXXXXXX': 'একটি সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন, যেমন 01XXXXXXXXX',
+    'Please choose Science or Arts': 'অনুগ্রহ করে বিজ্ঞান বা মানবিক বিভাগ বেছে নিন',
+    'Please choose a payment option': 'অনুগ্রহ করে একটি পেমেন্ট অপশন বেছে নিন',
+    'Please choose bKash or Nagad': 'অনুগ্রহ করে বিকাশ বা নগদ বেছে নিন',
+    'Please tick the box to confirm you have sent the money': 'টাকা পাঠিয়েছেন তা নিশ্চিত করতে বক্সে টিক দিন',
+    'Please fill in all the required fields.': 'অনুগ্রহ করে সব আবশ্যক ঘর পূরণ করুন।',
+    'We already have an application for this student. Please use “Check status” with your Application ID.': 'এই শিক্ষার্থীর জন্য আমাদের কাছে ইতোমধ্যে একটি আবেদন আছে। অনুগ্রহ করে আপনার অ্যাপ্লিকেশন আইডি দিয়ে “অবস্থা দেখুন” ব্যবহার করুন।',
+    'Too many applications from this number today. Please call us.': 'আজ এই নম্বর থেকে অনেক আবেদন জমা হয়েছে। অনুগ্রহ করে আমাদের কল করুন।',
+    'Something went wrong': 'কিছু একটা সমস্যা হয়েছে',
+    'Already applied?': 'ইতোমধ্যে আবেদন করেছেন?',
+    'Check your admission status or download your form.': 'আপনার ভর্তির অবস্থা দেখুন বা ফরম ডাউনলোড করুন।',
+    'Application ID': 'অ্যাপ্লিকেশন আইডি',
+    'Check status': 'অবস্থা দেখুন',
+    'No application was found with this ID and mobile number.': 'এই আইডি ও মোবাইল নম্বরে কোনো আবেদন পাওয়া যায়নি।',
+    'Payment under verification': 'পেমেন্ট যাচাই চলছে',
+    'Thank you! We have received your admission form and payment details. Our team is verifying your payment. Once it is confirmed, your admission form will be ready to download here.': 'ধন্যবাদ! আমরা আপনার ভর্তি ফরম ও পেমেন্টের তথ্য পেয়েছি। আমাদের টিম আপনার পেমেন্ট যাচাই করছে। নিশ্চিত হওয়ার পর আপনার ভর্তি ফরম এখানে ডাউনলোডের জন্য প্রস্তুত থাকবে।',
+    'Your Application ID': 'আপনার অ্যাপ্লিকেশন আইডি',
+    'Please save this ID. You can return to this page at any time and use “Check status” with this ID and your guardian’s mobile number.': 'অনুগ্রহ করে এই আইডিটি সংরক্ষণ করুন। যেকোনো সময় এই পেজে ফিরে এই আইডি ও অভিভাবকের মোবাইল নম্বর দিয়ে “অবস্থা দেখুন” ব্যবহার করতে পারবেন।',
+    'Refresh status': 'অবস্থা রিফ্রেশ করুন',
+    'This page also refreshes by itself.': 'এই পেজ নিজে থেকেও রিফ্রেশ হয়।',
+    'Still waiting for confirmation.': 'এখনো নিশ্চিতকরণের অপেক্ষায়।',
+    'Questions? Call us on': 'প্রশ্ন থাকলে কল করুন:',
+    'Admission confirmed!': 'ভর্তি নিশ্চিত হয়েছে!',
+    'Your payment has been verified. Welcome to SMART LEARNING!': 'আপনার পেমেন্ট যাচাই করা হয়েছে। স্মার্ট লার্নিংয়ে স্বাগতম!',
+    'Admission recorded!': 'ভর্তি নিবন্ধিত হয়েছে!',
+    'Your admission is recorded. Please pay the admission fee in cash at the coaching centre.': 'আপনার ভর্তি নিবন্ধিত হয়েছে। অনুগ্রহ করে কোচিং সেন্টারে নগদে ভর্তি ফি পরিশোধ করুন।',
+    'Student': 'শিক্ষার্থী',
+    'Date': 'তারিখ',
+    'Completed': 'সম্পন্ন',
+    'Due – pay in cash at the coaching centre': 'বকেয়া – কোচিং সেন্টারে নগদে পরিশোধ করুন',
+    'Download admission form (PDF)': 'ভর্তি ফরম ডাউনলোড (পিডিএফ)',
+    'Preparing PDF…': 'পিডিএফ তৈরি হচ্ছে…',
+    'Print': 'প্রিন্ট',
+    'Back to home': 'হোমে ফিরুন',
+    'Apply for another student': 'আরেকজন শিক্ষার্থীর জন্য আবেদন করুন',
+    'Could not create the PDF. Please use “Print” and choose “Save as PDF”.': 'পিডিএফ তৈরি করা যায়নি। অনুগ্রহ করে “প্রিন্ট” চেপে “Save as PDF” বেছে নিন।',
+    'Payment could not be verified': 'পেমেন্ট যাচাই করা যায়নি',
+    'We could not verify your payment. Please call us so that we can help you complete your admission.': 'আমরা আপনার পেমেন্ট যাচাই করতে পারিনি। ভর্তি সম্পন্ন করতে সাহায্য করার জন্য অনুগ্রহ করে আমাদের কল করুন।',
+    'Note from our team:': 'আমাদের টিমের বার্তা:',
+    'Before you start': 'শুরুর আগে',
+    'Keep the student’s details and the guardian’s mobile number ready.': 'শিক্ষার্থীর তথ্য ও অভিভাবকের মোবাইল নম্বর হাতের কাছে রাখুন।',
+    'Every field must be filled in. The form cannot be submitted with a blank.': 'প্রতিটি ঘর পূরণ করতে হবে। কোনো ঘর ফাঁকা থাকলে ফরম জমা হবে না।',
+    'Choose online payment to see the bKash / Nagad number, send the money, then enter your payment details.': 'অনলাইন পেমেন্ট বেছে নিলে বিকাশ / নগদ নম্বর দেখতে পাবেন; টাকা পাঠিয়ে পেমেন্টের তথ্য লিখুন।',
+    'Choose cash and your admission is recorded at once; pay at the coaching centre.': 'নগদ বেছে নিলে আপনার ভর্তি সঙ্গে সঙ্গে নিবন্ধিত হবে; কোচিং সেন্টারে টাকা পরিশোধ করুন।',
+    'Need help?': 'সাহায্য দরকার?',
+    'Call us': 'আমাদের কল করুন',
+    'Apply online': 'অনলাইনে আবেদন করুন',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
@@ -296,7 +396,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     if (out !== v) n.nodeValue = out;
   }
   function doAttrs(el) {
-    if (skipEl(el)) return;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || (el.closest && el.closest('[data-no-i18n]'))) return;
     let st = astate.get(el); if (!st) astate.set(el, st = {});
     ATTRS.forEach(a => {
       if (!el.hasAttribute(a)) return;
@@ -397,7 +497,7 @@ const SCHEDULE = [
   { c: '10-arts', title: 'Class 10 Arts', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.' }
 ];
 function classSlug(t) { const m = (t || '').trim().match(/^class\s*(\d+)(?:\s+(science|arts))?$/i); return m ? 'class-' + m[1] + (m[2] ? '-' + m[2].toLowerCase() : '') : null; }
-const NAV = [['Home', '/'], ['About Us', 'about'], ['Batch Schedule', 'schedule'], ['Fees', 'fees'], ['Contact', '/#contact']];
+const NAV = [['Home', '/'], ['About Us', 'about'], ['Batch Schedule', 'schedule'], ['Fees', 'fees'], ['Admission', 'admission'], ['Contact', '/#contact']];
 
 function siteInit() {
   const key = h => h === '/' ? 'home' : h.replace(/^\//, '').replace(/\.html$/, '');
@@ -412,10 +512,10 @@ function siteInit() {
   </div></div>
   <nav class="bg-white shadow-sm sticky top-0 z-30"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
     ${logo}
-    <div class="hidden md:flex gap-7 text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'hover:text-brand')).join('')}</div>
-    <div class="flex items-center gap-1.5">${window.SLUI ? SLUI.switchHTML() : ''}<button id="menuBtn" class="md:hidden text-2xl px-1.5" aria-label="Menu">☰</button></div>
+    <div class="hidden lg:flex gap-6 text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'hover:text-brand')).join('')}</div>
+    <div class="flex items-center gap-1.5">${window.SLUI ? SLUI.switchHTML() : ''}<button id="menuBtn" class="lg:hidden text-2xl px-1.5" aria-label="Menu">☰</button></div>
   </div>
-  <div id="mobMenu" class="hidden md:hidden border-t px-4 py-2 flex-col text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'block py-2.5')).join('')}</div></nav>`;
+  <div id="mobMenu" class="hidden lg:hidden border-t px-4 py-2 flex-col text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'block py-2.5')).join('')}</div></nav>`;
   const mb = document.getElementById('menuBtn');
   if (mb) mb.onclick = () => document.getElementById('mobMenu').classList.toggle('hidden');
 

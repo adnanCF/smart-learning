@@ -37,6 +37,7 @@
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="feeplans">Fee Plans</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="features">Class Features</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="admissions">Admissions<span id="admBadge" class="hidden ml-1.5 bg-amber-500 text-white text-xs font-bold rounded-full px-1.5 py-0.5">0</span></button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="hero">Home Banner</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="why">Why Smart Learning</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
@@ -175,6 +176,22 @@
       <div id="ftList" class="space-y-2"></div>
     </section>
 
+    <!-- ADMISSIONS -->
+    <section id="t-admissions" class="tab hidden space-y-4">
+      <form id="asForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3 items-end">
+        <h2 class="sm:col-span-3 font-bold text-lg">Online admission settings</h2>
+        <label class="text-sm text-slate-600">Admission fee (৳) <span class="text-xs">— optional; leave empty to hide the amount</span><input id="as_fee" inputmode="numeric" class="inp mt-1" placeholder="e.g. 500"></label>
+        <label class="text-sm text-slate-600">bKash / Nagad number shown to students<input id="as_number" class="inp mt-1" placeholder="01540-128617"></label>
+        <button class="btn">Save settings</button>
+      </form>
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <div id="admFilters" class="flex flex-wrap gap-2"></div>
+        <input id="admQ" class="inp !w-auto flex-1 min-w-[10rem]" placeholder="Search name, mobile, ID or TrxID">
+        <button id="admCsv" class="border px-3 py-2 rounded-lg font-semibold">Download list (CSV)</button>
+      </div>
+      <div id="admList" class="space-y-3"></div>
+    </section>
+
     <!-- HOME BANNER -->
     <section id="t-hero" class="tab hidden space-y-4">
       <form id="heTextForm" class="bg-white rounded-xl shadow p-4 space-y-3">
@@ -267,13 +284,13 @@ $('fe_year').value = new Date().getFullYear();
 function init() {
   const on = !!localStorage.getItem(K);
   $('login').classList.toggle('hidden', on); $('app').classList.toggle('hidden', !on); $('logout').classList.toggle('hidden', !on);
-  if (on) tab('students');
+  if (on) { tab('students'); refreshAdmBadge(); }
 }
 function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'why') loadWhy(); if (t === 'hero') loadHero(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'why') loadWhy(); if (t === 'hero') loadHero(); if (t === 'admissions') loadAdm(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -380,6 +397,64 @@ $('baForm').addEventListener('submit', e => {
     resetBa(); loadBatches();
   });
 });
+
+/* ---------- online admissions ---------- */
+let ADM = [], admFilter = 'all', admOpen = null;
+const ADM_ST = { pending: ['Payment to verify', 'bg-amber-100 text-amber-800'], admitted: ['Admitted · cash due', 'bg-blue-100 text-blue-800'], paid: ['Paid', 'bg-green-100 text-green-800'], rejected: ['Rejected', 'bg-red-100 text-red-800'] };
+const admPay = a => a.pay_method === 'cash' ? 'Cash at coaching' : (a.pay_method === 'nagad' ? 'Nagad' : 'bKash');
+const admDate = ms => ms ? new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+function badge() { const n = ADM.filter(a => a.status === 'pending').length; $('admBadge').textContent = n; $('admBadge').classList.toggle('hidden', !n); }
+function refreshAdmBadge() { A('admin/admissions').then(l => { ADM = l; badge(); }).catch(() => {}); }
+function loadAdm() {
+  run(async () => {
+    const s = await A('admin/admission-settings'); $('as_fee').value = s.fee || ''; $('as_number').value = s.number || '';
+    ADM = await A('admin/admissions'); drawAdm();
+  });
+}
+function drawAdm() {
+  badge();
+  const cnt = k => k === 'all' ? ADM.length : ADM.filter(a => a.status === k).length;
+  $('admFilters').innerHTML = [['all', 'All'], ['pending', 'To verify'], ['admitted', 'Cash due'], ['paid', 'Paid'], ['rejected', 'Rejected']].map(([k, l]) =>
+    `<button class="px-3 py-2 rounded-lg font-semibold ${admFilter === k ? 'bg-brand text-white' : 'bg-neutral-100 text-neutral-800'}" onclick="admSet('${k}')">${l} (${cnt(k)})</button>`).join('');
+  const q = $('admQ').value.trim().toLowerCase();
+  const list = ADM.filter(a => (admFilter === 'all' || a.status === admFilter) && (!q || [a.name, a.mobile, a.whatsapp, a.ref, a.pay_ref, a.father].join(' ').toLowerCase().includes(q)));
+  $('admList').innerHTML = list.length ? list.map(a => {
+    const [lab, cls] = ADM_ST[a.status] || [a.status, 'bg-neutral-100'], open = admOpen === a.id;
+    const acts = (a.status === 'pending' ? `<button class="btn !py-1.5 !px-3 text-sm" onclick="admAct(${a.id},'paid')">Confirm payment</button><button class="border border-red-300 text-red-600 rounded-lg px-3 py-1.5 text-sm font-semibold" onclick="admAct(${a.id},'rejected')">Reject</button>` : '')
+      + (a.status === 'admitted' ? `<button class="btn !py-1.5 !px-3 text-sm" onclick="admAct(${a.id},'paid')">Mark cash received</button><button class="border border-red-300 text-red-600 rounded-lg px-3 py-1.5 text-sm font-semibold" onclick="admAct(${a.id},'rejected')">Cancel admission</button>` : '')
+      + (a.status === 'paid' ? `<button class="border rounded-lg px-3 py-1.5 text-sm font-semibold" onclick="admAct(${a.id},'${a.pay_method === 'cash' ? 'admitted' : 'pending'}')">Undo payment</button>` : '')
+      + (a.status === 'rejected' ? `<button class="border rounded-lg px-3 py-1.5 text-sm font-semibold" onclick="admAct(${a.id},'${a.pay_method === 'cash' ? 'admitted' : 'pending'}')">Reopen</button>` : '');
+    return `<div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex flex-wrap items-start justify-between gap-2"><div><p class="font-bold text-lg">${esc(a.name)} <span class="text-sm font-semibold text-slate-500">· ${esc(a.class)}</span></p>
+      <p class="text-xs text-slate-500">${esc(a.ref)} · ${admDate(a.created)} · ${esc(admPay(a))}${a.pay_ref ? ' · <b class="text-slate-800">' + esc(a.pay_ref) + '</b>' : ''}${a.fee ? ' · ৳' + a.fee : ''}</p></div>
+      <span class="text-xs font-bold rounded-full px-3 py-1 ${cls}">${lab}</span></div>
+      <div class="mt-3 flex flex-wrap gap-2">${acts}<button class="border rounded-lg px-3 py-1.5 text-sm font-semibold" onclick="admToggle(${a.id})">${open ? 'Hide details' : 'Details'}</button>
+        <button class="text-red-600 text-sm font-semibold px-2" onclick="admDel(${a.id})">Delete</button></div>
+      ${open ? `<div class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm border-t pt-3">
+        <p><b>Father:</b> ${esc(a.father)}</p><p><b>Mother:</b> ${esc(a.mother)}</p><p><b>Institution:</b> ${esc(a.institution)}</p>
+        <p><b>Guardian mobile:</b> <a class="text-brand font-semibold" href="tel:${esc(a.mobile)}">${esc(a.mobile)}</a></p>
+        <p><b>WhatsApp:</b> <a class="text-brand font-semibold" target="_blank" rel="noopener" href="https://wa.me/88${esc(a.whatsapp)}">${esc(a.whatsapp)}</a></p><p class="sm:col-span-2"><b>Address:</b> ${esc(a.address)}</p>
+        ${a.note ? `<p class="sm:col-span-2"><b>Note shown to student:</b> ${esc(a.note)}</p>` : ''}${a.paid_at ? `<p><b>Paid on:</b> ${admDate(a.paid_at)}</p>` : ''}</div>` : ''}</div>`;
+  }).join('') : '<p class="text-slate-500">No admissions here yet.</p>';
+}
+function admSet(k) { admFilter = k; drawAdm(); }
+function admToggle(id) { admOpen = admOpen === id ? null : id; drawAdm(); }
+function admAct(id, status) {
+  let note = '';
+  if (status === 'rejected') { note = prompt('Short note for the student (optional), e.g. “TrxID not found”:') ; if (note === null) return; }
+  else if (!confirm(status === 'paid' ? 'Confirm this payment? The student will get the success page and the PDF will show PAID.' : 'Change this application?')) return;
+  run(async () => { await A('admin/admissions/' + id, { method: 'PUT', body: { status, note } }); ADM = await A('admin/admissions'); drawAdm(); });
+}
+function admDel(id) { if (confirm('Delete this application permanently?')) run(async () => { await A('admin/admissions/' + id, { method: 'DELETE' }); ADM = await A('admin/admissions'); drawAdm(); }); }
+$('admQ').oninput = drawAdm;
+$('asForm').addEventListener('submit', e => { e.preventDefault(); run(async () => { await A('admin/admission-settings', { method: 'PUT', body: { fee: $('as_fee').value, number: $('as_number').value } }); alert('Saved.'); }); });
+$('admCsv').onclick = () => {
+  const cols = [['ref', 'Application ID'], ['name', 'Name'], ['father', 'Father'], ['mother', 'Mother'], ['class', 'Class'], ['institution', 'Institution'], ['mobile', 'Guardian mobile'], ['whatsapp', 'WhatsApp'], ['address', 'Address'], ['pay_method', 'Payment method'], ['pay_ref', 'TrxID / number'], ['status', 'Status'], ['fee', 'Fee']];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [cols.map(c => q(c[1])).join(',')].concat(ADM.map(a => cols.map(c => q(a[c[0]])).join(',') + ',' + q(admDate(a.created))));
+  const blob = new Blob(['\ufeff' + rows[0] + ',"Submitted"\n' + rows.slice(1).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'admissions.csv'; l.click();
+};
 
 /* ---------- home banner ---------- */
 const HERO_FIELDS = [

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="site.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}.faq summary{list-style:none}.faq summary::-webkit-details-marker{display:none}.faq[open] .faq-i{transform:rotate(45deg)}.faq-i{transition:transform .3s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.up{animation:up .7s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opt{display:block;cursor:pointer;border:2px solid #e5e7eb;border-radius:1rem;padding:1rem;background:#fff;transition:border-color .2s,box-shadow .2s,background .2s}
+.opt:hover{border-color:#d4141c}.opt.on{border-color:#d4141c;background:#fff5f5;box-shadow:0 10px 26px -16px rgba(212,20,28,.7)}
+.fld{width:100%;border:1.5px solid #d4d4d4;border-radius:.75rem;padding:.7rem .9rem;background:#fff;font:inherit;color:inherit}
+.fld:focus{outline:none;border-color:#d4141c;box-shadow:0 0 0 3px rgba(212,20,28,.15)}.fld.bad{border-color:#dc2626;background:#fff7f7}
+.err{color:#dc2626;font-size:12px;margin-top:.3rem;min-height:0}.num{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:9999px;background:#d4141c;color:#fff;font-size:12px;font-weight:800;margin-right:.45rem}
+.step{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.4rem .9rem;font-size:13px;font-weight:700}
+.step b{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:9999px;background:#fff;color:#d4141c;font-size:12px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}
+.okc{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}.okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s ease .45s forwards}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}.waitc{animation:pulse2 2s ease-in-out infinite}
+html.dark .opt{background:#19191c;border-color:#2c2c31}html.dark .opt.on{background:rgba(212,20,28,.14);border-color:#d4141c}
+html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .fld.bad{background:#2a1517;border-color:#f87171}html.dark .err{color:#f87171}
+#sheetWrap{position:fixed;left:-10000px;top:0;width:794px;background:#fff}
+@media print{body>*:not(#sheetWrap){display:none!important}#sheetWrap{position:static!important;left:auto!important;width:auto!important}@page{size:A4;margin:0}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.f5{opacity:1}</style></noscript>
+<title>Online Admission – Smart Learning BD, Gopalganj</title>
+<meta name="description" content="Apply online for Class 4 to 10 at Smart Learning BD, Gopalganj. Fill in the admission form, pay by bKash, Nagad or cash, and download your admission form as a PDF.">
+<link rel="canonical" href="https://smartlearningbd.online/admission">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#d4141c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SMART LEARNING"><meta property="og:title" content="Online Admission – Smart Learning BD"><meta property="og:url" content="https://smartlearningbd.online/admission"><meta property="og:image" content="https://smartlearningbd.online/images/slide-1.jpg">
+</head>
+<body class="bg-neutral-50 text-neutral-900">
+<div id="site-header"></div>
+<main>
+<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6">
+  <div class="up relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-neutral-900 via-[#4a0b10] to-brand text-white p-7 sm:p-12">
+    <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10"></div>
+    <p class="text-xs font-bold tracking-[.18em] uppercase text-red-100">Smart Learning BD · Gopalganj</p>
+    <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold leading-tight">Online Admission</h1>
+    <p class="mt-3 max-w-2xl text-red-50">Fill in the form, choose how you will pay, and download your admission form as a PDF.</p>
+    <div class="mt-6 flex flex-wrap gap-2"><span class="step"><b>1</b>Fill the form</span><span class="step"><b>2</b>Choose payment</span><span class="step"><b>3</b>Download your form</span></div>
+  </div>
+</section>
+
+<section class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-8 grid lg:grid-cols-3 gap-6 items-start">
+  <div class="lg:col-span-2 space-y-6">
+
+    <form id="admForm" novalidate class="space-y-6">
+      <div class="bg-white border rounded-3xl p-5 sm:p-8">
+        <h2 class="text-2xl font-extrabold">Admission Form</h2>
+        <p class="mt-1 text-sm text-neutral-600">All fields are required. Please check every detail before you submit.</p>
+        <h3 class="mt-6 font-bold text-brand">Student information</h3>
+        <div class="mt-4 grid sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-2"><label for="a_name" class="font-semibold text-sm flex items-center"><span class="num">1</span>Student’s name</label><input id="a_name" class="fld mt-2" placeholder="Student’s full name" maxlength="80" autocomplete="off"><p class="err" id="e_a_name"></p></div>
+          <div><label for="a_father" class="font-semibold text-sm flex items-center"><span class="num">2</span>Father’s name</label><input id="a_father" class="fld mt-2" placeholder="Father’s full name" maxlength="80" autocomplete="off"><p class="err" id="e_a_father"></p></div>
+          <div><label for="a_mother" class="font-semibold text-sm flex items-center"><span class="num">3</span>Mother’s name</label><input id="a_mother" class="fld mt-2" placeholder="Mother’s full name" maxlength="80" autocomplete="off"><p class="err" id="e_a_mother"></p></div>
+          <div><label for="a_class" class="font-semibold text-sm flex items-center"><span class="num">4</span>Class you are applying for</label><select id="a_class" class="fld mt-2"><option value="">Select your class</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select><p class="err" id="e_a_class"></p></div>
+          <div><label for="a_inst" class="font-semibold text-sm flex items-center"><span class="num">5</span>School / institution</label><input id="a_inst" class="fld mt-2" placeholder="Name of the school or college" maxlength="120" autocomplete="off"><p class="err" id="e_a_inst"></p></div>
+          <div id="grpBox" class="sm:col-span-2 hidden">
+            <p class="font-semibold text-sm flex items-center"><span class="num">★</span>Group (only for Class 9 – 10)</p>
+            <div class="mt-2 grid grid-cols-2 gap-3 max-w-md">
+              <label class="opt !p-3 text-center font-bold"><input type="radio" name="grp" value="Science" class="sr-only">Science</label>
+              <label class="opt !p-3 text-center font-bold"><input type="radio" name="grp" value="Arts" class="sr-only">Arts</label>
+            </div><p class="err" id="e_grp"></p>
+          </div>
+          <div><label for="a_mobile" class="font-semibold text-sm flex items-center"><span class="num">6</span>Guardian’s mobile number</label><input id="a_mobile" type="tel" inputmode="numeric" class="fld mt-2" placeholder="01XXXXXXXXX" maxlength="16" autocomplete="off"><p class="text-xs text-neutral-500 mt-1">11 digits, like 01XXXXXXXXX</p><p class="err" id="e_a_mobile"></p></div>
+          <div><label for="a_wa" class="font-semibold text-sm flex items-center"><span class="num">7</span>WhatsApp number</label><input id="a_wa" type="tel" inputmode="numeric" class="fld mt-2" placeholder="01XXXXXXXXX" maxlength="16" autocomplete="off">
+            <label class="mt-1 flex items-center gap-2 text-xs text-neutral-600"><input type="checkbox" id="a_same" class="w-4 h-4">Same as the mobile number</label><p class="err" id="e_a_wa"></p></div>
+          <div class="sm:col-span-2"><label for="a_addr" class="font-semibold text-sm flex items-center"><span class="num">8</span>Address</label><textarea id="a_addr" rows="3" class="fld mt-2" placeholder="Village / area, post office, upazila, district" maxlength="250"></textarea><p class="err" id="e_a_addr"></p></div>
+        </div>
+        <input type="text" id="a_site" name="website" tabindex="-1" autocomplete="off" class="absolute -left-[9999px] opacity-0 h-0 w-0" aria-hidden="true">
+      </div>
+
+      <div class="bg-white border rounded-3xl p-5 sm:p-8">
+        <h3 class="text-2xl font-extrabold">Payment</h3>
+        <p class="mt-1 text-sm text-neutral-600">Choose how you would like to pay the admission fee.</p>
+        <p id="feeLine" class="hidden mt-3 inline-block bg-red-50 text-brand font-bold rounded-full px-4 py-1.5 text-sm"><span>Admission fee</span>: ৳<span id="feeAmt"></span></p>
+        <div class="mt-5 grid sm:grid-cols-2 gap-4">
+          <label class="opt" id="optOnline"><input type="radio" name="pay" value="online" class="sr-only"><span class="text-3xl">📱</span><span class="block mt-2 font-extrabold">Online payment</span><span class="block text-sm text-neutral-600">bKash or Nagad – verified by our team</span></label>
+          <label class="opt" id="optCash"><input type="radio" name="pay" value="cash" class="sr-only"><span class="text-3xl">💵</span><span class="block mt-2 font-extrabold">Cash payment</span><span class="block text-sm text-neutral-600">Pay in person at the coaching centre</span></label>
+        </div>
+        <p class="err" id="e_pay"></p>
+
+        <div id="panelOnline" class="hidden mt-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3 max-w-md">
+            <label class="opt !p-3 text-center font-bold"><input type="radio" name="gw" value="bkash" class="sr-only">bKash</label>
+            <label class="opt !p-3 text-center font-bold"><input type="radio" name="gw" value="nagad" class="sr-only">Nagad</label>
+          </div><p class="err" id="e_gw"></p>
+          <div class="rounded-2xl border-2 border-dashed border-brand p-5 bg-red-50">
+            <p class="text-sm font-semibold text-neutral-700">Send money to this number</p>
+            <div class="mt-1 flex flex-wrap items-center gap-3"><p id="payNum" class="text-3xl font-extrabold tracking-wide text-brand">01540-128617</p>
+              <button type="button" id="copyNum" class="bg-brand text-white text-sm font-semibold rounded-full px-4 py-2 hover:bg-brand-dark">Copy number</button></div>
+            <p class="mt-1 text-xs text-neutral-600">Personal number · use “Send Money”</p>
+            <ol class="mt-4 space-y-2 text-sm text-neutral-700 list-decimal pl-5">
+              <li>Open your bKash or Nagad app and choose “Send Money”.</li>
+              <li>Enter the number above and send the admission fee.</li>
+              <li>Come back here, confirm below, and enter the number you paid from or the Transaction ID (TrxID).</li>
+            </ol>
+          </div>
+          <label class="flex items-start gap-3 font-semibold text-sm"><input type="checkbox" id="a_sent" class="w-5 h-5 mt-0.5"><span>I have sent the money</span></label><p class="err" id="e_a_sent"></p>
+          <div><label for="a_ref" class="font-semibold text-sm">Your bKash / Nagad number or Transaction ID</label><input id="a_ref" class="fld mt-2" placeholder="Number or TrxID" maxlength="40" autocomplete="off"><p class="text-xs text-neutral-500 mt-1">Used only to verify your payment.</p><p class="err" id="e_a_ref"></p></div>
+        </div>
+
+        <div id="panelCash" class="hidden mt-5 rounded-2xl border bg-neutral-50 p-5">
+          <p class="font-extrabold">Pay in cash at the coaching centre</p>
+          <p class="mt-2 text-sm text-neutral-700">Your admission is recorded as soon as you submit this form. The admission fee is collected in person, in cash, at the SMART LEARNING office during class hours. Until the fee is received, your admission form will show the amount as “Due”. Please keep your Application ID with you when you visit.</p>
+          <p class="mt-3 text-sm font-semibold">📍 <span>Against Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
+        </div>
+
+        <p id="formErr" class="err mt-5 font-semibold text-sm"></p>
+        <button type="submit" id="submitBtn" class="mt-5 w-full sm:w-auto bg-brand hover:bg-brand-dark text-white font-extrabold rounded-full px-8 py-3.5 text-base shadow-lg shadow-red-200">Submit admission</button>
+        <p class="mt-3 text-xs text-neutral-500">By submitting, you confirm that the information above is correct.</p>
+      </div>
+    </form>
+
+    <div id="vPending" class="hidden bg-white border rounded-3xl p-5 sm:p-8 text-center">
+      <div class="waitc mx-auto w-20 h-20 rounded-full bg-amber-100 grid place-items-center text-4xl">⏳</div>
+      <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold">Payment under verification</h2>
+      <p class="mt-3 text-neutral-600 max-w-xl mx-auto">Thank you! We have received your admission form and payment details. Our team is verifying your payment. Once it is confirmed, your admission form will be ready to download here.</p>
+      <div class="mt-6 inline-block rounded-2xl bg-red-50 px-8 py-4"><p class="text-xs font-bold text-neutral-500">Your Application ID</p><p id="pn_ref" class="text-3xl font-extrabold text-brand tracking-widest"></p></div>
+      <p class="mt-4 text-sm text-neutral-600 max-w-xl mx-auto">Please save this ID. You can return to this page at any time and use “Check status” with this ID and your guardian’s mobile number.</p>
+      <p id="pn_wait" class="mt-4 text-sm font-semibold text-amber-700 hidden">Still waiting for confirmation.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3"><button type="button" id="pn_refresh" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">Refresh status</button><a href="tel:01624676835" class="border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand">📞 01624-676835</a></div>
+      <p class="mt-3 text-xs text-neutral-500">This page also refreshes by itself.</p>
+    </div>
+
+    <div id="vDone" class="hidden bg-white border rounded-3xl p-5 sm:p-8 text-center">
+      <svg class="okc mx-auto" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#16a34a"/><path d="M24 43l12 12 24-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="dn_title" class="mt-4 text-2xl sm:text-3xl font-extrabold"></h2>
+      <p id="dn_sub" class="mt-2 text-neutral-600 max-w-xl mx-auto"></p>
+      <div class="mt-6 grid sm:grid-cols-2 gap-3 text-left max-w-xl mx-auto text-sm">
+        <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Student</p><p id="dn_name" class="font-bold"></p></div>
+        <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Class</p><p id="dn_class" class="font-bold"></p></div>
+        <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Application ID</p><p id="dn_ref" class="font-bold text-brand tracking-wider"></p></div>
+        <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Payment</p><p id="dn_pay" class="font-bold"></p></div>
+      </div>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <button type="button" id="dn_pdf" class="bg-brand text-white font-extrabold rounded-full px-7 py-3.5 hover:bg-brand-dark shadow-lg shadow-red-200">Download admission form (PDF)</button>
+        <button type="button" id="dn_print" class="border border-neutral-300 font-semibold rounded-full px-6 py-3.5 hover:border-brand">Print</button>
+      </div>
+      <p id="dn_err" class="err mt-3"></p>
+      <div class="mt-5 flex flex-wrap justify-center gap-4 text-sm font-semibold"><a href="/" class="text-brand hover:underline">Back to home</a><button type="button" class="again text-brand hover:underline">Apply for another student</button></div>
+    </div>
+
+    <div id="vRejected" class="hidden bg-white border rounded-3xl p-5 sm:p-8 text-center">
+      <div class="mx-auto w-20 h-20 rounded-full bg-red-100 grid place-items-center text-4xl">⚠️</div>
+      <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold">Payment could not be verified</h2>
+      <p class="mt-3 text-neutral-600 max-w-xl mx-auto">We could not verify your payment. Please call us so that we can help you complete your admission.</p>
+      <p id="rj_note" class="hidden mt-3 text-sm bg-red-50 rounded-xl p-3 max-w-xl mx-auto"><b>Note from our team:</b> <span id="rj_note_t"></span></p>
+      <p class="mt-4 font-mono text-sm text-neutral-500" id="rj_ref"></p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3"><a href="tel:01624676835" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">📞 01624-676835</a><button type="button" class="again border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand">Apply for another student</button></div>
+    </div>
+
+    <form id="stForm" novalidate class="bg-white border rounded-3xl p-5 sm:p-8">
+      <h3 class="text-xl font-extrabold">Already applied?</h3>
+      <p class="mt-1 text-sm text-neutral-600">Check your admission status or download your form.</p>
+      <div class="mt-4 grid sm:grid-cols-3 gap-3 items-start">
+        <div><input id="s_ref" class="fld uppercase" placeholder="Application ID" maxlength="16" autocomplete="off"></div>
+        <div><input id="s_mob" type="tel" inputmode="numeric" class="fld" placeholder="Guardian’s mobile number" maxlength="16" autocomplete="off"></div>
+        <button class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">Check status</button>
+      </div>
+      <p class="err" id="s_err"></p>
+    </form>
+  </div>
+
+  <aside class="space-y-4 lg:sticky lg:top-24">
+    <div class="bg-white border rounded-3xl p-6">
+      <h3 class="font-extrabold text-lg">Before you start</h3>
+      <ul class="mt-3 space-y-3 text-sm text-neutral-700">
+        <li class="flex gap-2"><span>✅</span><span>Keep the student’s details and the guardian’s mobile number ready.</span></li>
+        <li class="flex gap-2"><span>✅</span><span>Every field must be filled in. The form cannot be submitted with a blank.</span></li>
+        <li class="flex gap-2"><span>📱</span><span>Choose online payment to see the bKash / Nagad number, send the money, then enter your payment details.</span></li>
+        <li class="flex gap-2"><span>💵</span><span>Choose cash and your admission is recorded at once; pay at the coaching centre.</span></li>
+      </ul>
+    </div>
+    <div class="rounded-3xl bg-gradient-to-br from-brand to-[#6e0a10] text-white p-6">
+      <h3 class="font-extrabold text-lg">Need help?</h3>
+      <p class="mt-2 text-sm text-red-50">Call us</p>
+      <p class="mt-1 font-extrabold text-xl">01624-676835</p><p class="font-bold text-red-50">01964-317562</p>
+    </div>
+  </aside>
+</section>
+</main>
+<div id="site-footer"></div>
+<div id="sheetWrap"><div id="sheet"></div></div>
+<script src="app.js"></script>
+<script>
+
+const LS = 'sl_adm', BND = '০১২৩৪৫৬৭৮৯';
+const bnD = s => String(s).replace(/\d/g, d => BND[d]);
+const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+const ORD = { 4: 'চতুর্থ', 5: 'পঞ্চম', 6: 'ষষ্ঠ', 7: 'সপ্তম', 8: 'অষ্টম', 9: 'নবম', 10: 'দশম' };
+const VIEWS = ['admForm', 'vPending', 'vDone', 'vRejected'];
+let INFO = { fee: 0, number: '01540-128617' }, APP = null, poll = null;
+const normMobile = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('880')) d = '0' + d.slice(3); return d; };
+const okMobile = v => /^01[3-9]\d{8}$/.test(normMobile(v));
+const val = id => ($(id).value || '').trim();
+const radio = n => { const r = document.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; };
+const T = (en) => en;   // plain English text; the site translator handles বাং
+
+/* ---------- small helpers ---------- */
+function setErr(id, msg) { const e = $('e_' + id), f = $(id); if (e) e.textContent = msg || ''; if (f) f.classList.toggle('bad', !!msg); }
+function showView(v) { VIEWS.forEach(x => $(x).classList.toggle('hidden', x !== v)); clearInterval(poll); poll = null; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function syncOpts() { document.querySelectorAll('.opt').forEach(o => { const i = o.querySelector('input'); if (i) o.classList.toggle('on', i.checked); }); }
+function money(n) { return '৳' + Number(n).toLocaleString('en-US'); }
+const fmtD = ms => { const d = new Date(ms); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+const fmtBn = ms => { const d = new Date(ms); return bnD(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()] + ' ' + bnD(d.getFullYear()); };
+
+/* ---------- form behaviour ---------- */
+$('a_class').addEventListener('change', () => { const g = ['9', '10'].includes($('a_class').value); $('grpBox').classList.toggle('hidden', !g); if (!g) document.querySelectorAll('input[name=grp]').forEach(r => r.checked = false); syncOpts(); setErr('a_class'); });
+document.querySelectorAll('input[name=pay],input[name=gw],input[name=grp]').forEach(r => r.addEventListener('change', () => {
+  syncOpts();
+  const online = radio('pay') === 'online', cash = radio('pay') === 'cash';
+  $('panelOnline').classList.toggle('hidden', !online); $('panelCash').classList.toggle('hidden', !cash);
+  setErr('pay'); setErr('gw'); setErr('grp');
+}));
+$('a_same').addEventListener('change', () => { if ($('a_same').checked) { $('a_wa').value = $('a_mobile').value; setErr('a_wa'); } });
+$('a_mobile').addEventListener('input', () => { if ($('a_same').checked) $('a_wa').value = $('a_mobile').value; });
+['a_name', 'a_father', 'a_mother', 'a_inst', 'a_mobile', 'a_wa', 'a_addr', 'a_ref', 'a_sent'].forEach(id => $(id).addEventListener('input', () => setErr(id)));
+$('a_sent').addEventListener('change', () => setErr('a_sent'));
+$('copyNum').onclick = async () => {
+  try { await navigator.clipboard.writeText(INFO.number); } catch (e) { const t = document.createElement('textarea'); t.value = INFO.number; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
+  $('copyNum').textContent = 'Copied!'; setTimeout(() => { $('copyNum').textContent = 'Copy number'; }, 1800);
+};
+api('admission-info').then(i => {
+  INFO = i; $('payNum').textContent = i.number;
+  if (i.fee > 0) { $('feeAmt').textContent = Number(i.fee).toLocaleString('en-US'); $('feeLine').classList.remove('hidden'); }
+}).catch(() => {});
+
+function validate() {
+  let first = null; const bad = (id, msg) => { setErr(id, msg); if (!first) first = id; };
+  const REQ = 'This field is required', MOB = 'Enter a valid 11-digit mobile number, like 01XXXXXXXXX';
+  [['a_name'], ['a_father'], ['a_mother'], ['a_class'], ['a_inst'], ['a_addr']].forEach(([id]) => { setErr(id); if (val(id).length < (id === 'a_class' ? 1 : 2)) bad(id, REQ); });
+  ['a_mobile', 'a_wa'].forEach(id => { setErr(id); if (!val(id)) bad(id, REQ); else if (!okMobile(val(id))) bad(id, MOB); });
+  setErr('grp'); if (['9', '10'].includes($('a_class').value) && !radio('grp')) bad('grp', 'Please choose Science or Arts');
+  setErr('pay'); setErr('gw'); setErr('a_sent'); setErr('a_ref');
+  const p = radio('pay');
+  if (!p) bad('pay', 'Please choose a payment option');
+  else if (p === 'online') {
+    if (!radio('gw')) bad('gw', 'Please choose bKash or Nagad');
+    if (!$('a_sent').checked) bad('a_sent', 'Please tick the box to confirm you have sent the money');
+    if (val('a_ref').length < 4) bad('a_ref', REQ);
+  }
+  $('formErr').textContent = first ? 'Please fill in all the required fields.' : '';
+  if (first) { const el = $(first) || $('e_' + first); (el || $('formErr')).scrollIntoView({ behavior: 'smooth', block: 'center' }); if ($(first) && $(first).focus) try { $(first).focus({ preventScroll: true }); } catch (e) {} }
+  return !first;
+}
+$('admForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate()) return;
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'Submitting…';
+  try {
+    const p = radio('pay');
+    const r = await api('admission', { method: 'POST', body: {
+      name: val('a_name'), father: val('a_father'), mother: val('a_mother'), class: $('a_class').value, group: radio('grp'), institution: val('a_inst'),
+      mobile: val('a_mobile'), whatsapp: val('a_wa'), address: val('a_addr'), pay_method: p === 'cash' ? 'cash' : radio('gw'),
+      pay_ref: p === 'cash' ? '' : val('a_ref'), confirmed: p === 'online' ? $('a_sent').checked : false, website: $('a_site').value } });
+    if (!r.ref) { location.reload(); return; }
+    localStorage.setItem(LS, JSON.stringify({ ref: r.ref, mobile: normMobile(val('a_mobile')) }));
+    await lookup(r.ref, val('a_mobile'));
+  } catch (err) { $('formErr').textContent = err.message; }
+  btn.disabled = false; btn.textContent = 'Submit admission';
+});
+
+/* ---------- status / views ---------- */
+async function lookup(ref, mobile, quiet) {
+  const a = await api('admission-status', { method: 'POST', body: { ref, mobile } });
+  APP = a; INFO.number = a.number || INFO.number; render(a, quiet); return a;
+}
+function render(a, quiet) {
+  if (a.status === 'pending') {
+    $('pn_ref').textContent = a.ref; showView('vPending'); $('pn_wait').classList.toggle('hidden', !quiet);
+    poll = setInterval(() => refreshStatus(true), 30000);
+  } else if (a.status === 'rejected') {
+    $('rj_ref').textContent = a.ref; $('rj_note').classList.toggle('hidden', !a.note); $('rj_note_t').textContent = a.note || ''; showView('vRejected');
+  } else {
+    const paid = a.status === 'paid';
+    $('dn_title').textContent = paid ? 'Admission confirmed!' : 'Admission recorded!';
+    $('dn_sub').textContent = paid ? 'Your payment has been verified. Welcome to SMART LEARNING!' : 'Your admission is recorded. Please pay the admission fee in cash at the coaching centre.';
+    $('dn_name').textContent = a.name; $('dn_class').textContent = a.class; $('dn_ref').textContent = a.ref;
+    $('dn_pay').textContent = paid ? 'Completed' : 'Due – pay in cash at the coaching centre';
+    $('dn_pay').className = 'font-bold ' + (paid ? 'text-green-600' : 'text-amber-600');
+    $('dn_err').textContent = ''; showView('vDone');
+  }
+}
+async function refreshStatus(quiet) {
+  const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (!s) return;
+  try { await lookup(s.ref, s.mobile, quiet); } catch (e) { /* keep showing the current view */ }
+}
+$('pn_refresh').onclick = () => refreshStatus(true);
+document.querySelectorAll('.again').forEach(b => b.onclick = () => { localStorage.removeItem(LS); APP = null; $('admForm').reset(); syncOpts(); $('grpBox').classList.add('hidden'); $('panelOnline').classList.add('hidden'); $('panelCash').classList.add('hidden'); showView('admForm'); });
+$('stForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('s_err').textContent = '';
+  const ref = val('s_ref').toUpperCase(), mob = val('s_mob');
+  if (!ref || !okMobile(mob)) { $('s_err').textContent = !ref ? 'This field is required' : 'Enter a valid 11-digit mobile number, like 01XXXXXXXXX'; return; }
+  try { await lookup(ref, mob); localStorage.setItem(LS, JSON.stringify({ ref, mobile: normMobile(mob) })); } catch (err) { $('s_err').textContent = err.message; }
+});
+
+/* ---------- the printable / PDF admission form ---------- */
+function buildSheet(a) {
+  const paid = a.status === 'paid', online = a.pay_method !== 'cash';
+  const m = /^Class (\d+)(?: (Science|Arts))?$/.exec(a.class) || [], n = +m[1], grp = m[2] || '';
+  const bx = on => `<span style="display:inline-block;width:15px;height:15px;border:1.6px solid #222;vertical-align:-3px;margin:0 6px 0 4px;text-align:center;line-height:13px;font-size:13px;font-weight:700">${on ? '✓' : ''}</span>`;
+  const row = (no, label, v) => `<div style="display:flex;align-items:flex-end;gap:8px;margin-top:20px"><div style="white-space:nowrap;font-weight:600">${no}${label}</div><div style="flex:1;border-bottom:1.5px dotted #444;min-height:26px;padding:0 6px 2px;font-weight:600;color:#0b3d91">${esc(v)}</div></div>`;
+  const gw = a.pay_method === 'nagad' ? 'নগদ (Nagad)' : 'বিকাশ (bKash)';
+  const payLines = paid
+    ? `<p style="margin:4px 0">পেমেন্ট: <b style="color:#15803d">সম্পন্ন (Completed)</b></p><p style="margin:4px 0">মাধ্যম: ${online ? 'অনলাইন – ' + gw : 'নগদ (Cash)'}</p>${online ? `<p style="margin:4px 0">ট্রানজেকশন তথ্য: <b>${esc(a.pay_ref)}</b></p>` : ''}<p style="margin:4px 0">পরিশোধের তারিখ: ${fmtBn(a.paid_at || a.updated)}</p>${a.fee > 0 ? `<p style="margin:4px 0">ভর্তি ফি: ${bnD(money(a.fee))}</p>` : ''}`
+    : `<p style="margin:4px 0">পেমেন্ট: <b style="color:#b45309">বকেয়া (Due)</b></p><p style="margin:4px 0">মাধ্যম: নগদ – কোচিং সেন্টারে পরিশোধযোগ্য</p>${a.fee > 0 ? `<p style="margin:4px 0">বকেয়ার পরিমাণ: ${bnD(money(a.fee))}</p>` : ''}<p style="margin:4px 0;font-size:13px;color:#555">অফিসে আসার সময় অ্যাপ্লিকেশন আইডি সঙ্গে রাখুন।</p>`;
+  $('sheet').innerHTML = `<div style="width:794px;box-sizing:border-box;padding:46px 52px 40px;font-family:'Hind Siliguri','Noto Sans Bengali',Manrope,sans-serif;color:#111;font-size:17px;line-height:1.5;background:#fff;position:relative">
+    <div style="border:3px solid #d4141c;border-radius:18px;padding:30px 34px;position:relative">
+      <div style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #d4141c;padding-bottom:14px">
+        <img src="logo.png" alt="" style="width:78px;height:78px;object-fit:contain">
+        <div style="flex:1"><div style="font-size:34px;font-weight:800;letter-spacing:1px;line-height:1.1">SMART <span style="color:#d4141c">LEARNING</span></div>
+          <div style="font-size:14px;color:#444;margin-top:4px">ধাপে ধাপে সফলতা, আমরা আছি প্রতি ধাপে</div>
+          <div style="font-size:14px;color:#444">পাঁচুরিয়া আনসার মাঠের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ</div></div>
+        <div style="text-align:right;font-size:13px;color:#333"><div>অ্যাপ্লিকেশন আইডি</div><div style="font-weight:800;font-size:16px;letter-spacing:1px;color:#d4141c">${esc(a.ref)}</div><div style="margin-top:4px">তারিখ: ${fmtBn(a.created)}</div></div>
+      </div>
+      <div style="text-align:center;margin:20px 0 4px"><span style="display:inline-block;background:#d4141c;color:#fff;font-size:24px;font-weight:700;padding:4px 44px;border-radius:999px">ভর্তি ফরম</span></div>
+      ${row('১. ', 'নাম:', a.name)}${row('২. ', 'পিতার নাম:', a.father)}${row('৩. ', 'মাতার নাম:', a.mother)}${row('৪. ', 'শ্রেণি:', ORD[n] || a.class)}${row('৫. ', 'শিক্ষা প্রতিষ্ঠান:', a.institution)}
+      <div style="margin-top:22px;font-weight:600">শুধুমাত্র নবম - দশম শ্রেণির জন্য বিভাগ নির্বাচন: ${bx(grp === 'Science')}১. বিজ্ঞান &nbsp; ${bx(grp === 'Arts')}২. মানবিক</div>
+      ${row('', 'অভিভাবকের মোবাইল নম্বর:', bnD(a.mobile))}${row('', 'হোয়াটসঅ্যাপ নম্বর:', bnD(a.whatsapp))}${row('', 'ঠিকানা:', a.address)}
+      <div style="margin-top:30px;border:2px solid ${paid ? '#15803d' : '#b45309'};border-radius:14px;padding:14px 20px;position:relative;background:${paid ? '#f0fdf4' : '#fffbeb'}">
+        <div style="font-weight:800;margin-bottom:4px">পেমেন্ট তথ্য</div>${payLines}
+        <div style="position:absolute;right:22px;top:50%;transform:translateY(-50%) rotate(-12deg);border:4px solid ${paid ? '#15803d' : '#b45309'};color:${paid ? '#15803d' : '#b45309'};font-size:30px;font-weight:800;letter-spacing:3px;padding:2px 18px;border-radius:10px;opacity:.85">${paid ? 'PAID' : 'DUE'}</div>
+      </div>
+      <div style="margin-top:26px;border-top:1.5px solid #ddd;padding-top:10px;text-align:center;font-size:13px;color:#444">Facebook : Smart Learning &nbsp;|&nbsp; www.smartlearningbd.online</div>
+    </div></div>`;
+}
+const loadJs = src => new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src && s.dataset.ok)) return res(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.ok = 1; res(); }; s.onerror = () => rej(new Error('load')); document.head.appendChild(s); setTimeout(() => rej(new Error('timeout')), 20000); });
+$('dn_pdf').onclick = async () => {
+  const btn = $('dn_pdf'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing PDF…'; $('dn_err').textContent = '';
+  try {
+    await Promise.all([loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')]);
+    buildSheet(APP);
+    await document.fonts.load('700 18px "Hind Siliguri"'); await document.fonts.load('400 18px "Hind Siliguri"'); await document.fonts.ready;
+    const img = $('sheet').querySelector('img'); if (img && !img.complete) await new Promise(r => { img.onload = img.onerror = r; });
+    const canvas = await html2canvas($('sheet'), { scale: 2, backgroundColor: '#ffffff', useCORS: true, windowWidth: 794,
+      onclone: d => { d.getElementById('sheetWrap').style.cssText = 'position:absolute;left:0;top:0;width:794px;background:#fff'; } });
+    const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+    let w = 210, h = 210 * canvas.height / canvas.width; if (h > 297) { h = 297; w = 297 * canvas.width / canvas.height; }
+    pdf.addImage(canvas.toDataURL('image/jpeg', .95), 'JPEG', (210 - w) / 2, 0, w, h);
+    pdf.save('Smart-Learning-Admission-' + APP.ref + '.pdf');
+  } catch (e) { $('dn_err').textContent = 'Could not create the PDF. Please use “Print” and choose “Save as PDF”.'; }
+  btn.disabled = false; btn.textContent = old;
+};
+$('dn_print').onclick = async () => { buildSheet(APP); try { await document.fonts.ready; } catch (e) {} window.print(); };
+
+/* ---------- start: come back to an earlier application ---------- */
+syncOpts();
+(function () { try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) lookup(s.ref, s.mobile).catch(() => localStorage.removeItem(LS)); } catch (e) {} })();
+
+</script>
+</body>
+</html>
