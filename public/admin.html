@@ -37,6 +37,7 @@
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="feeplans">Fee Plans</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="batches">Schedule</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="features">Class Features</button>
+      <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="hero">Home Banner</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="why">Why Smart Learning</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="teachers">Teachers</button>
       <button class="tabbtn bg-neutral-100 text-neutral-800 px-3 py-2 rounded-lg whitespace-nowrap" data-tab="files">PDF Links</button>
@@ -174,6 +175,28 @@
       <div id="ftList" class="space-y-2"></div>
     </section>
 
+    <!-- HOME BANNER -->
+    <section id="t-hero" class="tab hidden space-y-4">
+      <form id="heTextForm" class="bg-white rounded-xl shadow p-4 space-y-3">
+        <h2 class="font-bold text-lg">Banner texts</h2>
+        <p class="text-xs text-slate-500">The red box under the pictures on the home page. The Bangla boxes are optional and show when a visitor chooses বাং. The three buttons keep their links (phone call, Student Login page, Fees page); only the words change.</p>
+        <div id="heFields" class="space-y-3"></div>
+        <div class="flex flex-wrap gap-2"><button class="btn">Save texts</button><button type="button" id="heReset" class="border px-4 rounded-lg text-sm">Reset all to original texts</button></div>
+      </form>
+      <form id="heSlideForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-2 gap-3">
+        <h2 class="sm:col-span-2 font-bold text-lg" id="heSlideTitle">Add slide picture</h2>
+        <input id="hs_alt" class="inp sm:col-span-2" placeholder="Short description of the picture (for Google and screen readers)" maxlength="200">
+        <input id="hs_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <label class="flex items-center gap-2 text-sm"><input id="hs_active" type="checkbox" class="w-4 h-4" checked> Show on the website</label>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+          <img id="hs_prev" alt="" class="hidden w-48 aspect-video rounded-lg object-cover border">
+          <label class="text-sm text-slate-600">Picture (16:9 landscape, e.g. 1600×900 — it is resized automatically)<input id="hs_image" type="file" accept="image/*" class="block text-xs mt-1"></label>
+        </div>
+        <div class="sm:col-span-2 flex gap-2"><button class="btn" id="hsSave">Add slide</button><button type="button" id="hsCancel" class="hidden border px-4 rounded-lg">Cancel edit</button></div>
+      </form>
+      <div id="heSlides" class="space-y-2"></div>
+    </section>
+
     <!-- WHY SMART LEARNING -->
     <section id="t-why" class="tab hidden space-y-4">
       <form id="whForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-2 gap-3">
@@ -250,7 +273,7 @@ function tab(t) {
   document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden'));
   $('t-' + t).classList.remove('hidden');
   document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'why') loadWhy(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
+  if (t === 'students') loadStudents(); if (t === 'files') loadFiles(); if (t === 'teachers') loadTeachers(); if (t === 'features') loadFeatures(); if (t === 'why') loadWhy(); if (t === 'hero') loadHero(); if (t === 'batches') loadBatches(); if (t === 'feeplans') loadPlans(); if (t === 'notices') loadNotices();
 }
 document.querySelectorAll('.tabbtn').forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -358,6 +381,64 @@ $('baForm').addEventListener('submit', e => {
   });
 });
 
+/* ---------- home banner ---------- */
+const HERO_FIELDS = [
+  ['eyebrow', 'Small line above the heading', 'Smart Learning BD · Coaching Centre in Gopalganj', 0],
+  ['title', 'Main heading', 'Smart people can change the nation.', 0],
+  ['text', 'Paragraph', 'SMART LEARNING is a trusted coaching centre in Gopalganj for Class 4 to 10 – all subjects, regular exams and personal guidance, Saturday to Thursday.', 1],
+  ['btn_call', 'Button 1 words (opens the phone call)', 'Call to admit', 0],
+  ['btn_login', 'Button 2 words (opens the Student Login page)', 'Student Login', 0],
+  ['btn_fees', 'Button 3 words (opens the Fees page)', 'See offer fees', 0]];
+$('heFields').innerHTML = HERO_FIELDS.map(([k, label, , area]) => `<div><p class="text-sm font-semibold text-slate-700 mb-1">${label}</p><div class="grid sm:grid-cols-2 gap-2">
+  ${area ? `<textarea id="ht_${k}" rows="3" class="inp" maxlength="600" placeholder="English"></textarea><textarea id="ht_${k}_bn" rows="3" class="inp" maxlength="600" placeholder="বাংলা (optional)"></textarea>`
+         : `<input id="ht_${k}" class="inp" maxlength="600" placeholder="English"><input id="ht_${k}_bn" class="inp" maxlength="600" placeholder="বাংলা (optional)">`}</div></div>`).join('');
+let HSL = [], hsEditing = null, hsImage = null;
+const heroImgUrl = s => s.image === 'blob' ? '/api/hero-image/' + s.id + '?v=' + (s.updated || 0) : (s.image || '');
+function loadHero() {
+  run(async () => {
+    const t = await A('admin/hero-text');
+    HERO_FIELDS.forEach(([k, , def]) => { $('ht_' + k).value = t['hero_' + k] || def; $('ht_' + k + '_bn').value = t['hero_' + k + '_bn'] || ''; });
+    HSL = await A('admin/hero-slides'); drawHero();
+  });
+}
+function drawHero() {
+  $('heSlides').innerHTML = HSL.length ? HSL.map(s => `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3 ${s.active ? '' : 'opacity-60'}">
+    <img src="${esc(heroImgUrl(s))}" alt="" class="w-28 aspect-video rounded-md object-cover border shrink-0">
+    <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(s.alt || '(no description)')} ${s.active ? '' : '<span class="text-xs bg-slate-500 text-white rounded-full px-2 py-0.5 font-bold">Hidden</span>'}</p><p class="text-xs text-slate-500">order ${s.sort_order}</p></div>
+    <button class="text-brand font-semibold text-sm" onclick="editHs(${s.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delHs(${s.id})">Delete</button></div>`).join('') : '<p class="text-slate-500">No slides — the picture area is hidden on the home page.</p>';
+}
+function resetHs() { hsEditing = null; hsImage = null; $('heSlideForm').reset(); $('hs_active').checked = true; $('hs_prev').classList.add('hidden'); $('heSlideTitle').textContent = 'Add slide picture'; $('hsSave').textContent = 'Add slide'; $('hsCancel').classList.add('hidden'); }
+function editHs(id) {
+  const s = HSL.find(x => x.id === id); resetHs(); hsEditing = id;
+  $('hs_alt').value = s.alt || ''; $('hs_order').value = s.sort_order; $('hs_active').checked = !!s.active;
+  $('hs_prev').src = heroImgUrl(s); $('hs_prev').classList.remove('hidden');
+  $('heSlideTitle').textContent = 'Edit slide'; $('hsSave').textContent = 'Save changes'; $('hsCancel').classList.remove('hidden');
+  window.scrollTo({ top: $('heSlideForm').offsetTop - 80, behavior: 'smooth' });
+}
+function delHs(id) { if (confirm('Delete this slide?')) run(async () => { await A('admin/hero-slides/' + id, { method: 'DELETE' }); loadHero(); }); }
+$('hsCancel').onclick = resetHs;
+$('hs_image').onchange = () => run(async () => { const f = $('hs_image').files[0]; if (f) { hsImage = await readWide(f, 1600, 900); $('hs_prev').src = hsImage; $('hs_prev').classList.remove('hidden'); } });
+$('heSlideForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    if (!hsEditing && !hsImage) throw new Error('Choose a picture for the slide.');
+    const body = { alt: $('hs_alt').value, sort_order: $('hs_order').value, active: $('hs_active').checked, image: hsImage };
+    if (hsEditing) await A('admin/hero-slides/' + hsEditing, { method: 'PUT', body }); else await A('admin/hero-slides', { method: 'POST', body });
+    resetHs(); loadHero();
+  });
+});
+$('heTextForm').addEventListener('submit', e => {
+  e.preventDefault();
+  run(async () => {
+    const values = {};
+    HERO_FIELDS.forEach(([k, , def]) => { const v = $('ht_' + k).value.trim(); values['hero_' + k] = v === def ? '' : v; values['hero_' + k + '_bn'] = $('ht_' + k + '_bn').value.trim(); });
+    await A('admin/hero-text', { method: 'PUT', body: { values } }); alert('Saved.'); loadHero();
+  });
+});
+$('heReset').onclick = () => { if (!confirm('Go back to the original banner texts?')) return; run(async () => {
+  const values = {}; HERO_FIELDS.forEach(([k]) => { values['hero_' + k] = ''; values['hero_' + k + '_bn'] = ''; });
+  await A('admin/hero-text', { method: 'PUT', body: { values } }); loadHero(); }); };
+
 /* ---------- why smart learning cards ---------- */
 let WHYS = [], whEditing = null, whImage = null, whRemove = false;
 const whyImgUrl = w => w.image === 'blob' ? '/api/why-image/' + w.id + '?v=' + (w.updated || 0) : (w.image || '');
@@ -414,7 +495,8 @@ function readWide(file, W = 1000, H = 563) {
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
       c.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-      let u = c.toDataURL('image/webp', .82); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .85);
+      let u = '';
+      for (const q of [.82, .7, .55, .4]) { u = c.toDataURL('image/webp', q); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', q); if (u.length < 850000) break; }
       URL.revokeObjectURL(url); res(u);
     };
     img.onerror = () => rej(new Error('Could not read this image'));

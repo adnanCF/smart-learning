@@ -116,13 +116,13 @@
     <div class="relative overflow-hidden text-white p-6 sm:p-10 lg:flex items-center justify-between gap-8">
       <div class="absolute -right-16 -top-20 w-64 h-64 rounded-full bg-white/10"></div>
       <div class="relative max-w-2xl">
-        <h1><span class="block text-xs font-bold tracking-[.18em] uppercase text-red-100">Smart Learning BD · Coaching Centre in Gopalganj</span> <span class="mt-2 block text-3xl sm:text-5xl font-extrabold leading-tight">Smart people can change the nation.</span></h1>
-        <p class="mt-3 text-red-50">SMART LEARNING is a trusted coaching centre in Gopalganj for Class 4 to 10 – all subjects, regular exams and personal guidance, Saturday to Thursday.</p>
+        <h1><span id="heroEyebrow" class="block text-xs font-bold tracking-[.18em] uppercase text-red-100">Smart Learning BD · Coaching Centre in Gopalganj</span> <span id="heroTitle" class="mt-2 block text-3xl sm:text-5xl font-extrabold leading-tight">Smart people can change the nation.</span></h1>
+        <p id="heroText" class="mt-3 text-red-50">SMART LEARNING is a trusted coaching centre in Gopalganj for Class 4 to 10 – all subjects, regular exams and personal guidance, Saturday to Thursday.</p>
       </div>
       <div class="relative mt-5 lg:mt-0 flex flex-wrap gap-3 text-sm font-semibold shrink-0">
-        <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full hover:bg-amber-100">📞 Call to admit</a>
-        <a href="student.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">Student Login</a>
-        <a href="fees.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">See offer fees</a>
+        <a href="tel:01624676835" class="bg-white text-brand px-5 py-3 rounded-full hover:bg-amber-100">📞 <span id="heroCall">Call to admit</span></a>
+        <a id="heroLogin" href="student.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">Student Login</a>
+        <a id="heroFees" href="fees.html" class="border border-white/60 px-5 py-3 rounded-full hover:bg-white/10">See offer fees</a>
       </div>
     </div>
   </div>
@@ -310,25 +310,48 @@ api('notices').then(n => {
     </article>`).join('') : '<p class="text-neutral-500">No notices right now.</p>';
 }).catch(() => { $('noticeList').innerHTML = '<p class="text-red-600">Could not load notices.</p>'; });
 
-/* ---------- slider ---------- */
+/* ---------- slider (pictures and texts editable in the admin panel) ---------- */
 (function () {
-  const slides = [...document.querySelectorAll('#slider .slide')], dots = $('dots');
-  let i = 0, timer;
-  dots.innerHTML = slides.map((_, k) => `<button data-i="${k}" aria-label="Go to slide ${k + 1}"></button>`).join('');
+  const sl = $('slider'), dots = $('dots');
+  let slides = [], i = 0, timer;
   function show(n) {
+    if (!slides.length) return;
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
     dots.querySelectorAll('button').forEach((d, k) => d.className = 'h-2.5 rounded-full transition-all ' + (k === i ? 'w-8 bg-white' : 'w-2.5 bg-white/55'));
   }
-  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 5500); };
+  const play = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => show(i + 1), 5500); };
+  function collect() {
+    slides = [...sl.querySelectorAll('.slide')];
+    dots.innerHTML = slides.map((_, k) => `<button data-i="${k}" aria-label="Go to slide ${k + 1}"></button>`).join('');
+    [$('prev'), $('next'), dots].forEach(e => e.classList.toggle('hidden', slides.length < 2));
+    sl.classList.toggle('hidden', !slides.length);
+    show(0); play();
+  }
   $('prev').onclick = () => { show(i - 1); play(); };
   $('next').onclick = () => { show(i + 1); play(); };
   dots.onclick = e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); play(); } };
-  const sl = $('slider'); let x0 = null;
+  let x0 = null;
   sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
   sl.addEventListener('mouseenter', () => clearInterval(timer)); sl.addEventListener('mouseleave', play);
-  show(0); play();
+  collect();
+  const sig = l => l.map(s => s.id + ':' + (s.updated || 0)).join(',');
+  const HERO_IDS = { eyebrow: 'heroEyebrow', title: 'heroTitle', text: 'heroText', btn_call: 'heroCall', btn_login: 'heroLogin', btn_fees: 'heroFees' };
+  api('hero').then(h => {
+    if (sig(h.slides) !== '1:0,2:0,3:0,4:0') {
+      sl.querySelectorAll('.slide').forEach(s => s.remove());
+      const anchor = sl.querySelector('.bg-gradient-to-t');
+      h.slides.forEach((s, k) => anchor.insertAdjacentHTML('beforebegin', `<div class="slide absolute inset-0"><img src="${esc(s.image === 'blob' ? '/api/hero-image/' + s.id + '?v=' + (s.updated || 0) : s.image)}" alt="${esc(s.alt)}" width="1600" height="900" class="w-full h-full object-cover"${k ? ' loading="lazy"' : ''}></div>`));
+      collect();
+    }
+    for (const [k, id] of Object.entries(HERO_IDS)) {
+      const en = h.text['hero_' + k], bn = h.text['hero_' + k + '_bn'], el = $(id);
+      if (!el || (!en && !bn)) continue;
+      if (bn) { el.classList.add('has-bn'); el.innerHTML = `<span class="fen">${esc(en || el.textContent)}</span><span class="fbn">${esc(bn)}</span>`; }
+      else el.textContent = en;
+    }
+  }).catch(() => {});
 })();
 
 /* ---------- admission: fees of every class, one by one ---------- */
