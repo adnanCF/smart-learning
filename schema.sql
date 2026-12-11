@@ -170,3 +170,24 @@ SELECT column1,column2,column3,column4,column5 FROM (VALUES
 ('/images/slide-3.jpg','Students taking weekly and monthly exams',30,1,0),
 ('/images/slide-4.jpg','A skilled and trustworthy home tutor guiding a student',40,1,0)
 ) WHERE NOT EXISTS (SELECT 1 FROM hero_slides);
+
+CREATE TABLE IF NOT EXISTS admissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ref TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  father TEXT NOT NULL,
+  mother TEXT NOT NULL,
+  class TEXT NOT NULL,
+  institution TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  whatsapp TEXT NOT NULL,
+  address TEXT NOT NULL,
+  pay_method TEXT NOT NULL,
+  pay_ref TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL,
+  fee INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL,
+  paid_at INTEGER NOT NULL DEFAULT 0
+);
