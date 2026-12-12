@@ -1,4 +1,22 @@
 tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#d4141c', dark: '#a80f16' } }, fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] } } } };
+
+/* ===== icon set: one consistent outline family (24 grid, 1.5 stroke, round caps) used instead of emoji ===== */
+const IC = n => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const EMOJI_ICON = {"📞": "phone", "📝": "form", "🏠": "home", "💻": "laptop", "👨‍👩‍👧": "users", "🕒": "clock", "📅": "calendar", "📚": "book-open", "🏆": "trophy", "📍": "map-pin", "🏫": "school", "✉️": "mail", "✉": "mail", "📱": "smartphone", "💵": "banknote", "✅": "check-circle", "🎯": "target", "🌟": "star", "💳": "credit-card", "⏳": "hourglass", "⚠️": "alert-triangle", "⚠": "alert-triangle", "✨": "sparkle"};
+const ICON_NAMES = ["phone", "form", "mail", "map-pin", "smartphone", "banknote", "credit-card", "book-open", "laptop", "users", "home", "school", "trophy", "target", "star", "sparkle", "graduation-cap", "lightbulb", "award", "trending-up", "shield-check", "heart", "message", "pencil", "clock", "calendar", "hourglass", "check-circle", "check", "alert-triangle", "sun", "moon", "menu", "x", "expand"];
+const featIconName = v => ICON_NAMES.includes(v) ? v : (EMOJI_ICON[v] || '');
+const featIcon = v => { const n = featIconName(v); return n ? IC(n) : String(v || '').replace(/[<>&"]/g, ''); };
+(function () {
+  const st = document.createElement('style'); st.id = 'sl-ic-css';
+  st.textContent = '.ic{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}'
+    + '.f5-badge .ic{width:1.35rem;height:1.35rem;color:#d4141c;vertical-align:0}.f5-big .ic{width:4.4rem;height:4.4rem;color:#d4141c;stroke-width:1.25;vertical-align:0}.f5-tag .ic{width:12px;height:12px;vertical-align:-2px}';
+  (document.head || document.documentElement).appendChild(st);
+  const sp = document.createElement('div');
+  sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  sp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.6 3.5h2.5l1.4 3.7-1.8 1.3a11.6 11.6 0 0 0 5.4 5.4l1.3-1.8 3.7 1.4v2.5a2 2 0 0 1-2.1 2C10.6 17.6 6.4 13.4 5.6 5.6a2 2 0 0 1 2-2.1z"/></symbol><symbol id="i-form" viewBox="0 0 24 24"><path d="M14 3.5H7.5a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7.5 20.5h4M14 3.5 18 7.5V10M14 3.5V7.5H18M9 11.5h5M9 15h2.5"/><path d="m13.5 20.5.5-2.6 5.4-5.4a1.3 1.3 0 0 1 1.9 1.9l-5.4 5.4z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 20.5s-6-5.2-6-10.2a6 6 0 0 1 12 0c0 5-6 10.2-6 10.2z"/><circle cx="12" cy="10.3" r="2.2"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M6.5 15h3.5"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6.5C10.2 5.2 7.4 4.6 4 5v13c3.4-.4 6.2.2 8 1.5 1.8-1.3 4.6-1.9 8-1.5V5c-3.4-.4-6.2.2-8 1.5zM12 6.5v13"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M3 19h18"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-6.5 8 6.5M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/></symbol><symbol id="i-school" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4l8.5 5.5zM5.5 9.5v11M18.5 9.5v11M3.5 20.5h17M10 20.5V16h4v4.5M12 12.3h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.2a4 4 0 0 1-8 0zM8 6H5v1.5a3 3 0 0 0 3 3M16 6h3v1.5a3 3 0 0 1-3 3M12 13.2V17M9 20h6M10.5 17h3V20"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 4.5c.6 3.6 2 5 5.5 5.5-3.5.5-4.9 1.9-5.5 5.5-.6-3.6-2-5-5.5-5.5C8 9.5 9.4 8.1 10 4.5zM18.5 14.5c.3 1.8 1 2.5 2.5 2.8-1.5.3-2.2 1-2.5 2.7-.3-1.7-1-2.4-2.5-2.7 1.5-.3 2.2-1 2.5-2.8z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5zM6.5 11.5v4.5c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.5M21.5 9.5V15"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9.5 17.5h5M10.5 20.5h3M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5.9 1.2.9 2v.2h5v-.2c0-.8.3-1.5.9-2A5.5 5.5 0 0 0 12 3.5z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.5 6.2 4.5-2.3 4.5 2.3-1.5-6.2"/></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M3.5 17 9.5 11l3.5 3.5L20.5 7M15 7h5.5v5.5"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6zM9 12l2.2 2.2L15.2 10"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16v11H12l-4.5 3.5v-3.5H4z"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4.5 19.5.8-3.8L16.5 4.5a2 2 0 0 1 3 3L8.3 18.7zM14.5 6.5l3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.2 4 5 4 8.5s-4 4.3-4 8.5M16 3.5c0 4.2-4 5-4 8.5s4 4.3 4 8.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.4 2.4 5-5.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18zM12 10v4.3M12 17h.01"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol></svg>';
+  const put = () => (document.body || document.documentElement).insertBefore(sp, (document.body || document.documentElement).firstChild);
+  document.body ? put() : document.addEventListener('DOMContentLoaded', put);
+})();
 /* ===================== SL-UI: dark/light theme + EN/বাং language ===================== */
 (function () {
   if (/\/admin(\.html)?\/?$/.test(location.pathname)) return;           // staff panel stays English + light
@@ -461,7 +479,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     document.querySelectorAll('[data-lang-toggle]').forEach(b => { b.textContent = lang === 'bn' ? 'EN' : 'বাং'; b.setAttribute('aria-label', lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'); });
     const dark = isDark();
     document.querySelectorAll('[data-theme-btn]').forEach(b => {
-      b.textContent = dark ? '☀️' : '🌙';
+      b.innerHTML = IC(dark ? 'sun' : 'moon');
       const t = lang === 'bn' ? (dark ? 'লাইট মোডে যান' : 'ডার্ক মোডে যান') : (dark ? 'Switch to light mode' : 'Switch to dark mode');
       b.setAttribute('aria-label', t); b.title = t;
     });
@@ -512,13 +530,13 @@ function siteInit() {
   const hd = document.getElementById('site-header');
   if (hd) hd.innerHTML = `
   <div class="bg-neutral-50 border-b"><div class="max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 py-2 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-1.5 bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm"><span class="hidden min-[400px]:inline">📞</span><a href="tel:${SITE.phone1.replace(/-/g, '')}" class="hover:underline">${SITE.phone1}</a><span class="opacity-60">|</span><a href="tel:${SITE.phone2.replace(/-/g, '')}" class="hover:underline">${SITE.phone2}</a></div>
+    <div class="flex items-center gap-1.5 bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm"><span class="hidden min-[400px]:inline">${IC('phone')}</span><a href="tel:${SITE.phone1.replace(/-/g, '')}" class="hover:underline">${SITE.phone1}</a><span class="opacity-60">|</span><a href="tel:${SITE.phone2.replace(/-/g, '')}" class="hover:underline">${SITE.phone2}</a></div>
     <a href="student" class="bg-brand text-white font-semibold rounded-full px-2.5 sm:px-4 py-1.5 whitespace-nowrap text-[11px] min-[400px]:text-xs sm:text-sm hover:bg-brand-dark">Student Login</a>
   </div></div>
   <nav class="bg-white shadow-sm sticky top-0 z-30"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
     ${logo}
     <div class="hidden lg:flex gap-6 text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'hover:text-brand')).join('')}</div>
-    <div class="flex items-center gap-1.5">${window.SLUI ? SLUI.switchHTML() : ''}<button id="menuBtn" class="lg:hidden text-2xl px-1.5" aria-label="Menu">☰</button></div>
+    <div class="flex items-center gap-1.5">${window.SLUI ? SLUI.switchHTML() : ''}<button id="menuBtn" class="lg:hidden text-2xl px-1.5" aria-label="Menu">${IC('menu')}</button></div>
   </div>
   <div id="mobMenu" class="hidden lg:hidden border-t px-4 py-2 flex-col text-sm font-semibold">${NAV.map(([n, h]) => link(n, h, 'block py-2.5')).join('')}</div></nav>`;
   const mb = document.getElementById('menuBtn');
@@ -532,7 +550,7 @@ function siteInit() {
     <div><h3 class="font-bold mb-3">Useful links</h3><div class="space-y-2 text-neutral-600">${NAV.map(([n, h]) => `<a href="${h}" class="block hover:text-brand">${n}</a>`).join('')}<a href="student" class="block hover:text-brand">Student Login</a></div></div>
     <div><h3 class="font-bold mb-3">Classes</h3><div id="ftClasses" class="flex flex-wrap gap-2 text-neutral-600">${SCHEDULE.map(x => `<a href="class-${x.c}" class="border rounded-full px-3 py-1 hover:border-brand hover:text-brand">${x.title}</a>`).join('')}</div></div>
     <div><h3 class="font-bold mb-3">Contact</h3><div class="space-y-2 text-neutral-600">
-      <p>📞 ${SITE.phone1}, ${SITE.phone2}</p><p>✉️ ${SITE.email}</p><p>📍 ${SITE.address}</p></div></div>
+      <p>${IC('phone')} ${SITE.phone1}, ${SITE.phone2}</p><p>${IC('mail')} ${SITE.email}</p><p>${IC('map-pin')} ${SITE.address}</p></div></div>
   </div><div class="border-t"><div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-3 text-xs text-neutral-500"><p>© ${new Date().getFullYear()} SMART LEARNING (Smart Learning BD) – Coaching Centre in Gopalganj. স্মার্ট লার্নিং কোচিং সেন্টার, গোপালগঞ্জ।</p><a href="admin" class="font-semibold whitespace-nowrap shrink-0 hover:text-brand">Admin Login</a></div></div></footer>`;
 }
 
@@ -543,8 +561,8 @@ function featLabelBn(k) { const m = String(k).match(/^(\d+)(?:-(science|arts))?$
 function featCard(f, i, key) {
   const L = featLabel(key), LB = featLabelBn(key), fill = (s, b) => String(s || '').replace(/\{class\}/gi, b ? LB : L);
   const two = (en, bn, cls) => bn ? `<p class="${cls} has-bn"><span class="fen">${esc(fill(en))}</span><span class="fbn">${esc(fill(bn, 1))}</span></p>` : `<p class="${cls}">${esc(fill(en))}</p>`;
-  const ks = String(f.classes).split(','), tag = f.special ? `<span class="f5-tag">${esc(f.classes !== 'all' && ks.length === 1 ? '✨ ' + featLabel(ks[0]) + ' special' : '✨ Special')}</span>` : '';
-  const src = featImg(f), e = esc(f.emoji || '✨');
+  const ks = String(f.classes).split(','), tag = f.special ? `<span class="f5-tag">${IC('sparkle')} ${esc(f.classes !== 'all' && ks.length === 1 ? featLabel(ks[0]) + ' special' : 'Special')}</span>` : '';
+  const src = featImg(f), e = featIcon(f.emoji || 'sparkle');
   const top = src
     ? `<button type="button" class="f5-img relative block w-full overflow-hidden" data-full="${esc(src)}" aria-label="Enlarge picture"><img src="${esc(src)}"${/-1000\.webp$/.test(src) ? ` srcset="${esc(src.replace('-1000.webp', '-500.webp'))} 500w, ${esc(src)} 1000w" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"` : ''} width="1000" height="563" loading="lazy" decoding="async" alt="${esc(fill(f.title))}"><span class="f5-badge" aria-hidden="true">${e}</span>${tag}</button>`
     : `<div class="f5-img f5-noimg relative block w-full overflow-hidden"><span class="f5-big" aria-hidden="true">${e}</span>${tag}</div>`;
@@ -573,7 +591,7 @@ async function initFeatures() {
     const b = e.target.closest && e.target.closest('.f5-img[data-full]'); if (!b) return;
     close(); lb = document.createElement('div');
     lb.className = 'fixed inset-0 z-[70] bg-black/85 grid place-items-center p-4'; lb.style.animation = 'f5in .3s ease';
-    lb.innerHTML = '<img src="' + b.dataset.full + '" alt="" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl"><button type="button" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-brand text-2xl font-bold">×</button>';
+    lb.innerHTML = '<img src="' + b.dataset.full + '" alt="" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl"><button type="button" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-brand text-xl font-bold">' + IC('x') + '</button>';
     lb.onclick = close; document.body.appendChild(lb);
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });

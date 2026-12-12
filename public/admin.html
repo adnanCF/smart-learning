@@ -160,11 +160,9 @@
           <p class="text-sm font-semibold text-slate-700 mb-1">Show this feature on</p>
           <div id="ft_classes" class="flex flex-wrap gap-2 text-sm"></div>
         </div>
-        <label class="flex items-center gap-2 text-sm"><input id="ft_special" type="checkbox" class="w-4 h-4"> Mark as <b>special</b> (shows a “✨ Special” tag; for one class it shows “✨ Class 5 special”)</label>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="ft_emoji" class="inp" placeholder="Icon (emoji, e.g. 🏆)" maxlength="8" value="✨">
-          <input id="ft_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
-        </div>
+        <label class="flex items-center gap-2 text-sm"><input id="ft_special" type="checkbox" class="w-4 h-4"> Mark as <b>special</b> (shows a “Special” tag; for one class it shows “Class 5 special”)</label>
+        <input id="ft_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
+        <div class="sm:col-span-2"><p class="text-sm font-semibold text-slate-700 mb-1">Icon</p><input type="hidden" id="ft_emoji" value="sparkle"><div id="ft_icons" class="flex flex-wrap gap-1.5"></div></div>
         <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
           <img id="ft_prev" alt="" class="hidden w-40 aspect-video rounded-lg object-cover border">
           <label class="text-sm text-slate-600">Picture (16:9 looks best — it is resized automatically)<input id="ft_image" type="file" accept="image/*" class="block text-xs mt-1"></label>
@@ -576,6 +574,13 @@ let FEATS = [], ftEditing = null, ftImage = null, ftRemove = false;
 $('ft_classes').innerHTML = `<label class="flex items-center gap-1.5 border rounded-full px-3 py-1.5 bg-red-50 font-semibold"><input type="checkbox" id="ftc_all" checked> All classes</label>` +
   FEAT_CLASSES.map(([k, l]) => `<label class="flex items-center gap-1.5 border rounded-full px-3 py-1.5"><input type="checkbox" class="ftc" value="${k}" disabled> ${l}</label>`).join('');
 $('ft_filter').innerHTML = '<option value="">All classes</option>' + FEAT_CLASSES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+const FEAT_ICONS = ['trophy', 'school', 'form', 'laptop', 'users', 'home', 'book-open', 'target', 'star', 'sparkle', 'graduation-cap', 'lightbulb', 'award', 'trending-up', 'shield-check', 'heart', 'message', 'pencil', 'clock', 'calendar', 'check-circle', 'banknote', 'credit-card', 'mail', 'map-pin', 'phone', 'smartphone', 'hourglass'];
+function drawIconPicker() {
+  const cur = featIconName($('ft_emoji').value) || 'sparkle';
+  $('ft_icons').innerHTML = FEAT_ICONS.map(n => `<button type="button" data-n="${n}" title="${n}" class="w-11 h-11 grid place-items-center rounded-lg border text-xl ${n === cur ? 'bg-brand text-white border-brand' : 'bg-white text-slate-700'}">${IC(n)}</button>`).join('');
+}
+$('ft_icons').onclick = e => { const b = e.target.closest('button'); if (b) { $('ft_emoji').value = b.dataset.n; drawIconPicker(); } };
+drawIconPicker();
 $('ftc_all').onchange = () => { document.querySelectorAll('.ftc').forEach(c => { c.disabled = $('ftc_all').checked; if ($('ftc_all').checked) c.checked = false; }); };
 $('ft_filter').onchange = drawFeatures;
 function readWide(file, W = 1000, H = 563) {
@@ -604,21 +609,21 @@ function drawFeatures() {
   $('ftList').innerHTML = list.length ? list.map(f => {
     const img = featImg(f);
     return `<div class="bg-white rounded-lg shadow-sm p-3 flex items-center gap-3">
-      ${img ? `<img src="${esc(img)}" alt="" class="w-24 aspect-video rounded-md object-cover border shrink-0">` : `<div class="w-24 aspect-video rounded-md bg-red-50 grid place-items-center text-3xl shrink-0">${esc(f.emoji)}</div>`}
-      <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(f.title)} ${f.special ? '<span class="text-xs bg-amber-500 text-white rounded-full px-2 py-0.5 font-bold">✨ Special</span>' : ''}</p>
+      ${img ? `<img src="${esc(img)}" alt="" class="w-24 aspect-video rounded-md object-cover border shrink-0">` : `<div class="w-24 aspect-video rounded-md bg-red-50 text-brand grid place-items-center text-3xl shrink-0">${featIcon(f.emoji)}</div>`}
+      <div class="min-w-0 flex-1"><p class="font-semibold truncate">${esc(f.title)} ${f.special ? '<span class="text-xs bg-amber-500 text-white rounded-full px-2 py-0.5 font-bold">Special</span>' : ''}</p>
       <p class="text-xs text-slate-500 truncate">${esc(featSummary(f))} · order ${f.sort_order}</p></div>
       <button class="text-brand font-semibold text-sm" onclick="editFt(${f.id})">Edit</button><button class="text-red-600 font-semibold text-sm" onclick="delFt(${f.id})">Delete</button></div>`;
   }).join('') : '<p class="text-slate-500">No features for this selection.</p>';
 }
 function resetFt() {
-  ftEditing = null; ftImage = null; ftRemove = false; $('ftForm').reset(); $('ft_emoji').value = '✨';
+  ftEditing = null; ftImage = null; ftRemove = false; $('ftForm').reset(); $('ft_emoji').value = 'sparkle'; drawIconPicker();
   $('ftc_all').checked = true; $('ftc_all').onchange(); $('ft_prev').classList.add('hidden'); $('ft_rmimg').classList.add('hidden');
   $('ftTitle').textContent = 'Add feature'; $('ftSave').textContent = 'Add feature'; $('ftCancel').classList.add('hidden');
 }
 function editFt(id) {
   const f = FEATS.find(x => x.id === id); resetFt(); ftEditing = id;
   $('ft_title').value = f.title; $('ft_title_bn').value = f.title_bn || ''; $('ft_details').value = f.details || ''; $('ft_details_bn').value = f.details_bn || '';
-  $('ft_emoji').value = f.emoji || '✨'; $('ft_order').value = f.sort_order; $('ft_special').checked = !!f.special;
+  $('ft_emoji').value = featIconName(f.emoji) || 'sparkle'; drawIconPicker(); $('ft_order').value = f.sort_order; $('ft_special').checked = !!f.special;
   const all = f.classes === 'all'; $('ftc_all').checked = all; $('ftc_all').onchange();
   if (!all) document.querySelectorAll('.ftc').forEach(c => c.checked = f.classes.split(',').includes(c.value));
   const img = featImg(f); if (img) { $('ft_prev').src = img; $('ft_prev').classList.remove('hidden'); $('ft_rmimg').classList.remove('hidden'); }

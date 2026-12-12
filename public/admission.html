@@ -81,11 +81,11 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
         <h3 class="text-2xl font-extrabold">Payment</h3>
         <p class="mt-1 text-sm text-neutral-600">Choose how you would like to pay the admission fee.</p>
         <div id="feeBox" class="hidden mt-4 rounded-2xl bg-red-50 border border-red-200 px-5 py-4 flex items-center justify-between gap-3">
-          <div><p id="feeFor" class="text-sm font-bold text-neutral-600">Admission fee</p><p class="text-4xl font-extrabold text-brand">৳<span id="feeAmt">0</span></p></div><span class="text-4xl" aria-hidden="true">💳</span></div>
+          <div><p id="feeFor" class="text-sm font-bold text-neutral-600">Admission fee</p><p class="text-4xl font-extrabold text-brand">৳<span id="feeAmt">0</span></p></div><span class="text-4xl text-brand" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-credit-card"/></svg></span></div>
         <p id="feeHint" class="hidden mt-4 text-sm font-semibold text-amber-700 bg-amber-50 rounded-xl px-4 py-3">Select your class above to see the amount to pay.</p>
         <div class="mt-5 grid sm:grid-cols-2 gap-4">
-          <label class="opt" id="optOnline"><input type="radio" name="pay" value="online" class="sr-only"><span class="text-3xl">📱</span><span class="block mt-2 font-extrabold">Online payment</span><span class="block text-sm text-neutral-600">bKash or Nagad – verified by our team</span></label>
-          <label class="opt" id="optCash"><input type="radio" name="pay" value="cash" class="sr-only"><span class="text-3xl">💵</span><span class="block mt-2 font-extrabold">Cash payment</span><span class="block text-sm text-neutral-600">Pay in person at the coaching centre</span></label>
+          <label class="opt" id="optOnline"><input type="radio" name="pay" value="online" class="sr-only"><span class="text-3xl text-brand"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><span class="block mt-2 font-extrabold">Online payment</span><span class="block text-sm text-neutral-600">bKash or Nagad – verified by our team</span></label>
+          <label class="opt" id="optCash"><input type="radio" name="pay" value="cash" class="sr-only"><span class="text-3xl text-brand"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></span><span class="block mt-2 font-extrabold">Cash payment</span><span class="block text-sm text-neutral-600">Pay in person at the coaching centre</span></label>
         </div>
         <p class="err" id="e_pay"></p>
 
@@ -114,7 +114,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
           <p class="font-extrabold">Pay in cash at the coaching centre</p>
           <p class="mt-2 text-sm text-neutral-700">Your admission is recorded as soon as you submit this form. The admission fee is collected in person, in cash, at the SMART LEARNING office during class hours. Until the fee is received, your admission form will show the amount as “Due”. Please keep your Application ID with you when you visit.</p>
           <p id="cashAmt" class="hidden mt-3 text-lg font-extrabold"><span>Amount to pay in cash</span>: ৳<span id="cashAmtV"></span></p>
-          <p class="mt-3 text-sm font-semibold">📍 <span>Opposite Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
+          <p class="mt-3 text-sm font-semibold"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> <span>Opposite Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
         </div>
 
         <p id="formErr" class="err mt-5 font-semibold text-sm"></p>
@@ -124,13 +124,13 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
     </form>
 
     <div id="vPending" class="hidden bg-white border rounded-3xl p-5 sm:p-8 text-center">
-      <div class="waitc mx-auto w-20 h-20 rounded-full bg-amber-100 grid place-items-center text-4xl">⏳</div>
+      <div class="waitc mx-auto w-20 h-20 rounded-full bg-amber-100 grid place-items-center text-4xl text-amber-600"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
       <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold">Payment under verification</h2>
       <p class="mt-3 text-neutral-600 max-w-xl mx-auto">Thank you! We have received your admission form and payment details. Our team is verifying your payment. Once it is confirmed, your admission form will be ready to download here.</p>
       <div class="mt-6 inline-block rounded-2xl bg-red-50 px-8 py-4"><p class="text-xs font-bold text-neutral-500">Your Application ID</p><p id="pn_ref" class="text-3xl font-extrabold text-brand tracking-widest"></p></div>
       <p class="mt-4 text-sm text-neutral-600 max-w-xl mx-auto">Please save this ID. You can return to this page at any time and use “Check status” with this ID and your guardian’s mobile number.</p>
       <p id="pn_wait" class="mt-4 text-sm font-semibold text-amber-700 hidden">Still waiting for confirmation.</p>
-      <div class="mt-5 flex flex-wrap justify-center gap-3"><button type="button" id="pn_refresh" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">Refresh status</button><a href="tel:01624676835" class="border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand">📞 01624-676835</a></div>
+      <div class="mt-5 flex flex-wrap justify-center gap-3"><button type="button" id="pn_refresh" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">Refresh status</button><a href="tel:01624676835" class="border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 01624-676835</a></div>
       <p class="mt-3 text-xs text-neutral-500">This page also refreshes by itself.</p>
     </div>
 
@@ -154,12 +154,12 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
     </div>
 
     <div id="vRejected" class="hidden bg-white border rounded-3xl p-5 sm:p-8 text-center">
-      <div class="mx-auto w-20 h-20 rounded-full bg-red-100 grid place-items-center text-4xl">⚠️</div>
+      <div class="mx-auto w-20 h-20 rounded-full bg-red-100 grid place-items-center text-4xl text-red-600"><svg class="ic" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
       <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold">Payment could not be verified</h2>
       <p class="mt-3 text-neutral-600 max-w-xl mx-auto">We could not verify your payment. Please call us so that we can help you complete your admission.</p>
       <p id="rj_note" class="hidden mt-3 text-sm bg-red-50 rounded-xl p-3 max-w-xl mx-auto"><b>Note from our team:</b> <span id="rj_note_t"></span></p>
       <p class="mt-4 font-mono text-sm text-neutral-500" id="rj_ref"></p>
-      <div class="mt-5 flex flex-wrap justify-center gap-3"><a href="tel:01624676835" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark">📞 01624-676835</a><button type="button" class="again border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand">Apply for another student</button></div>
+      <div class="mt-5 flex flex-wrap justify-center gap-3"><a href="tel:01624676835" class="bg-brand text-white font-semibold rounded-full px-6 py-3 hover:bg-brand-dark"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 01624-676835</a><button type="button" class="again border border-neutral-300 font-semibold rounded-full px-6 py-3 hover:border-brand">Apply for another student</button></div>
     </div>
 
     <form id="stForm" novalidate class="bg-white border rounded-3xl p-5 sm:p-8">
@@ -178,10 +178,10 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
     <div class="bg-white border rounded-3xl p-6">
       <h3 class="font-extrabold text-lg">Before you start</h3>
       <ul class="mt-3 space-y-3 text-sm text-neutral-700">
-        <li class="flex gap-2"><span>✅</span><span>Keep the student’s details and the guardian’s mobile number ready.</span></li>
-        <li class="flex gap-2"><span>✅</span><span>Every field must be filled in. The form cannot be submitted with a blank.</span></li>
-        <li class="flex gap-2"><span>📱</span><span>Choose online payment to see the bKash / Nagad number, send the money, then enter your payment details.</span></li>
-        <li class="flex gap-2"><span>💵</span><span>Choose cash and your admission is recorded at once; pay at the coaching centre.</span></li>
+        <li class="flex gap-2"><span class="text-green-600 shrink-0"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg></span><span>Keep the student’s details and the guardian’s mobile number ready.</span></li>
+        <li class="flex gap-2"><span class="text-green-600 shrink-0"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg></span><span>Every field must be filled in. The form cannot be submitted with a blank.</span></li>
+        <li class="flex gap-2"><span class="text-brand shrink-0"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><span>Choose online payment to see the bKash / Nagad number, send the money, then enter your payment details.</span></li>
+        <li class="flex gap-2"><span class="text-brand shrink-0"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></span><span>Choose cash and your admission is recorded at once; pay at the coaching centre.</span></li>
       </ul>
     </div>
     <div class="rounded-3xl bg-gradient-to-br from-brand to-[#6e0a10] text-white p-6">
