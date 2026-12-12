@@ -178,11 +178,15 @@
 
     <!-- ADMISSIONS -->
     <section id="t-admissions" class="tab hidden space-y-4">
-      <form id="asForm" class="bg-white rounded-xl shadow p-4 grid sm:grid-cols-3 gap-3 items-end">
-        <h2 class="sm:col-span-3 font-bold text-lg">Online admission settings</h2>
-        <label class="text-sm text-slate-600">Admission fee (৳) <span class="text-xs">— optional; leave empty to hide the amount</span><input id="as_fee" inputmode="numeric" class="inp mt-1" placeholder="e.g. 500"></label>
-        <label class="text-sm text-slate-600">bKash / Nagad number shown to students<input id="as_number" class="inp mt-1" placeholder="01540-128617"></label>
-        <button class="btn">Save settings</button>
+      <form id="asForm" class="bg-white rounded-xl shadow p-4 space-y-3">
+        <h2 class="font-bold text-lg">Online admission settings</h2>
+        <p class="text-xs text-slate-500">The amount students see in the payment section depends on the class they choose. Leave a class empty to use the “same for all classes” amount; if that is empty too, no amount is shown for that class.</p>
+        <div id="asFees" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        <div class="grid sm:grid-cols-3 gap-3 items-end">
+          <label class="text-sm text-slate-600">Same for all classes (৳)<input id="as_fee" inputmode="numeric" class="inp mt-1" placeholder="optional"></label>
+          <label class="text-sm text-slate-600">bKash / Nagad number shown to students<input id="as_number" class="inp mt-1" placeholder="01540-128617"></label>
+          <div class="flex gap-2"><button class="btn">Save settings</button><button type="button" id="asFill" class="border px-3 rounded-lg text-sm font-semibold">Fill from monthly fees</button></div>
+        </div>
       </form>
       <div class="flex flex-wrap items-center gap-2 text-sm">
         <div id="admFilters" class="flex flex-wrap gap-2"></div>
@@ -405,12 +409,23 @@ const admPay = a => a.pay_method === 'cash' ? 'Cash at coaching' : (a.pay_method
 const admDate = ms => ms ? new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 function badge() { const n = ADM.filter(a => a.status === 'pending').length; $('admBadge').textContent = n; $('admBadge').classList.toggle('hidden', !n); }
 function refreshAdmBadge() { A('admin/admissions').then(l => { ADM = l; badge(); }).catch(() => {}); }
+const FEE_CLASSES = [['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8'], ['9-science', 'Class 9 Science'], ['9-arts', 'Class 9 Arts'], ['10-science', 'Class 10 Science'], ['10-arts', 'Class 10 Arts']];
+$('asFees').innerHTML = FEE_CLASSES.map(([k, l]) => `<label class="text-sm text-slate-600">${l} (৳)<input id="asf_${k}" inputmode="numeric" class="inp mt-1" placeholder="e.g. 500"></label>`).join('');
 function loadAdm() {
   run(async () => {
     const s = await A('admin/admission-settings'); $('as_fee').value = s.fee || ''; $('as_number').value = s.number || '';
+    FEE_CLASSES.forEach(([k]) => { $('asf_' + k).value = (s.fees || {})[k] || ''; });
     ADM = await A('admin/admissions'); drawAdm();
   });
 }
+$('asFill').onclick = () => run(async () => {
+  const plans = await api('feeplans');
+  FEE_CLASSES.forEach(([k]) => {
+    const m = k.match(/^(\d+)(?:-(science|arts))?$/), C = +m[1], G = m[2];
+    const p = plans.find(p => { const x = (p.group_key + ' ' + p.title).match(/Class\s*(\d+)(?:\s*[–-]\s*(\d+))?/i); return x && C >= +x[1] && C <= +(x[2] || x[1]) && (!G || new RegExp(G, 'i').test(p.group_key + ' ' + p.title)); });
+    if (p) $('asf_' + k).value = p.offer;
+  });
+});
 function drawAdm() {
   badge();
   const cnt = k => k === 'all' ? ADM.length : ADM.filter(a => a.status === k).length;
@@ -447,7 +462,7 @@ function admAct(id, status) {
 }
 function admDel(id) { if (confirm('Delete this application permanently?')) run(async () => { await A('admin/admissions/' + id, { method: 'DELETE' }); ADM = await A('admin/admissions'); drawAdm(); }); }
 $('admQ').oninput = drawAdm;
-$('asForm').addEventListener('submit', e => { e.preventDefault(); run(async () => { await A('admin/admission-settings', { method: 'PUT', body: { fee: $('as_fee').value, number: $('as_number').value } }); alert('Saved.'); }); });
+$('asForm').addEventListener('submit', e => { e.preventDefault(); run(async () => { await A('admin/admission-settings', { method: 'PUT', body: { fee: $('as_fee').value, number: $('as_number').value, fees: Object.fromEntries(FEE_CLASSES.map(([k]) => [k, $('asf_' + k).value])) } }); alert('Saved.'); }); });
 $('admCsv').onclick = () => {
   const cols = [['ref', 'Application ID'], ['name', 'Name'], ['father', 'Father'], ['mother', 'Mother'], ['class', 'Class'], ['institution', 'Institution'], ['mobile', 'Guardian mobile'], ['whatsapp', 'WhatsApp'], ['address', 'Address'], ['pay_method', 'Payment method'], ['pay_ref', 'TrxID / number'], ['status', 'Status'], ['fee', 'Fee']];
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';

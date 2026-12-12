@@ -286,6 +286,9 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Need help?': 'সাহায্য দরকার?',
     'Call us': 'আমাদের কল করুন',
     'Apply online': 'অনলাইনে আবেদন করুন', 'Apply online, or call or WhatsApp us, and we will confirm the batch time and the monthly fee.': 'অনলাইনে আবেদন করুন, অথবা কল বা হোয়াটসঅ্যাপ করুন; আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
+    'Select your class above to see the amount to pay.': 'পরিশোধের পরিমাণ দেখতে উপরে আপনার শ্রেণি নির্বাচন করুন।',
+    'Choose your group (Science or Arts) to see the amount.': 'পরিশোধের পরিমাণ দেখতে বিজ্ঞান বা মানবিক বিভাগ বেছে নিন।',
+    'Amount to send': 'পাঠানোর পরিমাণ', 'Amount to pay in cash': 'নগদে পরিশোধের পরিমাণ',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
@@ -332,6 +335,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
   const PATS = [
     [/^Class (\d+(?: Science| Arts)?)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => lbl(m[1]) + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
     [new RegExp('^' + CLX + ' special$'), m => lbl(m[1]) + ' স্পেশাল'],
+    [new RegExp('^Admission fee for ' + CLX + '$'), m => 'ভর্তি ফি – ' + lbl(m[1])],
     [new RegExp('^Apply online for ' + CLX + '$'), m => 'অনলাইনে ' + lbl(m[1], 'e') + ' আবেদন করুন'],
     [new RegExp('^Subjects we teach in ' + CLX + '$'), m => lbl(m[1], 'e') + ' আমরা যে বিষয়গুলো পড়াই'],
     [new RegExp('^About ' + CLX + ' at SMART LEARNING$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1])],

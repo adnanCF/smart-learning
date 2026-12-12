@@ -80,7 +80,9 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
       <div class="bg-white border rounded-3xl p-5 sm:p-8">
         <h3 class="text-2xl font-extrabold">Payment</h3>
         <p class="mt-1 text-sm text-neutral-600">Choose how you would like to pay the admission fee.</p>
-        <p id="feeLine" class="hidden mt-3 inline-block bg-red-50 text-brand font-bold rounded-full px-4 py-1.5 text-sm"><span>Admission fee</span>: ৳<span id="feeAmt"></span></p>
+        <div id="feeBox" class="hidden mt-4 rounded-2xl bg-red-50 border border-red-200 px-5 py-4 flex items-center justify-between gap-3">
+          <div><p id="feeFor" class="text-sm font-bold text-neutral-600">Admission fee</p><p class="text-4xl font-extrabold text-brand">৳<span id="feeAmt">0</span></p></div><span class="text-4xl" aria-hidden="true">💳</span></div>
+        <p id="feeHint" class="hidden mt-4 text-sm font-semibold text-amber-700 bg-amber-50 rounded-xl px-4 py-3">Select your class above to see the amount to pay.</p>
         <div class="mt-5 grid sm:grid-cols-2 gap-4">
           <label class="opt" id="optOnline"><input type="radio" name="pay" value="online" class="sr-only"><span class="text-3xl">📱</span><span class="block mt-2 font-extrabold">Online payment</span><span class="block text-sm text-neutral-600">bKash or Nagad – verified by our team</span></label>
           <label class="opt" id="optCash"><input type="radio" name="pay" value="cash" class="sr-only"><span class="text-3xl">💵</span><span class="block mt-2 font-extrabold">Cash payment</span><span class="block text-sm text-neutral-600">Pay in person at the coaching centre</span></label>
@@ -97,6 +99,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
             <div class="mt-1 flex flex-wrap items-center gap-3"><p id="payNum" class="text-3xl font-extrabold tracking-wide text-brand">01540-128617</p>
               <button type="button" id="copyNum" class="bg-brand text-white text-sm font-semibold rounded-full px-4 py-2 hover:bg-brand-dark">Copy number</button></div>
             <p class="mt-1 text-xs text-neutral-600">Personal number · use “Send Money”</p>
+            <p id="onAmt" class="hidden mt-3 text-lg font-extrabold"><span>Amount to send</span>: ৳<span id="onAmtV"></span></p>
             <ol class="mt-4 space-y-2 text-sm text-neutral-700 list-decimal pl-5">
               <li>Open your bKash or Nagad app and choose “Send Money”.</li>
               <li>Enter the number above and send the admission fee.</li>
@@ -110,6 +113,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
         <div id="panelCash" class="hidden mt-5 rounded-2xl border bg-neutral-50 p-5">
           <p class="font-extrabold">Pay in cash at the coaching centre</p>
           <p class="mt-2 text-sm text-neutral-700">Your admission is recorded as soon as you submit this form. The admission fee is collected in person, in cash, at the SMART LEARNING office during class hours. Until the fee is received, your admission form will show the amount as “Due”. Please keep your Application ID with you when you visit.</p>
+          <p id="cashAmt" class="hidden mt-3 text-lg font-extrabold"><span>Amount to pay in cash</span>: ৳<span id="cashAmtV"></span></p>
           <p class="mt-3 text-sm font-semibold">📍 <span>Opposite Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
         </div>
 
@@ -139,6 +143,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
         <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Class</p><p id="dn_class" class="font-bold"></p></div>
         <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Application ID</p><p id="dn_ref" class="font-bold text-brand tracking-wider"></p></div>
         <div class="rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Payment</p><p id="dn_pay" class="font-bold"></p></div>
+        <div id="dn_feeBox" class="hidden sm:col-span-2 rounded-xl bg-neutral-50 border p-3"><p class="text-xs font-bold text-neutral-500">Admission fee</p><p class="font-bold text-brand">৳<span id="dn_fee"></span></p></div>
       </div>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         <button type="button" id="dn_pdf" class="bg-brand text-white font-extrabold rounded-full px-7 py-3.5 hover:bg-brand-dark shadow-lg shadow-red-200">Download admission form (PDF)</button>
@@ -197,12 +202,21 @@ const bnD = s => String(s).replace(/\d/g, d => BND[d]);
 const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 const ORD = { 4: 'চতুর্থ', 5: 'পঞ্চম', 6: 'ষষ্ঠ', 7: 'সপ্তম', 8: 'অষ্টম', 9: 'নবম', 10: 'দশম' };
 const VIEWS = ['admForm', 'vPending', 'vDone', 'vRejected'];
-let INFO = { fee: 0, number: '01540-128617' }, APP = null, poll = null;
+let INFO = { fee: 0, fees: {}, number: '01540-128617' }, APP = null, poll = null;
 const normMobile = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('880')) d = '0' + d.slice(3); return d; };
 const okMobile = v => /^01[3-9]\d{8}$/.test(normMobile(v));
 const val = id => ($(id).value || '').trim();
 const radio = n => { const r = document.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; };
-const T = (en) => en;   // plain English text; the site translator handles বাং
+const slugNow = () => { const c = $('a_class').value; if (!c) return ''; if (c === '9' || c === '10') { const g = radio('grp'); return g ? c + '-' + g.toLowerCase() : ''; } return c; };
+const labelOf = s => { const m = /^(\d+)(?:-(science|arts))?$/.exec(s); return 'Class ' + m[1] + (m[2] ? ' ' + m[2][0].toUpperCase() + m[2].slice(1) : ''); };
+function updateFee() {
+  const s = slugNow(), amt = s ? ((INFO.fees || {})[s] || INFO.fee || 0) : 0, any = INFO.fee || Object.values(INFO.fees || {}).some(Boolean);
+  $('feeBox').classList.toggle('hidden', !amt);
+  const hint = any && !s ? ($('a_class').value ? 'Choose your group (Science or Arts) to see the amount.' : 'Select your class above to see the amount to pay.') : '';
+  $('feeHint').textContent = hint; $('feeHint').classList.toggle('hidden', !hint);
+  if (amt) { const n = Number(amt).toLocaleString('en-US'); $('feeFor').textContent = 'Admission fee for ' + labelOf(s); $('feeAmt').textContent = n; $('onAmtV').textContent = n; $('cashAmtV').textContent = n; }
+  $('onAmt').classList.toggle('hidden', !amt); $('cashAmt').classList.toggle('hidden', !amt);
+}
 
 /* ---------- small helpers ---------- */
 function setErr(id, msg) { const e = $('e_' + id), f = $(id); if (e) e.textContent = msg || ''; if (f) f.classList.toggle('bad', !!msg); }
@@ -213,12 +227,12 @@ const fmtD = ms => { const d = new Date(ms); return d.getDate() + ' ' + MONTHS[d
 const fmtBn = ms => { const d = new Date(ms); return bnD(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()] + ' ' + bnD(d.getFullYear()); };
 
 /* ---------- form behaviour ---------- */
-$('a_class').addEventListener('change', () => { const g = ['9', '10'].includes($('a_class').value); $('grpBox').classList.toggle('hidden', !g); if (!g) document.querySelectorAll('input[name=grp]').forEach(r => r.checked = false); syncOpts(); setErr('a_class'); });
+$('a_class').addEventListener('change', () => { const g = ['9', '10'].includes($('a_class').value); $('grpBox').classList.toggle('hidden', !g); if (!g) document.querySelectorAll('input[name=grp]').forEach(r => r.checked = false); syncOpts(); setErr('a_class'); updateFee(); });
 document.querySelectorAll('input[name=pay],input[name=gw],input[name=grp]').forEach(r => r.addEventListener('change', () => {
   syncOpts();
   const online = radio('pay') === 'online', cash = radio('pay') === 'cash';
   $('panelOnline').classList.toggle('hidden', !online); $('panelCash').classList.toggle('hidden', !cash);
-  setErr('pay'); setErr('gw'); setErr('grp');
+  setErr('pay'); setErr('gw'); setErr('grp'); updateFee();
 }));
 $('a_same').addEventListener('change', () => { if ($('a_same').checked) { $('a_wa').value = $('a_mobile').value; setErr('a_wa'); } });
 $('a_mobile').addEventListener('input', () => { if ($('a_same').checked) $('a_wa').value = $('a_mobile').value; });
@@ -229,8 +243,7 @@ $('copyNum').onclick = async () => {
   $('copyNum').textContent = 'Copied!'; setTimeout(() => { $('copyNum').textContent = 'Copy number'; }, 1800);
 };
 api('admission-info').then(i => {
-  INFO = i; $('payNum').textContent = i.number;
-  if (i.fee > 0) { $('feeAmt').textContent = Number(i.fee).toLocaleString('en-US'); $('feeLine').classList.remove('hidden'); }
+  INFO = i; $('payNum').textContent = i.number; updateFee();
 }).catch(() => {});
 
 function validate() {
@@ -286,6 +299,7 @@ function render(a, quiet) {
     $('dn_name').textContent = a.name; $('dn_class').textContent = a.class; $('dn_ref').textContent = a.ref;
     $('dn_pay').textContent = paid ? 'Completed' : 'Due – pay in cash at the coaching centre';
     $('dn_pay').className = 'font-bold ' + (paid ? 'text-green-600' : 'text-amber-600');
+    $('dn_feeBox').classList.toggle('hidden', !(a.fee > 0)); $('dn_fee').textContent = Number(a.fee || 0).toLocaleString('en-US');
     $('dn_err').textContent = ''; showView('vDone');
   }
 }
