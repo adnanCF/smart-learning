@@ -23,8 +23,8 @@
 @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}.waitc{animation:pulse2 2s ease-in-out infinite}
 html.dark .opt{background:#19191c;border-color:#2c2c31}html.dark .opt.on{background:rgba(212,20,28,.14);border-color:#d4141c}
 html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .fld.bad{background:#2a1517;border-color:#f87171}html.dark .err{color:#f87171}
-#sheetWrap{position:fixed;left:-10000px;top:0;width:794px;background:#fff}
-@media print{body>*:not(#sheetWrap){display:none!important}#sheetWrap{position:static!important;left:auto!important;width:auto!important}@page{size:A4;margin:0}}
+#sheetWrap{display:none}
+@media print{body>*:not(#sheetWrap){display:none!important}#sheetWrap{display:block!important}#sheetWrap img{width:100%;height:auto;display:block}@page{size:A4;margin:0}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <noscript><style>.f5{opacity:1}</style></noscript>
@@ -110,7 +110,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
         <div id="panelCash" class="hidden mt-5 rounded-2xl border bg-neutral-50 p-5">
           <p class="font-extrabold">Pay in cash at the coaching centre</p>
           <p class="mt-2 text-sm text-neutral-700">Your admission is recorded as soon as you submit this form. The admission fee is collected in person, in cash, at the SMART LEARNING office during class hours. Until the fee is received, your admission form will show the amount as “Due”. Please keep your Application ID with you when you visit.</p>
-          <p class="mt-3 text-sm font-semibold">📍 <span>Against Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
+          <p class="mt-3 text-sm font-semibold">📍 <span>Opposite Ansar Camp, Gopalganj Sadar, Gopalganj</span></p>
         </div>
 
         <p id="formErr" class="err mt-5 font-semibold text-sm"></p>
@@ -188,7 +188,7 @@ html.dark .fld{background:#19191c;border-color:#3b3b41;color:#ededee}html.dark .
 </section>
 </main>
 <div id="site-footer"></div>
-<div id="sheetWrap"><div id="sheet"></div></div>
+<div id="sheetWrap"><img id="sheetImg" alt="Admission form"></div>
 <script src="app.js"></script>
 <script>
 
@@ -302,58 +302,110 @@ $('stForm').addEventListener('submit', async e => {
   try { await lookup(ref, mob); localStorage.setItem(LS, JSON.stringify({ ref, mobile: normMobile(mob) })); } catch (err) { $('s_err').textContent = err.message; }
 });
 
-/* ---------- the printable / PDF admission form ---------- */
-function buildSheet(a) {
-  const paid = a.status === 'paid', online = a.pay_method !== 'cash';
+/* ---------- the admission form drawn on a canvas (PDF + print) ---------- */
+const FF = "'Hind Siliguri','Noto Sans Bengali',Manrope,sans-serif", INK = '#0b3d91', RED = '#d4141c';
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function dots(c, x1, x2, y) { c.save(); c.fillStyle = '#666'; for (let x = x1; x < x2; x += 4) c.fillRect(x, y, 1.7, 1.7); c.restore(); }
+function drawForm(c, a, logo) {
+  const W = 794, H = 1123, X0 = 66, X1 = 728, paid = a.status === 'paid', online = a.pay_method !== 'cash';
   const m = /^Class (\d+)(?: (Science|Arts))?$/.exec(a.class) || [], n = +m[1], grp = m[2] || '';
-  const bx = on => `<span style="display:inline-block;width:15px;height:15px;border:1.6px solid #222;vertical-align:-3px;margin:0 6px 0 4px;text-align:center;line-height:13px;font-size:13px;font-weight:700">${on ? '✓' : ''}</span>`;
-  const row = (no, label, v) => `<div style="display:flex;align-items:flex-end;gap:8px;margin-top:20px"><div style="white-space:nowrap;font-weight:600">${no}${label}</div><div style="flex:1;border-bottom:1.5px dotted #444;min-height:26px;padding:0 6px 2px;font-weight:600;color:#0b3d91">${esc(v)}</div></div>`;
-  const gw = a.pay_method === 'nagad' ? 'নগদ (Nagad)' : 'বিকাশ (bKash)';
-  const payLines = paid
-    ? `<p style="margin:4px 0">পেমেন্ট: <b style="color:#15803d">সম্পন্ন (Completed)</b></p><p style="margin:4px 0">মাধ্যম: ${online ? 'অনলাইন – ' + gw : 'নগদ (Cash)'}</p>${online ? `<p style="margin:4px 0">ট্রানজেকশন তথ্য: <b>${esc(a.pay_ref)}</b></p>` : ''}<p style="margin:4px 0">পরিশোধের তারিখ: ${fmtBn(a.paid_at || a.updated)}</p>${a.fee > 0 ? `<p style="margin:4px 0">ভর্তি ফি: ${bnD(money(a.fee))}</p>` : ''}`
-    : `<p style="margin:4px 0">পেমেন্ট: <b style="color:#b45309">বকেয়া (Due)</b></p><p style="margin:4px 0">মাধ্যম: নগদ – কোচিং সেন্টারে পরিশোধযোগ্য</p>${a.fee > 0 ? `<p style="margin:4px 0">বকেয়ার পরিমাণ: ${bnD(money(a.fee))}</p>` : ''}<p style="margin:4px 0;font-size:13px;color:#555">অফিসে আসার সময় অ্যাপ্লিকেশন আইডি সঙ্গে রাখুন।</p>`;
-  $('sheet').innerHTML = `<div style="width:794px;box-sizing:border-box;padding:46px 52px 40px;font-family:'Hind Siliguri','Noto Sans Bengali',Manrope,sans-serif;color:#111;font-size:17px;line-height:1.5;background:#fff;position:relative">
-    <div style="border:3px solid #d4141c;border-radius:18px;padding:30px 34px;position:relative">
-      <div style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #d4141c;padding-bottom:14px">
-        <img src="logo.png" alt="" style="width:78px;height:78px;object-fit:contain">
-        <div style="flex:1"><div style="font-size:34px;font-weight:800;letter-spacing:1px;line-height:1.1">SMART <span style="color:#d4141c">LEARNING</span></div>
-          <div style="font-size:14px;color:#444;margin-top:4px">ধাপে ধাপে সফলতা, আমরা আছি প্রতি ধাপে</div>
-          <div style="font-size:14px;color:#444">পাঁচুরিয়া আনসার মাঠের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ</div></div>
-        <div style="text-align:right;font-size:13px;color:#333"><div>অ্যাপ্লিকেশন আইডি</div><div style="font-weight:800;font-size:16px;letter-spacing:1px;color:#d4141c">${esc(a.ref)}</div><div style="margin-top:4px">তারিখ: ${fmtBn(a.created)}</div></div>
-      </div>
-      <div style="text-align:center;margin:20px 0 4px"><span style="display:inline-block;background:#d4141c;color:#fff;font-size:24px;font-weight:700;padding:4px 44px;border-radius:999px">ভর্তি ফরম</span></div>
-      ${row('১. ', 'নাম:', a.name)}${row('২. ', 'পিতার নাম:', a.father)}${row('৩. ', 'মাতার নাম:', a.mother)}${row('৪. ', 'শ্রেণি:', ORD[n] || a.class)}${row('৫. ', 'শিক্ষা প্রতিষ্ঠান:', a.institution)}
-      <div style="margin-top:22px;font-weight:600">শুধুমাত্র নবম - দশম শ্রেণির জন্য বিভাগ নির্বাচন: ${bx(grp === 'Science')}১. বিজ্ঞান &nbsp; ${bx(grp === 'Arts')}২. মানবিক</div>
-      ${row('', 'অভিভাবকের মোবাইল নম্বর:', bnD(a.mobile))}${row('', 'হোয়াটসঅ্যাপ নম্বর:', bnD(a.whatsapp))}${row('', 'ঠিকানা:', a.address)}
-      <div style="margin-top:30px;border:2px solid ${paid ? '#15803d' : '#b45309'};border-radius:14px;padding:14px 20px;position:relative;background:${paid ? '#f0fdf4' : '#fffbeb'}">
-        <div style="font-weight:800;margin-bottom:4px">পেমেন্ট তথ্য</div>${payLines}
-        <div style="position:absolute;right:22px;top:50%;transform:translateY(-50%) rotate(-12deg);border:4px solid ${paid ? '#15803d' : '#b45309'};color:${paid ? '#15803d' : '#b45309'};font-size:30px;font-weight:800;letter-spacing:3px;padding:2px 18px;border-radius:10px;opacity:.85">${paid ? 'PAID' : 'DUE'}</div>
-      </div>
-      <div style="margin-top:26px;border-top:1.5px solid #ddd;padding-top:10px;text-align:center;font-size:13px;color:#444">Facebook : Smart Learning &nbsp;|&nbsp; www.smartlearningbd.online</div>
-    </div></div>`;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  rr(c, 34, 34, 726, 1055, 22); c.lineWidth = 3; c.strokeStyle = RED; c.stroke();
+  /* header */
+  if (logo) { const lw = 150, lh = lw * logo.height / logo.width; c.drawImage(logo, X0 - 4, 62, lw, lh); }
+  c.font = `800 37px Manrope,Arial,sans-serif`; c.fillStyle = '#111'; c.fillText('SMART ', 238, 106);
+  const sw = c.measureText('SMART ').width; c.fillStyle = RED; c.fillText('LEARNING', 238 + sw, 106);
+  c.font = `500 16px ${FF}`; c.fillStyle = '#222'; c.fillText('স্বপ্ন থেকে সফলতা, আমরা আছি প্রতিটি ধাপে', 238, 136);
+  c.font = `400 14px ${FF}`; c.fillStyle = '#444'; c.fillText('পাঁচুরিয়া আনসার মাঠের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ', 238, 161);
+  c.textAlign = 'right'; c.font = `400 13px ${FF}`; c.fillStyle = '#333'; c.fillText('অ্যাপ্লিকেশন আইডি', X1, 82);
+  c.font = `800 19px Manrope,Arial,sans-serif`; c.fillStyle = RED; c.fillText(a.ref, X1, 108);
+  c.font = `400 13px ${FF}`; c.fillStyle = '#333'; c.fillText('তারিখ: ' + fmtBn(a.created), X1, 130); c.textAlign = 'left';
+  c.fillStyle = RED; c.fillRect(X0, 186, X1 - X0, 2.5);
+  /* title pill – text centred exactly */
+  const T = 'ভর্তি ফর্ম'; c.font = `700 27px ${FF}`; const tw = c.measureText(T).width, tm = c.measureText(T);
+  const pw = tw + 96, ph = 54, px = (W - pw) / 2, py = 206; rr(c, px, py, pw, ph, ph / 2); c.fillStyle = RED; c.fill();
+  const asc = tm.actualBoundingBoxAscent || 20, desc = tm.actualBoundingBoxDescent || 6;
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(T, W / 2, py + ph / 2 + (asc - desc) / 2); c.textAlign = 'left';
+  /* rows */
+  let y = 322; const GAP = 60;
+  const row = (label, value) => {
+    c.font = `600 19px ${FF}`; c.fillStyle = '#111'; c.fillText(label, X0, y);
+    const lx = X0 + c.measureText(label).width + 10, avail = X1 - lx - 6; let size = 19; c.font = `600 ${size}px ${FF}`;
+    while (size > 17 && c.measureText(value).width > avail) { size--; c.font = `600 ${size}px ${FF}`; }
+    c.fillStyle = INK;
+    if (c.measureText(value).width <= avail) { c.fillText(value, lx + 4, y - 1); dots(c, lx, X1, y + 7); y += GAP; return; }
+    const words = value.split(/\s+/); let line = '', first = true, lim = avail;
+    const flush = () => { c.fillText(line, first ? lx + 4 : X0 + 4, y - 1); dots(c, first ? lx : X0, X1, y + 7); y += 30; first = false; lim = X1 - X0 - 8; line = ''; };
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > lim && line) { flush(); line = w; } else line = t; }
+    if (line) flush(); y += GAP - 30;
+  };
+  row('১. নাম:', a.name); row('২. পিতার নাম:', a.father); row('৩. মাতার নাম:', a.mother); row('৪. শ্রেণি:', ORD[n] || a.class); row('৫. শিক্ষা প্রতিষ্ঠান:', a.institution);
+  /* group row with tidy check boxes */
+  const lab = 'শুধুমাত্র নবম - দশম শ্রেণির জন্য বিভাগ নির্বাচন:', box = (x, on) => {
+    c.save(); c.lineWidth = 1.8; c.strokeStyle = '#222'; c.strokeRect(x, y - 15, 18, 18);
+    if (on) { c.strokeStyle = INK; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x + 3.5, y - 6); c.lineTo(x + 7.5, y - 1.5); c.lineTo(x + 15.5, y - 12); c.stroke(); } c.restore(); };
+  c.font = `600 18px ${FF}`; c.fillStyle = '#111'; c.fillText(lab, X0, y);
+  const labW = c.measureText(lab).width, o1 = '১. বিজ্ঞান', o2 = '২. মানবিক', ow1 = c.measureText(o1).width, ow2 = c.measureText(o2).width;
+  let ox = X0 + labW + 16, oy = y; if (ox + 26 + ow1 + 22 + 26 + ow2 > X1) { y += 34; ox = X0; }
+  box(ox, grp === 'Science'); c.fillStyle = '#111'; c.fillText(o1, ox + 26, y); ox += 26 + ow1 + 26; box(ox, grp === 'Arts'); c.fillStyle = '#111'; c.fillText(o2, ox + 26, y); y += GAP;
+  row('অভিভাবকের মোবাইল নম্বর:', bnD(a.mobile)); row('হোয়াটসঅ্যাপ নম্বর:', bnD(a.whatsapp)); row('ঠিকানা:', a.address);
+  /* payment box */
+  const gw = a.pay_method === 'nagad' ? 'নগদ (Nagad)' : 'বিকাশ (bKash)', col = paid ? '#15803d' : '#b45309';
+  const L = paid
+    ? [[['পেমেন্ট: ', 0], ['সম্পন্ন (Completed)', col]], [['মাধ্যম: ' + (online ? 'অনলাইন – ' + gw : 'নগদ (Cash)'), 0]]].concat(online ? [[['ট্রানজেকশন তথ্য: ', 0], [a.pay_ref, '#111']]] : []).concat([[['পরিশোধের তারিখ: ' + fmtBn(a.paid_at || a.updated), 0]]]).concat(a.fee > 0 ? [[['ভর্তি ফি: ' + bnD(money(a.fee)), 0]]] : [])
+    : [[['পেমেন্ট: ', 0], ['বকেয়া (Due)', col]], [['মাধ্যম: নগদ – কোচিং সেন্টারে পরিশোধযোগ্য', 0]]].concat(a.fee > 0 ? [[['বকেয়ার পরিমাণ: ' + bnD(money(a.fee)), 0]]] : []).concat([[['অফিসে আসার সময় অ্যাপ্লিকেশন আইডি সঙ্গে রাখুন।', 'g']]]);
+  const bh = 58 + L.length * 28, by = Math.min(y - 14, 1032 - bh);
+  rr(c, X0, by, X1 - X0, bh, 14); c.fillStyle = paid ? '#f0fdf4' : '#fffbeb'; c.fill(); c.lineWidth = 2; c.strokeStyle = col; c.stroke();
+  c.fillStyle = '#111'; c.font = `700 19px ${FF}`; c.fillText('পেমেন্ট তথ্য', X0 + 20, by + 32);
+  L.forEach((segs, i) => { let x = X0 + 20; const ly = by + 62 + i * 28; segs.forEach(([t, k]) => { const small = k === 'g'; c.font = `${k && !small && k !== '#111' ? 700 : 400} ${small ? 14 : 17}px ${FF}`; c.fillStyle = small ? '#555' : (k || '#222'); c.fillText(t, x, ly); x += c.measureText(t).width; }); });
+  c.save(); const sx = X1 - 104, sy = by + bh / 2; c.translate(sx, sy); c.rotate(-0.2); const st = paid ? 'PAID' : 'DUE'; c.font = `800 31px Manrope,Arial,sans-serif`;
+  const stw = c.measureText(st).width + 34; rr(c, -stw / 2, -26, stw, 52, 10); c.lineWidth = 4; c.strokeStyle = col; c.globalAlpha = .88; c.stroke(); c.fillStyle = col; c.textAlign = 'center'; c.fillText(st, 0, 11); c.restore();
+  /* footer */
+  c.fillStyle = '#ddd'; c.fillRect(X0, 1044, X1 - X0, 1.5); c.font = `400 13px ${FF}`; c.fillStyle = '#444'; c.textAlign = 'center'; c.fillText('Facebook : Smart Learning  |  www.smartlearningbd.online', W / 2, 1068); c.textAlign = 'left';
 }
-const loadJs = src => new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src && s.dataset.ok)) return res(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.ok = 1; res(); }; s.onerror = () => rej(new Error('load')); document.head.appendChild(s); setTimeout(() => rej(new Error('timeout')), 20000); });
+async function renderForm(a) {
+  try { await Promise.all([`400 18px 'Hind Siliguri'`, `600 19px 'Hind Siliguri'`, `700 20px 'Hind Siliguri'`, `800 30px Manrope`].map(f => document.fonts.load(f).catch(() => 0))); await document.fonts.ready; } catch (e) {}
+  const logo = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'images/admission-logo.png'; setTimeout(() => r(null), 5000); });
+  const cv = document.createElement('canvas'); cv.width = 1588; cv.height = 2246; const c = cv.getContext('2d'); c.scale(2, 2); drawForm(c, a, logo); return cv;
+}
+function jpegToPdf(dataUrl, wPx, hPx) {
+  const bin = atob(dataUrl.split(',')[1]), jpg = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+  const enc = new TextEncoder(), parts = [], off = []; let pos = 0;
+  const push = x => { const u = typeof x === 'string' ? enc.encode(x) : x; parts.push(u); pos += u.length; };
+  const obj = (k, s) => { off[k] = pos; push(k + ' 0 obj\n' + s + '\nendobj\n'); };
+  const PW = 595.28, PH = 841.89; let w = PW, h = PW * hPx / wPx; if (h > PH) { h = PH; w = PH * wPx / hPx; }
+  const content = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((PW - w) / 2).toFixed(2)} ${(PH - h).toFixed(2)} cm /Im0 Do Q`;
+  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  off[4] = pos; push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${wPx} /Height ${hPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push('\nendstream\nendobj\n');
+  obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  const xr = pos; push('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(k => String(off[k]).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
 $('dn_pdf').onclick = async () => {
   const btn = $('dn_pdf'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing PDF…'; $('dn_err').textContent = '';
   try {
-    await Promise.all([loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')]);
-    buildSheet(APP);
-    await document.fonts.load('700 18px "Hind Siliguri"'); await document.fonts.load('400 18px "Hind Siliguri"'); await document.fonts.ready;
-    const img = $('sheet').querySelector('img'); if (img && !img.complete) await new Promise(r => { img.onload = img.onerror = r; });
-    const canvas = await html2canvas($('sheet'), { scale: 2, backgroundColor: '#ffffff', useCORS: true, windowWidth: 794,
-      onclone: d => { d.getElementById('sheetWrap').style.cssText = 'position:absolute;left:0;top:0;width:794px;background:#fff'; } });
-    const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-    let w = 210, h = 210 * canvas.height / canvas.width; if (h > 297) { h = 297; w = 297 * canvas.width / canvas.height; }
-    pdf.addImage(canvas.toDataURL('image/jpeg', .95), 'JPEG', (210 - w) / 2, 0, w, h);
-    pdf.save('Smart-Learning-Admission-' + APP.ref + '.pdf');
+    const cv = await renderForm(APP), blob = jpegToPdf(cv.toDataURL('image/jpeg', .93), cv.width, cv.height), url = URL.createObjectURL(blob);
+    const l = document.createElement('a'); l.href = url; l.download = 'Smart-Learning-Admission-' + APP.ref + '.pdf'; document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (e) { $('dn_err').textContent = 'Could not create the PDF. Please use “Print” and choose “Save as PDF”.'; }
   btn.disabled = false; btn.textContent = old;
 };
-$('dn_print').onclick = async () => { buildSheet(APP); try { await document.fonts.ready; } catch (e) {} window.print(); };
+$('dn_print').onclick = async () => { try { const cv = await renderForm(APP), im = $('sheetImg'); im.src = cv.toDataURL('image/png'); if (im.decode) await im.decode(); window.print(); } catch (e) { $('dn_err').textContent = 'Could not create the PDF. Please use “Print” and choose “Save as PDF”.'; } };
 
-/* ---------- start: come back to an earlier application ---------- */
+
+/* ---------- start: class link (?class=9-science) or come back to an earlier application ---------- */
 syncOpts();
-(function () { try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) lookup(s.ref, s.mobile).catch(() => localStorage.removeItem(LS)); } catch (e) {} })();
+let preset = false;
+(function () {
+  const m = /^(\d+)(?:-(science|arts))?$/.exec(new URLSearchParams(location.search).get('class') || '');
+  if (!m || +m[1] < 4 || +m[1] > 10) return;
+  preset = true; $('a_class').value = m[1]; $('a_class').dispatchEvent(new Event('change'));
+  if (m[2]) { const r = document.querySelector('input[name=grp][value=' + (m[2] === 'science' ? 'Science' : 'Arts') + ']'); if (r) { r.checked = true; syncOpts(); } }
+})();
+if (!preset) (function () { try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) lookup(s.ref, s.mobile).catch(() => localStorage.removeItem(LS)); } catch (e) {} })();
 
 </script>
 </body>

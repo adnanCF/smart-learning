@@ -92,7 +92,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Student Login': 'স্টুডেন্ট লগইন', 'Home': 'হোম', 'About Us': 'আমাদের সম্পর্কে', 'Batch Schedule': 'ব্যাচ সময়সূচি', 'Fees': 'ফি', 'Contact': 'যোগাযোগ',
     'Be smart. Smart people can change the nation.': 'স্মার্ট হও। স্মার্টরাই পারে জাতিকে বদলে দিতে।',
     'Facebook': 'ফেসবুক', 'WhatsApp': 'হোয়াটসঅ্যাপ', 'Useful links': 'দরকারি লিংক', 'Classes': 'ক্লাসসমূহ', 'Admin Login': 'অ্যাডমিন লগইন',
-    'Against Ansar Camp, Gopalganj Sadar, Gopalganj': 'আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ',
+    'Opposite Ansar Camp, Gopalganj Sadar, Gopalganj': 'আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জ',
     'Menu': 'মেনু', 'Breadcrumb': 'ব্রেডক্রাম্ব', 'Other classes': 'অন্যান্য ক্লাস', 'Language': 'ভাষা',
     'Previous slide': 'আগের স্লাইড', 'Next slide': 'পরের স্লাইড', 'Previous': 'আগেরটি', 'Next': 'পরেরটি', 'Close': 'বন্ধ করুন', 'Enlarged picture': 'বড় ছবি',
     /* home */
@@ -129,7 +129,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'What is Smart Learning BD?': 'স্মার্ট লার্নিং বিডি কী?',
     'SMART LEARNING (Smart Learning BD) is a coaching centre in Gopalganj Sadar, Gopalganj, for students of Class 4 to 10. We teach all subjects from Saturday to Thursday, with weekly and monthly exams.': 'স্মার্ট লার্নিং (স্মার্ট লার্নিং বিডি) গোপালগঞ্জ সদরে অবস্থিত একটি কোচিং সেন্টার, যেখানে ক্লাস 4 থেকে 10 পর্যন্ত শিক্ষার্থীরা পড়ে। আমরা শনিবার থেকে বৃহস্পতিবার সব বিষয় পড়াই, সাথে সাপ্তাহিক ও মাসিক পরীক্ষা।',
     'Where is the Smart Learning coaching centre in Gopalganj?': 'গোপালগঞ্জে স্মার্ট লার্নিং কোচিং সেন্টার কোথায়?',
-    'We are at Against Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 (WhatsApp also available) or 01964-317562 (calls only).': 'আমরা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জে আছি। কল করুন 01624-676835 (হোয়াটসঅ্যাপও আছে) অথবা 01964-317562 (শুধু কলের জন্য)।',
+    'Find us Opposite Ansar Camp, Gopalganj Sadar, Gopalganj. Call 01624-676835 (WhatsApp also available) or 01964-317562 (calls only).': 'আমাদের খুঁজে পাবেন আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদর, গোপালগঞ্জে। কল করুন 01624-676835 (হোয়াটসঅ্যাপও আছে) অথবা 01964-317562 (শুধু কলের জন্য)।',
     'Which classes and subjects does Smart Learning teach?': 'স্মার্ট লার্নিংয়ে কোন কোন ক্লাস ও বিষয় পড়ানো হয়?',
     'We teach Class 4, 5, 6, 7 and 8, and Class 9 and Class 10 in the Science and Arts groups, in all subjects. Each class has its own page with timing, fees and details.': 'আমরা ক্লাস 4, 5, 6, 7 ও 8 এবং বিজ্ঞান ও মানবিক বিভাগসহ ক্লাস 9 ও ক্লাস 10-এর সব বিষয় পড়াই। প্রতিটি ক্লাসের আলাদা পেজে সময়, ফি ও বিস্তারিত দেওয়া আছে।',
     'What is the monthly fee at Smart Learning?': 'স্মার্ট লার্নিংয়ে মাসিক ফি কত?',
@@ -285,7 +285,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Choose cash and your admission is recorded at once; pay at the coaching centre.': 'নগদ বেছে নিলে আপনার ভর্তি সঙ্গে সঙ্গে নিবন্ধিত হবে; কোচিং সেন্টারে টাকা পরিশোধ করুন।',
     'Need help?': 'সাহায্য দরকার?',
     'Call us': 'আমাদের কল করুন',
-    'Apply online': 'অনলাইনে আবেদন করুন',
+    'Apply online': 'অনলাইনে আবেদন করুন', 'Apply online, or call or WhatsApp us, and we will confirm the batch time and the monthly fee.': 'অনলাইনে আবেদন করুন, অথবা কল বা হোয়াটসঅ্যাপ করুন; আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
     'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
     'Religious Studies': 'ধর্ম ও নৈতিক শিক্ষা', 'ICT': 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'General Math': 'সাধারণ গণিত', 'Physics': 'পদার্থবিজ্ঞান', 'Chemistry': 'রসায়ন',
     'Biology': 'জীববিজ্ঞান', 'Agriculture': 'কৃষিশিক্ষা', 'Higher Math': 'উচ্চতর গণিত', 'General Science': 'সাধারণ বিজ্ঞান', 'History': 'ইতিহাস', 'Geography': 'ভূগোল',
@@ -295,7 +295,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
     'Weekly & monthly exams': 'সাপ্তাহিক ও মাসিক পরীক্ষা', 'Regular tests with a merit position for every student.': 'নিয়মিত পরীক্ষা, প্রতিটি শিক্ষার্থীর জন্য মেধাক্রমসহ।',
     'Home tutor option': 'হোম টিউটরের সুবিধা', 'Admit your child in': 'আপনার সন্তানকে', 'today': 'আজই ভর্তি করান',
     'Call or WhatsApp and we will confirm the batch time and the monthly fee.': 'কল বা হোয়াটসঅ্যাপ করুন, আমরা ব্যাচের সময় ও মাসিক ফি নিশ্চিত করব।',
-    'Call or WhatsApp 01624-676835, call 01964-317562, or visit us at Against Ansar Camp, Gopalganj Sadar, and tell us the class.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 নম্বরে, কল করুন 01964-317562 নম্বরে, কিংবা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদরে সরাসরি আসুন এবং ক্লাসটি জানান।',
+    'Call or WhatsApp 01624-676835, call 01964-317562, or visit us Opposite Ansar Camp, Gopalganj Sadar, and tell us the class.': 'কল বা হোয়াটসঅ্যাপ করুন 01624-676835 নম্বরে, কল করুন 01964-317562 নম্বরে, কিংবা আনসার ক্যাম্পের বিপরীতে, গোপালগঞ্জ সদরে সরাসরি আসুন এবং ক্লাসটি জানান।',
     /* student portal */
     'Log out': 'লগ আউট', 'Student ID': 'স্টুডেন্ট আইডি', 'Password': 'পাসওয়ার্ড', 'Log in': 'লগইন', 'My Profile': 'আমার প্রোফাইল', 'Name': 'নাম', 'Class': 'ক্লাস',
     'Batch': 'ব্যাচ', 'Guardian phone': 'অভিভাবকের ফোন', 'Lecture Sheets and Exam Papers': 'লেকচার শিট ও পরীক্ষার প্রশ্ন', 'Lecture Sheets': 'লেকচার শিট',
@@ -332,6 +332,7 @@ html.dark #whyDots button:not(.on){background:#3b3b41}
   const PATS = [
     [/^Class (\d+(?: Science| Arts)?)(?:\s*[–-]\s*(\d+))?(?:\s*·\s*([A-Za-z &]+))?$/, m => lbl(m[1]) + (m[2] ? ' – ' + m[2] : '') + (m[3] ? ' · ' + (GRP[m[3]] || m[3]) : '')],
     [new RegExp('^' + CLX + ' special$'), m => lbl(m[1]) + ' স্পেশাল'],
+    [new RegExp('^Apply online for ' + CLX + '$'), m => 'অনলাইনে ' + lbl(m[1], 'e') + ' আবেদন করুন'],
     [new RegExp('^Subjects we teach in ' + CLX + '$'), m => lbl(m[1], 'e') + ' আমরা যে বিষয়গুলো পড়াই'],
     [new RegExp('^About ' + CLX + ' at SMART LEARNING$'), m => 'স্মার্ট লার্নিংয়ে ' + lbl(m[1])],
     [new RegExp('^What ' + CLX + ' students get$'), m => lbl(m[1], 'er') + ' শিক্ষার্থীরা যা পায়'],
@@ -483,7 +484,7 @@ const SITE = {
   email: 'smartlearning9217@gmail.com',
   fb: 'https://www.facebook.com/profile.php?id=61573617203826',
   wa: 'https://wa.me/8801624676835',
-  address: 'Against Ansar Camp, Gopalganj Sadar, Gopalganj'
+  address: 'Opposite Ansar Camp, Gopalganj Sadar, Gopalganj'
 };
 const SCHEDULE = [
   { c: '4', title: 'Class 4', time: '7:00 AM – 8:15 AM', shift: 'Morning', tag: 'Gentle, playful and caring. A joyful start that builds curiosity and confident reading, writing and number skills.' },
@@ -497,7 +498,7 @@ const SCHEDULE = [
   { c: '10-arts', title: 'Class 10 Arts', time: '4:00 PM – 5:30 PM', shift: 'Evening', tag: 'Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.' }
 ];
 function classSlug(t) { const m = (t || '').trim().match(/^class\s*(\d+)(?:\s+(science|arts))?$/i); return m ? 'class-' + m[1] + (m[2] ? '-' + m[2].toLowerCase() : '') : null; }
-const NAV = [['Home', '/'], ['About Us', 'about'], ['Batch Schedule', 'schedule'], ['Fees', 'fees'], ['Admission', 'admission'], ['Contact', '/#contact']];
+const NAV = [['Home', '/'], ['Admission', 'admission'], ['Fees', 'fees'], ['Batch Schedule', 'schedule'], ['Contact', '/#contact'], ['About Us', 'about']];
 
 function siteInit() {
   const key = h => h === '/' ? 'home' : h.replace(/^\//, '').replace(/\.html$/, '');
