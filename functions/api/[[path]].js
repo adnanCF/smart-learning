@@ -476,7 +476,7 @@ export async function onRequest({ request, env, params }) {
         if (!cls) return err('Choose at least one class');
         if (b.image && !okImg(b.image)) return err('The image is not valid or is too large');
         const vals = [cls, clean(b.title).slice(0, 150), clean(b.title_bn).slice(0, 150), clean(b.details).slice(0, 600), clean(b.details_bn).slice(0, 600),
-          (clean(b.emoji) || '✨').slice(0, 8), b.special ? 1 : 0, parseInt(b.sort_order) || 0];
+          (clean(b.emoji) || 'sparkle').slice(0, 24), b.special ? 1 : 0, parseInt(b.sort_order) || 0];
         const now = Date.now();
         if (m === 'POST') {
           await db.prepare('INSERT INTO features (classes,title,title_bn,details,details_bn,emoji,special,sort_order,image,updated) VALUES (?,?,?,?,?,?,?,?,?,?)')
