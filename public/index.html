@@ -112,6 +112,9 @@
 @keyframes fxspin{to{transform:rotate(360deg)}}
 @keyframes fxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .gp-ico{width:4rem;height:4rem;fill:none;stroke:#d4141c;color:#d4141c;stroke-width:2.2;stroke-linecap:round}
+.gp-ico .mer{transform-box:fill-box;transform-origin:center;vector-effect:non-scaling-stroke;animation:globe 3s linear infinite}
+@keyframes globe{0%{transform:scaleX(1)}16.7%{transform:scaleX(.87)}33.3%{transform:scaleX(.5)}50%{transform:scaleX(0)}66.7%{transform:scaleX(-.5)}83.3%{transform:scaleX(-.87)}100%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){.gp-ico .mer{animation:none}}
 #groupDlg{border:0}
 #groupDlg::backdrop{background:rgba(20,5,6,.65);backdrop-filter:blur(4px)}
 #groupDlg[open]{animation:gpin .45s cubic-bezier(.2,.9,.3,1.3)}
@@ -212,7 +215,7 @@
     <h2 id="gpTitle" class="mt-1 text-2xl font-extrabold">Which group?</h2>
     <div class="mt-5 grid grid-cols-2 gap-3">
       <a id="gpSci" href="class-9-science" class="gp-card group flex flex-col items-center gap-2 rounded-2xl border-2 p-4 font-extrabold hover:border-brand hover:bg-red-50 hover:-translate-y-1 transition"><svg viewBox="-30 -30 60 60" class="gp-ico" aria-hidden="true"><g class="spin"><ellipse rx="26" ry="10"/><ellipse rx="26" ry="10" transform="rotate(60)"/><ellipse rx="26" ry="10" transform="rotate(120)"/></g><circle r="4" fill="currentColor"/></svg>Science</a>
-      <a id="gpArts" href="class-9-arts" class="gp-card group flex flex-col items-center gap-2 rounded-2xl border-2 p-4 font-extrabold hover:border-brand hover:bg-red-50 hover:-translate-y-1 transition" style="animation-delay:.1s"><svg viewBox="-30 -30 60 60" class="gp-ico" aria-hidden="true"><g class="bob"><circle cx="0" cy="-9" r="15"/><path d="M-15-9h30M0-24c-9 8-9 22 0 30 9-8 9-22 0-30"/><path d="M0 16q-11-8-25-3v10q14-5 25 3 11-8 25-3V13q-14-5-25 3v10"/></g></svg>Humanities</a>
+      <a id="gpArts" href="class-9-arts" class="gp-card group flex flex-col items-center gap-2 rounded-2xl border-2 p-4 font-extrabold hover:border-brand hover:bg-red-50 hover:-translate-y-1 transition" style="animation-delay:.1s"><svg viewBox="-30 -30 60 60" class="gp-ico" aria-hidden="true"><circle cx="0" cy="-9" r="15"/><path d="M-15-9h30"/><ellipse class="mer" cx="0" cy="-9" rx="15" ry="15"/><ellipse class="mer" cx="0" cy="-9" rx="15" ry="15" style="animation-delay:-1s"/><ellipse class="mer" cx="0" cy="-9" rx="15" ry="15" style="animation-delay:-2s"/><path d="M0 16q-11-8-25-3v10q14-5 25 3 11-8 25-3V13q-14-5-25 3v10"/></svg>Humanities</a>
     </div>
     <form method="dialog"><button class="mt-5 px-4 py-2 text-sm font-semibold text-neutral-500 hover:text-brand">Cancel</button></form>
   </div>
