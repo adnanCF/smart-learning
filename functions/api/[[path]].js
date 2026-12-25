@@ -182,6 +182,17 @@ function newRef() {
 
 const seg0 = p => p.split('/')[0];
 
+// Login limit: 5 tries per ID and 30 per network (IP) in 15 minutes.
+const LOGIN_WINDOW = 15 * 60 * 1000;
+let loginReady = false;
+async function ensureLogin(db) {
+  if (loginReady) return;
+  await db.prepare('CREATE TABLE IF NOT EXISTS login_attempts (key TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL)').run();
+  loginReady = true;
+}
+// Counts the try and returns the new total in one statement, so parallel requests cannot slip past.
+const countTry = (db, key, now) => db.prepare('INSERT INTO login_attempts (key,n,reset) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET n=n+1 RETURNING n,reset').bind(key, now + LOGIN_WINDOW).first();
+
 export async function onRequest({ request, env, params }) {
   const path = [].concat(params.path || []).join('/');
   const m = request.method;
@@ -264,16 +275,33 @@ export async function onRequest({ request, env, params }) {
 
     if (path === 'login' && m === 'POST') {
       if (!env.SESSION_SECRET) return err('Server not configured: SESSION_SECRET is missing', 500);
-      const { role, id, password } = await request.json();
+      const { role, id, password } = await request.json().catch(() => ({}));
+      await ensureLogin(db);
+      const now = Date.now();
+      await db.prepare('DELETE FROM login_attempts WHERE reset<?').bind(now).run();
+      const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+      const idKey = 'id|' + ip + '|' + (role === 'admin' ? 'admin|' : 'student|') + clean(id).toUpperCase().slice(0, 40), ipKey = 'ip|' + ip;
+      const byIp = await countTry(db, ipKey, now);
+      const hit = byIp.n > 30 ? byIp : await countTry(db, idKey, now);
+      if (byIp.n > 30 || hit.n > 5) return err('Too many login attempts. Try again in ' + Math.max(1, Math.ceil((hit.reset - now) / 60000)) + ' minutes.', 429);
+      // A successful login clears this ID and does not count against the network.
+      const passed = () => db.batch([
+        db.prepare('DELETE FROM login_attempts WHERE key=?').bind(idKey),
+        db.prepare('UPDATE login_attempts SET n=n-1 WHERE key=?').bind(ipKey)
+      ]);
       const exp = Date.now() + 24 * 3600 * 1000;
       if (role === 'admin') {
-        if (clean(id) === env.ADMIN_USER && password === env.ADMIN_PASS)
+        if (clean(id) === env.ADMIN_USER && password === env.ADMIN_PASS) {
+          await passed();
           return J({ token: await sign(env, { role: 'admin', id: clean(id), exp }) });
+        }
         return err('Wrong admin ID or password', 401);
       }
       const s = await db.prepare('SELECT * FROM students WHERE id=?').bind(clean(id).toUpperCase()).first();
-      if (s && await checkPw(password || '', s.password_hash))
+      if (s && await checkPw(password || '', s.password_hash)) {
+        await passed();
         return J({ token: await sign(env, { role: 'student', id: s.id, exp }) });
+      }
       return err('Wrong Student ID or password', 401);
     }
 
@@ -314,14 +342,14 @@ export async function onRequest({ request, env, params }) {
       if (m === 'PUT') {
         const b = await request.json();
         if (!clean(b.name) || !clean(b.class) || !clean(b.batch) || !clean(b.guardian_phone)) return err('Fill in all student details');
+        if (clean(b.password) && clean(b.password).length < 4) return err('Password must be at least 4 characters');
+        if (b.photo && !okPhoto(b.photo)) return err('Photo is not a valid image');
         await db.prepare('UPDATE students SET name=?,class=?,batch=?,guardian_phone=? WHERE id=?')
           .bind(clean(b.name), clean(b.class), clean(b.batch), clean(b.guardian_phone), rid).run();
         if (clean(b.password)) {
-          if (clean(b.password).length < 4) return err('Password must be at least 4 characters');
           await db.prepare('UPDATE students SET password_hash=? WHERE id=?').bind(await hashPw(clean(b.password)), rid).run();
         }
         if (b.photo) {
-          if (!okPhoto(b.photo)) return err('Photo is not a valid image');
           await db.prepare('UPDATE students SET photo=? WHERE id=?').bind(b.photo, rid).run();
         }
         return J({ ok: true });
