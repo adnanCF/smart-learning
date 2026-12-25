@@ -81,6 +81,37 @@
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar{transform:none}}
 </style>
+<style>
+.st-panel{background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.3),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(255,255,255,.14),transparent 60%),linear-gradient(145deg,#e0232b 0%,#a80f17 35%,#4a1a1e 68%,#2a2a2e 100%)}
+.st-cell{border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.st-cell:nth-child(2n){border-right:0}.st-cell:nth-child(n+3){border-bottom:0}
+@media (min-width:1024px){.st-cell{border-bottom:0}.st-cell:nth-child(2){border-right:1px solid rgba(255,255,255,.16)}}
+.fx{position:absolute;top:0;right:0;height:100%;width:100%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.2;pointer-events:none}
+.fx .gold{fill:#fcd34d;stroke:none}
+.fx g,.gp-ico g{transform-box:fill-box;transform-origin:center}
+.fx .spin,.gp-ico .spin{animation:fxspin 24s linear infinite}
+.gp-ico .spin{animation-duration:7s}
+.fx .tw{animation:fxtw 3s ease-in-out infinite}
+.fx .rise{animation:fxrise 7s linear infinite}
+.fx .bob,.gp-ico .bob{animation:fxbob 4s ease-in-out infinite}
+.fx .stack{animation:fxstack 5s ease-in-out infinite both}
+.fx .draw{stroke-dasharray:1;animation:fxdraw 5s ease-in-out infinite}
+@keyframes fxspin{to{transform:rotate(360deg)}}
+@keyframes fxtw{0%,100%{transform:scale(.5);opacity:.3}50%{transform:scale(1.2);opacity:1}}
+@keyframes fxrise{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-240px) rotate(14deg)}}
+@keyframes fxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fxstack{0%{transform:translateY(-60px);opacity:0}20%,85%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes fxdraw{0%{stroke-dashoffset:1}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.gp-ico{width:4rem;height:4rem;fill:none;stroke:#d4141c;color:#d4141c;stroke-width:2.2;stroke-linecap:round}
+#groupDlg{border:0}
+#groupDlg::backdrop{background:rgba(20,5,6,.65);backdrop-filter:blur(4px)}
+#groupDlg[open]{animation:gpin .45s cubic-bezier(.2,.9,.3,1.3)}
+#groupDlg[open] .gp-card{animation:gpcard .5s cubic-bezier(.2,.9,.3,1.3) .12s backwards}
+#groupDlg[open] #gpArts{animation-delay:.22s}
+@keyframes gpin{from{opacity:0;transform:translateY(40px) scale(.85)}}
+@keyframes gpcard{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){.fx *,.gp-ico g,#groupDlg[open],#groupDlg[open] .gp-card{animation:none!important}}
+</style>
 </head>
 <body class="bg-neutral-50 text-neutral-900">
 <div id="site-header"></div>
@@ -110,43 +141,59 @@
 </section>
 
 <section id="stats" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-10" aria-label="Smart Learning in numbers">
-  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[#6e0a10] text-white shadow-lg">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15">
-      <div class="bg-[#a80f17] p-5 sm:p-8">
-        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-award"/></svg>
-        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="1">1</span><span class="text-amber-300">+</span></p>
-        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Year of trust</p>
+  <div class="relative overflow-hidden rounded-[2rem] st-panel text-white shadow-lg">
+    <div class="grid grid-cols-2 lg:grid-cols-4">
+      <div class="st-cell relative overflow-hidden p-5 sm:p-8">
+        <svg class="fx" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(145 60) scale(1)"><g class="spin" style="animation-delay:0s"><path d="M0-30V-70" transform="rotate(0)"/><path d="M0-30V-70" transform="rotate(30)"/><path d="M0-30V-70" transform="rotate(60)"/><path d="M0-30V-70" transform="rotate(90)"/><path d="M0-30V-70" transform="rotate(120)"/><path d="M0-30V-70" transform="rotate(150)"/><path d="M0-30V-70" transform="rotate(180)"/><path d="M0-30V-70" transform="rotate(210)"/><path d="M0-30V-70" transform="rotate(240)"/><path d="M0-30V-70" transform="rotate(270)"/><path d="M0-30V-70" transform="rotate(300)"/><path d="M0-30V-70" transform="rotate(330)"/><circle r="22"/></g></g><g transform="translate(150 60) scale(1.3)"><g class="tw" style="animation-delay:0s"><path class="gold" d="M0-10 3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z"/></g></g><g transform="translate(105 130) scale(0.8)"><g class="tw" style="animation-delay:-1s"><path class="gold" d="M0-10 3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z"/></g></g><g transform="translate(175 150) scale(1)"><g class="tw" style="animation-delay:-2s"><path class="gold" d="M0-10 3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z"/></g></g></svg>
+        <svg class="ic relative" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-award"/></svg>
+        <p class="relative mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="1">1</span><span class="text-amber-300">+</span></p>
+        <p class="relative mt-1 text-sm sm:text-base font-semibold text-red-50">Year of trust</p>
       </div>
-      <div class="bg-[#a80f17] p-5 sm:p-8">
-        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
-        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="30">30</span><span class="text-amber-300">+</span></p>
-        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Students taught</p>
+      <div class="st-cell relative overflow-hidden p-5 sm:p-8">
+        <svg class="fx" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(150 190) scale(1)"><g class="rise" style="animation-delay:0s"><path d="M-22 0 0-10 22 0 0 10ZM-12 5v9q12 8 24 0V5M22 0v14"/></g></g><g transform="translate(105 190) scale(0.7)"><g class="rise" style="animation-delay:-2.3s"><path d="M-22 0 0-10 22 0 0 10ZM-12 5v9q12 8 24 0V5M22 0v14"/></g></g><g transform="translate(175 190) scale(0.55)"><g class="rise" style="animation-delay:-4.6s"><path d="M-22 0 0-10 22 0 0 10ZM-12 5v9q12 8 24 0V5M22 0v14"/></g></g></svg>
+        <svg class="ic relative" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+        <p class="relative mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="30">30</span><span class="text-amber-300">+</span></p>
+        <p class="relative mt-1 text-sm sm:text-base font-semibold text-red-50">Students taught</p>
       </div>
-      <div class="bg-[#a80f17] p-5 sm:p-8">
-        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-users"/></svg>
-        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="4">4</span></p>
-        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Expert teachers</p>
+      <div class="st-cell relative overflow-hidden p-5 sm:p-8">
+        <svg class="fx" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="92" y="30" width="100" height="70" rx="5"/><path class="draw" pathLength="1" d="M104 50h60M104 66h44M104 82h70"/><g transform="translate(130 140) scale(1)"><g class="bob" style="animation-delay:0s"><text class="gold" font-size="22" font-weight="800">a²+b²</text></g></g><g transform="translate(108 165) scale(1)"><g class="bob" style="animation-delay:-2s"><text class="gold" font-size="20" font-weight="800">E=mc²</text></g></g></svg>
+        <svg class="ic relative" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-users"/></svg>
+        <p class="relative mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="4">4</span></p>
+        <p class="relative mt-1 text-sm sm:text-base font-semibold text-red-50">Expert teachers</p>
       </div>
-      <div class="bg-[#a80f17] p-5 sm:p-8">
-        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-book-open"/></svg>
-        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="7">7</span></p>
-        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Classes, 4 to 10</p>
+      <div class="st-cell relative overflow-hidden p-5 sm:p-8">
+        <svg class="fx" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(145 160) scale(1.2)"><g class="stack" style="animation-delay:0s"><path d="M-26-8h48a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-48q-6-8 0-16ZM-22-3h44M-22 3h44"/></g></g><g transform="translate(150 139) scale(1.1)"><g class="stack" style="animation-delay:0.25s"><path d="M-26-8h48a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-48q-6-8 0-16ZM-22-3h44M-22 3h44"/></g></g><g transform="translate(142 120) scale(1)"><g class="stack" style="animation-delay:0.5s"><path d="M-26-8h48a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-48q-6-8 0-16ZM-22-3h44M-22 3h44"/></g></g><g transform="translate(150 65) scale(1)"><g class="bob" style="animation-delay:0s"><path d="M0 10Q-18-4-34 4v-30q16-8 34 4 18-12 34-4V4Q18-4 0 10Zv-32"/></g></g></svg>
+        <svg class="ic relative" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-book-open"/></svg>
+        <p class="relative mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="7">7</span></p>
+        <p class="relative mt-1 text-sm sm:text-base font-semibold text-red-50">Classes, 4 to 10</p>
       </div>
     </div>
     <nav class="border-t border-white/15 p-5 sm:px-8" aria-label="Choose your class">
-      <p class="text-sm font-semibold text-red-50">Which class are you in?</p>
+      <p class="relative text-sm font-semibold text-red-50">Which class are you in?</p>
       <div class="mt-3 grid grid-cols-7 gap-1.5 sm:gap-3">
         <a href="class-4" aria-label="Class 4" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">4</a>
         <a href="class-5" aria-label="Class 5" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">5</a>
         <a href="class-6" aria-label="Class 6" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">6</a>
         <a href="class-7" aria-label="Class 7" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">7</a>
         <a href="class-8" aria-label="Class 8" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">8</a>
-        <a href="class-9-science" aria-label="Class 9" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">9</a>
-        <a href="class-10-science" aria-label="Class 10" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">10</a>
+        <a href="class-9-science" data-group="9" aria-haspopup="dialog" aria-label="Class 9, choose group" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">9</a>
+        <a href="class-10-science" data-group="10" aria-haspopup="dialog" aria-label="Class 10, choose group" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">10</a>
       </div>
     </nav>
   </div>
 </section>
+
+<dialog id="groupDlg" aria-labelledby="gpTitle" class="rounded-3xl p-0 w-[min(92vw,420px)] shadow-2xl">
+  <div class="p-6 text-center text-neutral-900">
+    <p class="text-sm font-semibold text-brand">Class <span id="gpClass">9</span></p>
+    <h2 id="gpTitle" class="mt-1 text-2xl font-extrabold">Which group?</h2>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <a id="gpSci" href="class-9-science" class="gp-card group flex flex-col items-center gap-2 rounded-2xl border-2 p-4 font-extrabold hover:border-brand hover:bg-red-50 hover:-translate-y-1 transition"><svg viewBox="-30 -30 60 60" class="gp-ico" aria-hidden="true"><g class="spin"><ellipse rx="26" ry="10"/><ellipse rx="26" ry="10" transform="rotate(60)"/><ellipse rx="26" ry="10" transform="rotate(120)"/></g><circle r="4" fill="currentColor"/></svg>Science</a>
+      <a id="gpArts" href="class-9-arts" class="gp-card group flex flex-col items-center gap-2 rounded-2xl border-2 p-4 font-extrabold hover:border-brand hover:bg-red-50 hover:-translate-y-1 transition" style="animation-delay:.1s"><svg viewBox="-30 -30 60 60" class="gp-ico" aria-hidden="true"><g class="bob"><circle cx="0" cy="-9" r="15"/><path d="M-15-9h30M0-24c-9 8-9 22 0 30 9-8 9-22 0-30"/><path d="M0 16q-11-8-25-3v10q14-5 25 3 11-8 25-3V13q-14-5-25 3v10"/></g></svg>Humanities</a>
+    </div>
+    <form method="dialog"><button class="mt-5 px-4 py-2 text-sm font-semibold text-neutral-500 hover:text-brand">Cancel</button></form>
+  </div>
+</dialog>
 
 <section id="admission" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-14">
   <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-neutral-900 via-[#4a0b10] to-brand text-white">
@@ -500,6 +547,20 @@ function whySlider() {
 }
 buildWhy(WHY_DEFAULT);
 api('why').then(list => { if (whySig(list) !== whySig(WHY_DEFAULT)) buildWhy(list); }).catch(() => {});
+
+/* ---------- class 9 and 10: ask for the group first ---------- */
+document.querySelectorAll('[data-group]').forEach(a => a.addEventListener('click', e => {
+  const d = $('groupDlg');
+  if (!d.showModal) return;
+  e.preventDefault();
+  const n = a.dataset.group;
+  $('gpClass').textContent = n;
+  $('gpSci').href = 'class-' + n + '-science';
+  $('gpArts').href = 'class-' + n + '-arts';
+  d.showModal();
+}));
+$('groupDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+window.addEventListener('pageshow', () => { const d = $('groupDlg'); if (d.open) d.close(); });
 
 /* ---------- count-up numbers + scroll reveal ---------- */
 function countUp(el) {
