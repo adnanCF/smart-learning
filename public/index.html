@@ -9,10 +9,7 @@
 <script src="site.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}.stat{opacity:0;transform:translateY(24px) scale(.9)}
-.in .stat{animation:popin .7s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s)}
 @keyframes popin{to{opacity:1;transform:none}}
-.stat .icon{animation:floaty 4s ease-in-out infinite}
-.stat-bar{width:0;transition:width 1s ease .6s}.in .stat-bar{width:3rem}
 @keyframes swapin{from{opacity:0;transform:translateX(30px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes fillbar{from{width:0}to{width:100%}}
 #feePills::-webkit-scrollbar{display:none}#feePills{scrollbar-width:none}
@@ -20,7 +17,6 @@
 #feeBar.fill{animation:fillbar 3.4s linear forwards}#feeStage:hover #feeBar.fill{animation-play-state:paused}
 #feePills button{border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.3rem .8rem;transition:all .25s}
 #feePills button.on{background:#fff;color:#d4141c;border-color:#fff}
-@media (prefers-reduced-motion:reduce){.stat{opacity:1;transform:none}.stat-bar{width:3rem}}
 .why-in{opacity:0;transform:translateY(30px) scale(.96)}
 .in .why-in{animation:popin .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d,0s)}
 .why-card{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease;will-change:transform}
@@ -37,19 +33,7 @@
 #whyDots button{height:.5rem;border-radius:9999px;transition:all .35s ease;background:#d4d4d4;width:.5rem}#whyDots button.on{width:1.5rem;background:#d4141c}
 .bar2{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both paused}.in .bar2{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){.bar2{transform:none}}
-.stat-card{transition:box-shadow .3s ease,border-color .3s ease}
-.stat-card:hover,.stat-card:focus-visible{box-shadow:0 22px 44px -16px rgba(212,20,28,.4);border-color:#d4141c;outline:none}
-.stat-card .glow{position:absolute;left:50%;top:42%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:9999px;background:radial-gradient(circle,rgba(212,20,28,.16),transparent 68%);animation:glowp 3.2s ease-in-out infinite}
-@keyframes glowp{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
-@keyframes bobsm{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.stat-img{animation:bobsm 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
-.stat-card:hover .stat-img{animation-play-state:paused;transform:scale(1.08) rotate(-1.5deg)}
-.stat-card.pop .stat-img{animation:popbig .6s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes popbig{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-3deg)}100%{transform:scale(1)}}
-.burst{position:absolute;pointer-events:none;color:#f59e0b;font-size:18px;animation:burst .8s ease-out forwards}
-@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4) rotate(120deg)}}
 .faq summary{list-style:none}.faq summary::-webkit-details-marker{display:none}.faq[open] .faq-i{transform:rotate(45deg)}.faq-i{transition:transform .3s}
-@media (prefers-reduced-motion:reduce){.stat-img,.stat-card .glow{animation:none}}
 </style>
 <title>Smart Learning BD – Coaching Centre in Gopalganj | Class 4–10</title>
 <meta name="description" content="Smart Learning BD is a trusted coaching centre in Gopalganj for Class 4 to 10. All subjects, weekly and monthly exams, expert teachers, home tutors and low monthly fees. Admission open.">
@@ -126,27 +110,41 @@
 </section>
 
 <section id="stats" class="reveal max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mt-10" aria-label="Smart Learning in numbers">
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:0s" role="button" tabindex="0" aria-label="1+ year of trust">
-      <span class="glow"></span>
-      <img src="images/stat-year.webp" alt="1+ year of trust – Smart Learning coaching centre, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
-      <span class="sr-only">1+ year of trust</span>
+  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[#6e0a10] text-white shadow-lg">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15">
+      <div class="bg-[#a80f17] p-5 sm:p-8">
+        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-award"/></svg>
+        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="1">1</span><span class="text-amber-300">+</span></p>
+        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Year of trust</p>
+      </div>
+      <div class="bg-[#a80f17] p-5 sm:p-8">
+        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="30">30</span><span class="text-amber-300">+</span></p>
+        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Students taught</p>
+      </div>
+      <div class="bg-[#a80f17] p-5 sm:p-8">
+        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-users"/></svg>
+        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="4">4</span></p>
+        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Expert teachers</p>
+      </div>
+      <div class="bg-[#a80f17] p-5 sm:p-8">
+        <svg class="ic" style="width:2.25rem;height:2.25rem;color:#fcd34d" aria-hidden="true"><use href="#i-book-open"/></svg>
+        <p class="mt-3 text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums"><span data-to="7">7</span></p>
+        <p class="mt-1 text-sm sm:text-base font-semibold text-red-50">Classes, 4 to 10</p>
+      </div>
     </div>
-    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.12s" role="button" tabindex="0" aria-label="30+ students taught">
-      <span class="glow"></span>
-      <img src="images/stat-students.webp" alt="30+ students taught at Smart Learning, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
-      <span class="sr-only">30+ students taught</span>
-    </div>
-    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.24s" role="button" tabindex="0" aria-label="4 expert teachers">
-      <span class="glow"></span>
-      <img src="images/stat-teachers.webp" alt="4 expert teachers at Smart Learning, Gopalganj" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
-      <span class="sr-only">4 expert teachers</span>
-    </div>
-    <div class="stat stat-card relative bg-white border rounded-3xl p-4 sm:p-5 overflow-hidden cursor-pointer select-none" style="--d:.36s" role="button" tabindex="0" aria-label="7 classes, Class 4 to 10">
-      <span class="glow"></span>
-      <img src="images/stat-classes.webp" alt="7 classes from Class 4 to 10 at Smart Learning" width="600" height="521" loading="lazy" class="stat-img relative w-full h-auto">
-      <span class="sr-only">7 classes, Class 4 to 10</span>
-    </div>
+    <nav class="border-t border-white/15 p-5 sm:px-8" aria-label="Choose your class">
+      <p class="text-sm font-semibold text-red-50">Which class are you in?</p>
+      <div class="mt-3 grid grid-cols-7 gap-1.5 sm:gap-3">
+        <a href="class-4" aria-label="Class 4" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">4</a>
+        <a href="class-5" aria-label="Class 5" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">5</a>
+        <a href="class-6" aria-label="Class 6" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">6</a>
+        <a href="class-7" aria-label="Class 7" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">7</a>
+        <a href="class-8" aria-label="Class 8" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">8</a>
+        <a href="class-9-science" aria-label="Class 9" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">9</a>
+        <a href="class-10-science" aria-label="Class 10" class="grid place-items-center h-11 sm:h-12 rounded-xl bg-white/10 border border-white/25 font-extrabold hover:bg-amber-400 hover:text-neutral-900 hover:-translate-y-1 focus-visible:bg-amber-400 focus-visible:text-neutral-900 transition">10</a>
+      </div>
+    </nav>
   </div>
 </section>
 
@@ -503,22 +501,6 @@ function whySlider() {
 buildWhy(WHY_DEFAULT);
 api('why').then(list => { if (whySig(list) !== whySig(WHY_DEFAULT)) buildWhy(list); }).catch(() => {});
 
-/* ---------- stat pictures: tap for a little burst ---------- */
-document.querySelectorAll('.stat-card').forEach(c => {
-  const fire = e => {
-    c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-    const r = c.getBoundingClientRect(), cx = e && e.clientX ? e.clientX - r.left : r.width / 2, cy = e && e.clientY ? e.clientY - r.top : r.height / 2;
-    for (let i = 0; i < 9; i++) {
-      const sp = document.createElement('span'), a = (Math.PI * 2 * i) / 9, d = 50 + Math.random() * 40;
-      sp.className = 'burst'; sp.textContent = '✦'; sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
-      sp.style.setProperty('--x', Math.cos(a) * d + 'px'); sp.style.setProperty('--y', Math.sin(a) * d + 'px');
-      c.appendChild(sp); setTimeout(() => sp.remove(), 850);
-    }
-  };
-  c.addEventListener('click', fire);
-  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
-});
-
 /* ---------- count-up numbers + scroll reveal ---------- */
 function countUp(el) {
   const to = +el.dataset.to, t0 = performance.now();
@@ -527,7 +509,7 @@ function countUp(el) {
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); io.unobserve(e.target);
-  e.target.querySelectorAll('[data-to]').forEach(countUp);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) e.target.querySelectorAll('[data-to]').forEach(countUp);
 }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 // Mobile: merge the growth-chart art into the fee card; desktop keeps it as the right column
