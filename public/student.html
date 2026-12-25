@@ -36,7 +36,7 @@
       <dl id="profile" class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm"></dl>
     </section>
 
-    <section>
+    <section id="sheets" class="scroll-mt-24">
       <h2 class="text-xl font-bold mb-3">Lecture Sheets and Exam Papers</h2>
       <div id="files" class="space-y-5"></div>
     </section>
@@ -88,6 +88,8 @@ function render({ profile: p, results, fees, files }) {
 
   $('results').innerHTML = results.length ? results.map(r => `<tr class="border-t"><td class="p-3">${esc(r.exam_name)}</td><td class="p-3">${r.marks} / ${r.total}</td><td class="p-3">${esc(r.merit_position || '–')}</td></tr>`).join('')
     : '<tr><td colspan="3" class="p-4 text-slate-500">No results yet.</td></tr>';
+
+  if (location.hash === '#sheets') setTimeout(() => $('sheets').scrollIntoView(), 100);
 
   const yr = new Date().getFullYear(); $('feeYear').textContent = yr;
   const st = {}; fees.filter(x => x.year === yr).forEach(x => st[x.month] = x.status);

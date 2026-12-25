@@ -222,7 +222,10 @@
         <h2 class="sm:col-span-2 font-bold text-lg" id="whTitle">Add card</h2>
         <p class="sm:col-span-2 text-xs text-slate-500">These are the picture cards in “Why SMART LEARNING?” on the home page.</p>
         <input id="wh_title" class="inp" placeholder="Title (English)" maxlength="120" required>
-        <input id="wh_title_bn" class="inp" placeholder="Title in Bangla (small red line; also the title in বাং view)" maxlength="120">
+        <input id="wh_title_bn" class="inp" placeholder="Title in Bangla (shown first: বাংলা | English)" maxlength="120">
+        <input id="wh_tag" class="inp" placeholder="Small label above the title" maxlength="80">
+        <label class="text-sm text-slate-600">“বিস্তারিত দেখুন” button<select id="wh_link" class="inp w-full"><option value="">No button</option><option value="subjects">Subjects page</option><option value="lecture">Lecture sheets (student login)</option><option value="fees">Fees page</option><option value="schedule">Schedule page</option></select></label>
+        <textarea id="wh_items" class="inp sm:col-span-2" rows="4" placeholder="Short list, one item per line (optional, e.g. subjects)" maxlength="500"></textarea>
         <textarea id="wh_details" class="inp" rows="3" placeholder="Details (English)" maxlength="400"></textarea>
         <textarea id="wh_details_bn" class="inp" rows="3" placeholder="Details in Bangla (optional)" maxlength="400"></textarea>
         <input id="wh_order" type="number" class="inp" placeholder="Order (1, 2, 3…)">
@@ -549,6 +552,7 @@ function resetWh() {
 function editWh(id) {
   const w = WHYS.find(x => x.id === id); resetWh(); whEditing = id;
   $('wh_title').value = w.title; $('wh_title_bn').value = w.title_bn || ''; $('wh_details').value = w.details || ''; $('wh_details_bn').value = w.details_bn || '';
+  $('wh_tag').value = w.tag || ''; $('wh_items').value = w.items || ''; $('wh_link').value = w.link || '';
   $('wh_order').value = w.sort_order; $('wh_active').checked = !!w.active;
   const img = whyImgUrl(w); if (img) { $('wh_prev').src = img; $('wh_prev').classList.remove('hidden'); $('wh_rmimg').classList.remove('hidden'); }
   $('whTitle').textContent = 'Edit card'; $('whSave').textContent = 'Save changes'; $('whCancel').classList.remove('hidden');
@@ -562,6 +566,7 @@ $('whForm').addEventListener('submit', e => {
   e.preventDefault();
   run(async () => {
     const body = { title: $('wh_title').value, title_bn: $('wh_title_bn').value, details: $('wh_details').value, details_bn: $('wh_details_bn').value,
+      tag: $('wh_tag').value, items: $('wh_items').value, link: $('wh_link').value,
       sort_order: $('wh_order').value, active: $('wh_active').checked, image: whImage, remove_image: whRemove };
     if (whEditing) await A('admin/why/' + whEditing, { method: 'PUT', body }); else await A('admin/why', { method: 'POST', body });
     resetWh(); loadWhy();
