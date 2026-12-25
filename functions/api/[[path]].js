@@ -71,6 +71,28 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8,column9,c
   featReady = true;
 }
 
+// One-time upgrade to the card grid: adds the new fields and writes the new text. Pictures are kept.
+async function upgradeWhy(db) {
+  const done = () => db.prepare('SELECT link FROM why_cards LIMIT 1').first().then(() => true, () => false);
+  if (await done()) return;
+  const rows = [
+    ['All subjects%','All Subjects','সকল বিষয়','চতুর্থ থেকে দশম শ্রেণী (Class 4 to 10)','বাংলা ও ইংরেজি\nগণিত ও বিজ্ঞান\nইতিহাস ও ভূগোল\nপদার্থবিজ্ঞান ও রসায়ন\nউচ্চতর গণিত ও জীববিজ্ঞান\nএবং অন্যান্য','Taught by BSc Engineering Students','','subjects',10],
+    ['%batch%','Special Batch of only 10 Students','১০ জনের স্পেশাল ব্যাচ','মাত্র ১০ জন শিক্ষার্থী','','','প্রতিটি ব্যাচে সর্বোচ্চ ১০ জন শিক্ষার্থী। তাই প্রত্যেকে পায় পর্যাপ্ত সময়, ব্যক্তিগত যত্ন ও বিশেষ তত্ত্বাবধান।','',20],
+    ['%lecture%','Lecture Sheet','লেকচার শিট','অনলাইন ও অফলাইন দুইভাবেই','','','ক্লাসে হাতে পাবেন প্রিন্ট করা লেকচার শিট (অফলাইন)। আর স্টুডেন্ট লগইন করে যেকোনো সময় অনলাইনে দেখতে ও ডাউনলোড করতে পারবেন।','lecture',30],
+    ['Affordable%','Affordable Fees','সাশ্রয়ী বেতন','চলছে বিশেষ অফার','','','সবার সামর্থ্যের কথা ভেবে কম মাসিক বেতন, সাথে চলছে বিশেষ ছাড়ের অফার।','fees',40],
+    ['%timing%','Fixed Timings','সময়সূচী','শনিবার থেকে বৃহস্পতিবার','','','সকাল (৭:০০ - ৯:৩০) ও বিকাল (৪:০০ - ৬:৩০) সুনির্দিষ্ট সময়সূচী। কোনো ক্লাস মিস হওয়ার সুযোগ নেই।','schedule',50],
+    ['%exam%','Weekly and Monthly Exams','সাপ্তাহিক ও মাসিক পরীক্ষা','মূল্যায়ন ও অগ্রগতি যাচাই','','','প্রতি শনিবার সাপ্তাহিক পরীক্ষা, সাথে মাসিক পরীক্ষা। প্রত্যেক শিক্ষার্থী পায় মেধাক্রম, তাই অগ্রগতি সহজেই বোঝা যায়।','',60],
+    ['Parent%','Parent Updates','অভিভাবকদের সাথে সংযোগ','সরাসরি আপডেট','','','সাপ্তাহিক ও মাসিক পরীক্ষার ফলাফল এসএমএস ও নিয়মিত অভিভাবক সভার মাধ্যমে অবহিতকরণ।','',70]
+  ];
+  const now = Date.now();
+  const steps = ['tag', 'items', 'link'].map(c => db.prepare(`ALTER TABLE why_cards ADD COLUMN ${c} TEXT NOT NULL DEFAULT ''`));
+  steps.push(db.prepare("INSERT INTO why_cards (title) SELECT 'Special Batch' WHERE NOT EXISTS (SELECT 1 FROM why_cards WHERE title LIKE '%batch%')"));
+  for (const [match, title, bn, tag, items, details, detailsBn, link, order] of rows)
+    steps.push(db.prepare("UPDATE why_cards SET title=?,title_bn=?,tag=?,items=?,details=?,details_bn=?,link=?,sort_order=?,updated=? WHERE title LIKE ? AND link='' AND tag=''")
+      .bind(title, bn, tag, items, details, detailsBn, link, order, now, match));
+  // batch() is one transaction. If another request upgraded first, this one rolls back.
+  try { await db.batch(steps); } catch (e) { if (!await done()) throw e; }
+}
 let whyReady = false;
 async function ensureWhy(db) {
   if (whyReady) return;
@@ -94,9 +116,10 @@ SELECT column1,column2,column3,column4,column5,column6,column7,column8 FROM (VAL
 ('Parent updates','অভিভাবকদের সাথে সংযোগ','Check results and monthly fee status anytime.','','/images/why-parents.jpg',50,1,0),
 ('Affordable fees','সাশ্রয়ী বেতন','Low monthly fees with a running offer.','','/images/why-fees-v2.jpg',60,1,0)
 ) WHERE NOT EXISTS (SELECT 1 FROM why_cards)`).run();
+  await upgradeWhy(db);
   whyReady = true;
 }
-const WHY_COLS = "id,title,title_bn,details,details_bn,sort_order,active,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image";
+const WHY_COLS = "id,title,title_bn,tag,items,link,details,details_bn,sort_order,active,updated,CASE WHEN image IS NULL OR image='' THEN '' WHEN substr(image,1,5)='data:' THEN 'blob' ELSE image END AS image";
 
 let heroReady = false;
 async function ensureHero(db) {
@@ -482,10 +505,13 @@ export async function onRequest({ request, env, params }) {
         if (!clean(b.title)) return err('Enter the card title');
         if (b.image && !okImg(b.image)) return err('The image is not valid or is too large');
         const vals = [clean(b.title).slice(0, 120), clean(b.title_bn).slice(0, 120), clean(b.details).slice(0, 400), clean(b.details_bn).slice(0, 400), parseInt(b.sort_order) || 0, b.active === false ? 0 : 1];
+        const extra = [clean(b.tag).slice(0, 80), clean(b.items).slice(0, 500), ['subjects', 'lecture', 'fees', 'schedule'].includes(b.link) ? b.link : ''];
         const now = Date.now();
         if (m === 'POST') {
-          await db.prepare('INSERT INTO why_cards (title,title_bn,details,details_bn,sort_order,active,image,updated) VALUES (?,?,?,?,?,?,?,?)').bind(...vals, b.image || null, now).run();
+          const added = await db.prepare('INSERT INTO why_cards (title,title_bn,details,details_bn,sort_order,active,image,updated) VALUES (?,?,?,?,?,?,?,?)').bind(...vals, b.image || null, now).run();
+          await db.prepare('UPDATE why_cards SET tag=?,items=?,link=? WHERE id=?').bind(...extra, added.meta.last_row_id).run();
         } else {
+          await db.prepare('UPDATE why_cards SET tag=?,items=?,link=? WHERE id=?').bind(...extra, rid).run();
           await db.prepare('UPDATE why_cards SET title=?,title_bn=?,details=?,details_bn=?,sort_order=?,active=?,updated=? WHERE id=?').bind(...vals, now, rid).run();
           if (b.image) await db.prepare('UPDATE why_cards SET image=? WHERE id=?').bind(b.image, rid).run();
           else if (b.remove_image) await db.prepare('UPDATE why_cards SET image=NULL WHERE id=?').bind(rid).run();
