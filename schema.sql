@@ -1,3 +1,4 @@
+-- Safe to run more than once: it never drops or overwrites existing data.
 CREATE TABLE IF NOT EXISTS students (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -30,8 +31,7 @@ CREATE TABLE IF NOT EXISTS notices (
   body TEXT NOT NULL,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
-DROP TABLE IF EXISTS files;
-CREATE TABLE files (
+CREATE TABLE IF NOT EXISTS files (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,
   class TEXT NOT NULL,
@@ -48,11 +48,13 @@ CREATE TABLE IF NOT EXISTS teachers (
   photo TEXT,
   sort_order INTEGER DEFAULT 0
 );
-INSERT INTO teachers (name,degree,institute,sort_order) VALUES
+INSERT INTO teachers (name,degree,institute,sort_order)
+SELECT column1,column2,column3,column4 FROM (VALUES
 ('Rahadur Rahman Ricky','BSc in Textile Engineering (WPE)','Gopalganj Textile Engineering College',1),
 ('Sourav Mondal','BSc in Textile Engineering (WPE)','Gopalganj Textile Engineering College',2),
 ('Al Hasnat Adnan Chowdhury','BSc in Textile Engineering (WPE)','Gopalganj Textile Engineering College',3),
-('Suriya Akter','BSc in Textile Engineering (WPE)','Gopalganj Textile Engineering College',4);
+('Suriya Akter','BSc in Textile Engineering (WPE)','Gopalganj Textile Engineering College',4)
+) WHERE NOT EXISTS (SELECT 1 FROM teachers);
 
 CREATE TABLE IF NOT EXISTS batches (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,8 +77,8 @@ SELECT column1,column2,column3,column4,column5,column6,column7 FROM (VALUES
 ('Class 9 Science','All subjects','Saturday – Thursday','5:15 PM – 6:30 PM','Evening','Rigorous and goal-oriented. Deepens Physics, Chemistry, Biology and Higher Math for the SSC years.',6),
 ('Class 9 Arts','All subjects','Saturday – Thursday','5:15 PM – 6:30 PM','Evening','Rigorous and goal-oriented. Builds strong understanding in History, Geography, Civics and Economics for the SSC years.',7),
 ('Class 10 Science','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision and model tests in Physics, Chemistry, Biology and Higher Math for SSC success.',8),
-('Class 10 Arts','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.',9))
-;
+('Class 10 Arts','All subjects','Saturday – Thursday','4:00 PM – 5:30 PM','Evening','Intensive and exam-focused. Revision and model tests in History, Geography, Civics and Economics for SSC success.',9)
+) WHERE NOT EXISTS (SELECT 1 FROM batches);
 
 CREATE TABLE IF NOT EXISTS fee_plans (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -96,7 +98,8 @@ SELECT column1,column2,column3,column4,column5,column6 FROM (VALUES
 ('Class 9 Science','Class 9 Science','All subjects · Saturday – Thursday',1500,1200,4),
 ('Class 9 Arts','Class 9 Arts','All subjects · Saturday – Thursday',1300,1100,5),
 ('Class 10 Science','Class 10 Science','All subjects · Saturday – Thursday',1500,1200,6),
-('Class 10 Arts','Class 10 Arts','All subjects · Saturday – Thursday',1300,1100,7));
+('Class 10 Arts','Class 10 Arts','All subjects · Saturday – Thursday',1300,1100,7)
+) WHERE NOT EXISTS (SELECT 1 FROM fee_plans);
 
 CREATE INDEX IF NOT EXISTS idx_results_student ON results(student_id);
 CREATE INDEX IF NOT EXISTS idx_files_class ON files(class);
@@ -190,4 +193,10 @@ CREATE TABLE IF NOT EXISTS admissions (
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL,
   paid_at INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  key TEXT PRIMARY KEY,
+  n INTEGER NOT NULL,
+  reset INTEGER NOT NULL
 );
