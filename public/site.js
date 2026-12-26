@@ -6,6 +6,17 @@ const EMOJI_ICON = {"📞": "phone", "📝": "form", "🏠": "home", "💻": "la
 const ICON_NAMES = ["phone", "form", "mail", "map-pin", "smartphone", "banknote", "credit-card", "book-open", "laptop", "users", "home", "school", "trophy", "target", "star", "sparkle", "graduation-cap", "lightbulb", "award", "trending-up", "shield-check", "heart", "message", "pencil", "clock", "calendar", "hourglass", "check-circle", "check", "alert-triangle", "sun", "moon", "menu", "x", "expand"];
 const featIconName = v => ICON_NAMES.includes(v) ? v : (EMOJI_ICON[v] || '');
 const featIcon = v => { const n = featIconName(v); return n ? IC(n) : String(v || '').replace(/[<>&"]/g, ''); };
+/* ---------- full width: every page uses the whole screen ---------- */
+(function () {
+  const st = document.createElement('style'); st.id = 'sl-wide-css';
+  st.textContent = [
+    '.max-w-\\[1600px\\],main.max-w-7xl,main.max-w-6xl,main.max-w-4xl,header .max-w-7xl,header .max-w-6xl,div.max-w-5xl,div.max-w-3xl{max-width:none!important}',
+    '@media (min-width:1024px){.lg\\:px-12{padding-left:2rem!important;padding-right:2rem!important}}',
+    '@media (min-width:1280px){div.max-w-5xl.md\\:grid-cols-2{grid-template-columns:repeat(4,minmax(0,1fr))}#list.sm\\:grid-cols-3{grid-template-columns:repeat(6,minmax(0,1fr))}}',
+    '#slider{max-height:calc(100vh - 4rem)!important}'
+  ].join('');
+  document.head.appendChild(st);
+})();
 (function () {
   const st = document.createElement('style'); st.id = 'sl-ic-css';
   st.textContent = '.ic{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}'
